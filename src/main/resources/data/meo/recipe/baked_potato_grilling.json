@@ -1,0 +1,7 @@
+{
+  "type": "meo:grilling",
+  "input": "minecraft:potato",
+  "result": {
+    "id": "minecraft:baked_potato"
+  }
+}

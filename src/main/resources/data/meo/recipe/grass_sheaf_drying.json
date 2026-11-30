@@ -1,0 +1,7 @@
+{
+  "type": "meo:drying",
+  "input": "meo:grass_sheaf",
+  "result": {
+    "id": "meo:dried_grass_sheaf"
+  }
+}

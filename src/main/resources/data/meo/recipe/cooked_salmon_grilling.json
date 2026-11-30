@@ -1,0 +1,7 @@
+{
+  "type": "meo:grilling",
+  "input": "minecraft:salmon",
+  "result": {
+    "id": "minecraft:cooked_salmon"
+  }
+}

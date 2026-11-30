@@ -1,0 +1,18 @@
+// 26.2	-999999999-01-01T00:00:00	MEO/Tags for minecraft:block
+d18d16fc00de0dfbe809b6f1508fff2f4c6de774 data/meo/tags/block/breaking_logs.json
+c00a60adb0a1b3148f9594de805a2f2d8ef38c23 data/meo/tags/block/breaking_stumps.json
+92b2074169483a5ee1abc697c8a0eaaaca1febba data/meo/tags/block/deepslate_ores.json
+3b4e5c67ac8c5e00ba32623ffa7ce268ea8ea0fb data/meo/tags/block/dirty_blocks.json
+6456e86914cf428212b4592a36d76d72fb62a325 data/meo/tags/block/fertile_soils.json
+a84d140caf761a47a4c474e78dc39a50ef9aeb7c data/meo/tags/block/fragile_stone_blocks.json
+871ddb41b40d0edc8709a44b7f9bec46afb153cb data/meo/tags/block/nether_ores.json
+10eb7f00df8e320f66628d238f909e252a447c8b data/meo/tags/block/stone_blocks.json
+7ed726c863753db711f42813dee6cbebf19bd819 data/meo/tags/block/stone_ores.json
+e98a00af0ffb1c557458ddba1946e1f85720e6b5 data/meo/tags/block/stumps.json
+1ad92884c7749c5844e0d90f019e6b37b86813e4 data/meo/tags/block/sturdy_stone_blocks.json
+2815ac568c127f1ee04db26c61a8e68641b60124 data/meo/tags/block/tough_stone_blocks.json
+b65c50222b40873a15daee7bce4fdaaf1012895c data/meo/tags/block/toxic_blocks.json
+68604fc455d7f6bca9e814e5b176b19c24f5f34b data/meo/tags/block/wood_blocks.json
+d18d16fc00de0dfbe809b6f1508fff2f4c6de774 data/minecraft/tags/block/logs.json
+c634488ff4150884f373b5f0a1930f640f7936c2 data/minecraft/tags/block/mineable/axe.json
+aee4e51f12efd824ec3216349ef3a33ee24dec53 data/minecraft/tags/block/mineable/pickaxe.json

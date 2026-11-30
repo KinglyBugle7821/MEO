@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "is_dry=false": {
+      "model": "meo:block/grass_sheaf"
+    },
+    "is_dry=true": {
+      "model": "meo:block/dried_grass_sheaf"
+    }
+  }
+}

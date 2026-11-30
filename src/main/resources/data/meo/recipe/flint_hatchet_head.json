@@ -1,0 +1,8 @@
+{
+  "type": "meo:knapping",
+  "mainHandItem": "minecraft:flint",
+  "offHandItem": "meo:flint_nodule",
+  "result": {
+    "id": "meo:flint_hatchet_head"
+  }
+}

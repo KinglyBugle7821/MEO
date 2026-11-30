@@ -1,9 +1,28 @@
 package net.numerikal.meo;
 
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
-
+import net.minecraft.server.level.ServerPlayer;
+import net.numerikal.meo.event.MEOSpoilageEvent;
+import net.numerikal.meo.event.MEOStoneBreakingEvent;
+import net.numerikal.meo.event.MEOWindDriftingEvent;
+import net.numerikal.meo.event.MEOWoodBreakingEvent;
+import net.numerikal.meo.network.MEONetworking;
+import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.registry.block.MEOBlocks;
+import net.numerikal.meo.registry.items.MEOItems;
+import net.numerikal.meo.registry.misc.MEOAttachments;
+import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.registry.misc.MEOEffects;
+import net.numerikal.meo.registry.misc.MEORecipes;
+import net.numerikal.meo.system.player.*;
+import net.numerikal.meo.system.player.temperature.PlayerTemperature;
+import net.numerikal.meo.system.world.WorldSeasons;
+import net.numerikal.meo.system.world.WorldWindDirection;
+import net.numerikal.meo.system.world.WorldWindStrength;
+import net.numerikal.meo.world.biome.MEOBiomeModifications;
+import net.numerikal.meo.world.feature.MEOFeature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,7 +33,46 @@ public class MEO implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		MEOComponents.initialize();
+		MEOEffects.initialize();
+		MEOBlockEntities.initialize();
+		MEOBlocks.initialize();
+		MEOItems.initialize();
+		MEORecipes.initialize();
+		MEOAttachments.initialize();
+		MEOFeature.initialize();
+		new MEOBiomeModifications();
 
+		MEONetworking.initialize();
+		MEOSpoilageEvent.initialize();
+		new MEOStoneBreakingEvent();
+		new MEOWoodBreakingEvent();
+		PlayerInjury.initialize();
+
+		ServerTickEvents.END_LEVEL_TICK.register(level -> {
+			if (WorldSeasons.serverTick(level)) {
+				MEONetworking.syncSeason(level);
+			}
+			boolean windChanged = WorldWindDirection.serverTick(level);
+			windChanged |= WorldWindStrength.serverTick(level);
+			if (windChanged) {
+				MEONetworking.syncWind(level);
+			}
+			if (level.getGameTime() % 1200 == 0) MEOSpoilageEvent.tickLevel(level);
+
+			for (ServerPlayer player : level.players()) {
+				PlayerExposure.serverTick(player);
+				PlayerFatigue.serverTick(player);
+				PlayerHydration.serverTick(player);
+				PlayerInjury.serverTick(player);
+				PlayerNutrition.serverTick(player);
+				PlayerStamina.serverTick(player);
+				PlayerWetness.serverTick(player);
+				PlayerTemperature.serverTick(player);
+				MEOWindDriftingEvent.serverTick(player);
+				MEOSpoilageEvent.serverTick(player);
+			}
+		});
 	}
 
 	public static Identifier id(String path) {

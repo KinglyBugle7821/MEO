@@ -1,0 +1,7 @@
+{
+  "type": "meo:drying",
+  "input": "minecraft:leather",
+  "result": {
+    "id": "meo:dried_leather"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "meo:grass_sheaf",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "is_dry": "true"
+                  }
+                }
+              ],
+              "name": "meo:dried_grass_sheaf"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "meo:grass_sheaf"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

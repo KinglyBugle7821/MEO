@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "meo:gravel_clump",
+    "meo:gravel_clump",
+    "meo:gravel_clump",
+    "meo:gravel_clump"
+  ],
+  "result": {
+    "id": "meo:flint_nodule"
+  }
+}

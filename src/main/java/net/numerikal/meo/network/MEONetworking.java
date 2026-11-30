@@ -1,0 +1,90 @@
+package net.numerikal.meo.network;
+
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.numerikal.meo.interaction.KnappingInteraction;
+import net.numerikal.meo.network.payload.KnappingDataPayload;
+import net.numerikal.meo.network.payload.KnappingSyncPayload;
+import net.numerikal.meo.network.payload.SeasonDataPayload;
+import net.numerikal.meo.network.payload.WindDataPayload;
+import net.numerikal.meo.registry.misc.MEOAttachments;
+
+public class MEONetworking {
+
+    public static void initialize() {
+
+        PayloadTypeRegistry.clientboundPlay().register(
+                WindDataPayload.TYPE,
+                WindDataPayload.CODEC
+        );
+        PayloadTypeRegistry.clientboundPlay().register(
+                SeasonDataPayload.TYPE,
+                SeasonDataPayload.CODEC
+        );
+        PayloadTypeRegistry.clientboundPlay().register(
+                KnappingSyncPayload.TYPE,
+                KnappingSyncPayload.CODEC
+        );
+        PayloadTypeRegistry.serverboundPlay().register(
+                KnappingDataPayload.TYPE,
+                KnappingDataPayload.CODEC
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                KnappingDataPayload.TYPE,
+                (payload, context) -> KnappingInteraction.forPlayer(context.player()).processServerStrike(context.player(), payload)
+        );
+
+        ServerPlayConnectionEvents.JOIN.register(
+                (handler, sender, server) -> syncPlayer(handler.player)
+        );
+        ServerPlayConnectionEvents.DISCONNECT.register(
+                (handler, server) -> KnappingInteraction.removePlayer(handler.player.getUUID())
+        );
+        ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
+                (player, origin, destination) -> {
+                    KnappingInteraction.removePlayer(player.getUUID());
+                    ServerPlayNetworking.send(player, new KnappingSyncPayload(false, 0));
+                    syncPlayer(player);
+                }
+        );
+        ServerPlayerEvents.AFTER_RESPAWN.register(
+                (oldPlayer, newPlayer, alive) -> {
+                    KnappingInteraction.removePlayer(newPlayer.getUUID());
+                    ServerPlayNetworking.send(newPlayer, new KnappingSyncPayload(false, 0));
+                    syncPlayer(newPlayer);
+                }
+        );
+    }
+
+    public static void syncPlayer(ServerPlayer player) {
+        int direction = player.level().getAttachedOrElse(MEOAttachments.WIND_DIRECTION, 0);
+        float strength = player.level().getAttachedOrElse(MEOAttachments.WIND_STRENGTH, 0.05F);
+        int season = player.level().getAttachedOrElse(MEOAttachments.SEASON, 0);
+
+        ServerPlayNetworking.send(player, new WindDataPayload(direction, strength));
+        ServerPlayNetworking.send(player, new SeasonDataPayload(season));
+    }
+
+    public static void syncWind(ServerLevel level) {
+        int direction = level.getAttachedOrElse(MEOAttachments.WIND_DIRECTION, 0);
+        float strength = level.getAttachedOrElse(MEOAttachments.WIND_STRENGTH, 0.05F);
+        WindDataPayload payload = new WindDataPayload(direction, strength);
+        for (ServerPlayer player : level.players()) {
+            ServerPlayNetworking.send(player, payload);
+        }
+    }
+
+    public static void syncSeason(ServerLevel level) {
+        int season = level.getAttachedOrElse(MEOAttachments.SEASON, 0);
+        SeasonDataPayload payload = new SeasonDataPayload(season);
+        for (ServerPlayer player : level.players()) {
+            ServerPlayNetworking.send(player, payload);
+        }
+    }
+}

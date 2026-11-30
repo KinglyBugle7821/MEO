@@ -1,0 +1,187 @@
+{
+
+
+  "item.meo.bandage": "Bandage",
+
+  "item.meo.dried_leather": "Dried Leather",
+
+  "item.meo.water_pouch": "Water Pouch",
+  "item.meo.water_pouch.amount_info": "%1$s mL of Water Left",
+  "item.meo.water_pouch.quality_info": "Water Quality: %1$s",
+
+  "item.meo.food.spoil_time_info": "Spoils in %1$s",
+
+  "item.meo.food.nutrition.carbohydrates": "Carbohydrates: %1$s",
+  "item.meo.food.nutrition.proteins": "Proteins: %1$s",
+  "item.meo.food.nutrition.fats": "Fats: %1$s",
+
+  "item.meo.info.press_shift": "Hold SHIFT for nutritional information",
+
+  "item.meo.flint_hatchet_head": "Flint Hatchet Head",
+  "item.meo.flint_pick_head": "Flint Pick Head",
+  "item.meo.flint_spade_head": "Flint Spade Head",
+  "item.meo.flint_hoe_head": "Flint Hoe Head",
+  "item.meo.flint_knife_head": "Flint Knife Head",
+  "item.meo.flint_spear_head": "Flint Spear Head",
+
+  "item.meo.flint_flake": "Flint Flake",
+  "item.meo.flint_hatchet": "Flint Hatchet",
+  "item.meo.flint_pick": "Flint Pick",
+  "item.meo.flint_spade": "Flint Spade",
+  "item.meo.flint_hoe": "Flint Hoe",
+  "item.meo.flint_knife": "Flint Knife",
+  "item.meo.flint_spear": "Flint Spear",
+
+  "item.meo.pebble": "Pebble",
+  "item.meo.rock": "Rock",
+
+  "block.meo.loose_dirt": "Loose Dirt",
+
+  "block.meo.grass_sheaf": "Grass Sheaf",
+  "item.meo.dried_grass_sheaf": "Dried Grass Sheaf",
+
+  "block.meo.reed": "Reed",
+  "block.meo.tall_reed": "Tall Reed",
+
+  "block.meo.wild_potato": "Wild Potato",
+  "block.meo.wild_carrot": "Wild Carrot",
+
+  "item.meo.clay_lump": "Clay Lump",
+  "item.meo.reed_bundle": "Reed Bundle",
+  "block.meo.loose_stone": "Loose Stone",
+  "block.meo.flint_nodule": "Flint Nodule",
+  "block.meo.fallen_branch": "Fallen Branch",
+
+  "item.meo.twine": "Twine",
+
+  "item.meo.clay_clump": "Clay Clump",
+  "item.meo.dirt_clump": "Dirt Clump",
+  "item.meo.gravel_clump": "Gravel Clump",
+  "item.meo.mud_clump": "Mud Clump",
+  "item.meo.sand_clump": "Sand Clump",
+  "item.meo.red_sand_clump": "Red Sand Clump",
+  "item.meo.soul_clump": "Soul Clump",
+
+  "item.meo.steel_ingot": "Steel Ingot",
+
+  "item.meo.steel_helmet": "Steel Helmet",
+  "item.meo.steel_chestplate": "Steel Chestplate",
+  "item.meo.steel_leggings": "Steel Leggings",
+  "item.meo.steel_boots": "Steel Boots",
+
+  "item.meo.steel_sword": "Steel Sword",
+  "item.meo.steel_spear": "Steel Spear",
+  "item.meo.steel_pickaxe": "Steel Pickaxe",
+  "item.meo.steel_axe": "Steel Axe",
+  "item.meo.steel_shovel": "Steel Shovel",
+  "item.meo.steel_hoe": "Steel Hoe",
+
+  "item.meo.wood_chip": "Wood Chip",
+
+  "item.meo.granite_chunk": "Granite Chunk",
+  "item.meo.andesite_chunk": "Andesite Chunk",
+  "item.meo.diorite_chunk": "Diorite Chunk",
+  "item.meo.dripstone_chunk": "Dripstone Chunk",
+  "item.meo.sulfur_chunk": "Sulfur Chunk",
+  "item.meo.cinnabar_chunk": "Cinnabar Chunk",
+  "item.meo.obsidian_shard": "Obsidian Shard",
+  "item.meo.tuff_chunk": "Tuff Chunk",
+  "item.meo.calcite_chunk": "Calcite Chunk",
+  "item.meo.sandstone_chunk": "Sandstone Chunk",
+  "item.meo.red_sandstone_chunk": "Red Sandstone Chunk",
+  "item.meo.netherrack_chunk": "Netherrack Chunk",
+  "item.meo.blackstone_chunk": "Blackstone Chunk",
+  "item.meo.basalt_chunk": "Basalt Chunk",
+  "item.meo.end_stone_chunk": "End Stone Chunk",
+
+  "item.meo.oak_bark": "Oak Bark",
+  "item.meo.spruce_bark": "Spruce Bark",
+  "item.meo.birch_bark": "Birch Bark",
+  "item.meo.jungle_bark": "Jungle Bark",
+  "item.meo.acacia_bark": "Acacia Bark",
+  "item.meo.dark_oak_bark": "Dark Oak Bark",
+  "item.meo.mangrove_bark": "Mangrove Bark",
+  "item.meo.cherry_bark": "Cherry Bark",
+  "item.meo.pale_oak_bark": "Pale Oak Bark",
+  "item.meo.warped_bark": "Warped Bark",
+  "item.meo.crimson_bark": "Crimson Bark",
+
+  "block.meo.drying_tray": "Drying Tray",
+
+  "block.meo.campfire_base": "Campfire Base",
+  "block.meo.campfire": "Campfire",
+
+  "block.meo.breaking_stone": "Breaking Stone",
+  "block.meo.breaking_deepslate": "Breaking Deepslate",
+
+  "block.meo.work_stump": "Work Stump",
+
+  "block.meo.oak_stump": "Oak Stump",
+  "block.meo.breaking_oak_stump": "Breaking Oak Stump",
+
+  "block.meo.spruce_stump": "Spruce Stump",
+  "block.meo.breaking_spruce_stump": "Breaking Spruce Stump",
+
+  "block.meo.birch_stump": "Birch Stump",
+  "block.meo.breaking_birch_stump": "Breaking Birch Stump",
+
+  "block.meo.jungle_stump": "Jungle Stump",
+  "block.meo.breaking_jungle_stump": "Breaking Jungle Stump",
+
+  "block.meo.acacia_stump": "Acacia Stump",
+  "block.meo.breaking_acacia_stump": "Breaking Acacia Stump",
+
+  "block.meo.dark_oak_stump": "Dark Oak Stump",
+  "block.meo.breaking_dark_oak_stump": "Breaking Dark Oak Stump",
+
+  "block.meo.mangrove_stump": "Mangrove Stump",
+  "block.meo.breaking_mangrove_stump": "Breaking Mangrove Stump",
+
+  "block.meo.cherry_stump": "Cherry Stump",
+  "block.meo.breaking_cherry_stump": "Breaking Cherry Stump",
+
+  "block.meo.pale_oak_stump": "Pale Oak Stump",
+  "block.meo.breaking_pale_oak_stump": "Breaking Pale Oak Stump",
+
+  "block.meo.crimson_stump": "Crimson Stump",
+  "block.meo.breaking_crimson_stump": "Breaking Crimson Stump",
+
+  "block.meo.warped_stump": "Warped Stump",
+  "block.meo.breaking_warped_stump": "Breaking Warped Stump",
+
+  "block.meo.breaking_oak_log": "Breaking Oak Log",
+  "block.meo.breaking_spruce_log": "Breaking Spruce Log",
+  "block.meo.breaking_birch_log": "Breaking Birch Log",
+  "block.meo.breaking_jungle_log": "Breaking Jungle Log",
+  "block.meo.breaking_acacia_log": "Breaking Acacia Log",
+  "block.meo.breaking_dark_oak_log": "Breaking Dark Oak Log",
+  "block.meo.breaking_mangrove_log": "Breaking Mangrove Log",
+  "block.meo.breaking_cherry_log": "Breaking Cherry Log",
+  "block.meo.breaking_pale_oak_log": "Breaking Pale Oak Log",
+  "block.meo.breaking_warped_stem": "Breaking Warped Stem",
+  "block.meo.breaking_crimson_stem": "Breaking Crimson Stem",
+
+  "attribute.numericalk.meo.player_temperature_attribute": "Player Temperature Attribute",
+  "effect.meo.freezing": "Freezing",
+  "effect.meo.overheating": "Overheating",
+  "effect.meo.bleeding": "Bleeding",
+
+  "key.category.meo.meo_category": "MEO Category",
+  "key.meo.open_injury": "Open Injury",
+  "key.meo.switch_hud": "HUD Switcher",
+  "key.meo.open_meo_attributes_key": "Attribute Key",
+  "key.meo.knapping": "Knapping",
+  "key.meo.knapping_strike": "Knapping Strike",
+
+  "death.attack.overheating": "%1$s evaporated",
+  "death.attack.bleeding": "%1$s bleed to death",
+  "death.attack.malnutrition": "%1$s lacked nutrition",
+  "death.attack.dehydration": "%1$s lacked water",
+  "death.attack.infection": "%1$s died of infection",
+
+
+
+  "creativeTab.meoCreativeTab": "MEO Creative Tab",
+  "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!"
+
+}

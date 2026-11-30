@@ -1,0 +1,8 @@
+{
+  "type": "meo:knapping",
+  "mainHandItem": "minecraft:flint",
+  "offHandItem": "meo:flint_pick_head",
+  "result": {
+    "id": "meo:flint_hoe_head"
+  }
+}

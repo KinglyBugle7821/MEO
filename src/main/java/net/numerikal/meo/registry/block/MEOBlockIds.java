@@ -1,0 +1,16 @@
+package net.numerikal.meo.registry.block;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
+import net.numerikal.meo.MEO;
+
+public class MEOBlockIds {
+    public static ResourceKey<Block> CAMPFIRE = create("campfire");
+
+    private static ResourceKey<Block> create(String name) {
+        Identifier id = MEO.id(name);
+        return ResourceKey.create(Registries.BLOCK, id);
+    }
+}

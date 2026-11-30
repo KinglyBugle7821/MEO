@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "meo:dirt_clump",
+    "meo:dirt_clump",
+    "meo:dirt_clump",
+    "meo:dirt_clump"
+  ],
+  "result": {
+    "id": "meo:loose_dirt"
+  }
+}

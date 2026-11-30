@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_flint_nodule": {
+      "conditions": {
+        "items": [
+          {
+            "items": "meo:flint_nodule"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "meo:gravel"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_flint_nodule"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "meo:gravel"
+    ]
+  }
+}

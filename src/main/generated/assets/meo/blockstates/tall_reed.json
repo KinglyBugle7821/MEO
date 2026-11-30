@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "meo:block/tall_reed_bottom"
+    },
+    "half=upper": {
+      "model": "meo:block/tall_reed_top"
+    }
+  }
+}

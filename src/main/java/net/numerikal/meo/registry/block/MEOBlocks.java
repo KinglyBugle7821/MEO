@@ -1,0 +1,444 @@
+package net.numerikal.meo.registry.block;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.numerikal.meo.block.*;
+
+import java.util.function.Function;
+
+public class MEOBlocks {
+    public static final Block WILD_CARROT = registerBlockItem(
+            MEOBlockItemIds.WILD_CARROT,
+            WildCarrotBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_POTATO = registerBlockItem(
+            MEOBlockItemIds.WILD_POTATO,
+            WildPotatoBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block REED = registerBlockItem(
+            MEOBlockItemIds.REED,
+            ReedBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WATER)
+                    .replaceable()
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block TALL_REED = registerBlockItem(
+            MEOBlockItemIds.TALL_REED,
+            TallReedBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WATER)
+                    .replaceable()
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block LOOSE_STONE = registerBlockItem(
+            MEOBlockItemIds.LOOSE_STONE,
+            FallenFeatureBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instabreak()
+                    .sound(SoundType.STONE)
+                    .noCollision()
+    );
+    public static final Block FLINT_NODULE = registerBlockItem(
+            MEOBlockItemIds.FLINT_NODULE,
+            FallenFeatureBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instabreak()
+                    .sound(SoundType.STONE)
+                    .noCollision()
+    );
+    public static final Block FALLEN_BRANCH = registerBlockItem(
+            MEOBlockItemIds.FALLEN_BRANCH,
+            FallenFeatureBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instabreak()
+                    .sound(SoundType.WOOD)
+                    .noCollision()
+    );
+
+    public static final Block LOOSE_DIRT = registerBlockItem(
+            MEOBlockItemIds.LOOSE_DIRT,
+            MEOLooseBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(1.5f, 0.5f)
+                    .sound(SoundType.GRAVEL)
+    );
+
+    public static final Block CAMPFIRE_BASE = registerBlockItem(
+            MEOBlockItemIds.CAMPFIRE_BASE,
+            CampfireBaseBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instabreak()
+                    .sound(SoundType.WOOD)
+    );
+    public static final Block CAMPFIRE = registerBlock(
+            MEOBlockIds.CAMPFIRE,
+            CampfireBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instabreak()
+                    .sound(SoundType.WOOD)
+                    .lightLevel(CampfireBlock::getLightEmission)
+    );
+
+    public static final Block GRASS_SHEAF = registerBlockItem(
+            MEOBlockItemIds.GRASS_SHEAF,
+            GrassSheafBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                        .ignitedByLava()
+    );
+
+    public static final Block DRYING_TRAY = registerBlockItem(
+            MEOBlockItemIds.DRYING_TRAY,
+            DryingTrayBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instabreak()
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+    );
+
+    public static final Block BREAKING_STONE = registerBlockItem(
+            MEOBlockItemIds.BREAKING_STONE,
+            BreakingStoneBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(7.0F, 6.0F)
+    );
+    public static final Block BREAKING_DEEPSLATE = registerBlockItem(
+            MEOBlockItemIds.BREAKING_DEEPSLATE,
+            BreakingStoneBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops()
+                    .strength(9.0F, 6.0F)
+    );
+
+    public static final Block OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.OAK_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block SPRUCE_STUMP = registerBlockItem(
+            MEOBlockItemIds.SPRUCE_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BIRCH_STUMP = registerBlockItem(
+            MEOBlockItemIds.BIRCH_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block JUNGLE_STUMP = registerBlockItem(
+            MEOBlockItemIds.JUNGLE_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block ACACIA_STUMP = registerBlockItem(
+            MEOBlockItemIds.ACACIA_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block DARK_OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.DARK_OAK_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block MANGROVE_STUMP = registerBlockItem(
+            MEOBlockItemIds.MANGROVE_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block CHERRY_STUMP = registerBlockItem(
+            MEOBlockItemIds.CHERRY_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block PALE_OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.PALE_OAK_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block WARPED_STUMP = registerBlockItem(
+            MEOBlockItemIds.WARPED_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD)
+    );
+    public static final Block CRIMSON_STUMP = registerBlockItem(
+            MEOBlockItemIds.CRIMSON_STUMP,
+            Block::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD)
+    );
+
+    public static final Block BREAKING_OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_OAK_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_SPRUCE_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_SPRUCE_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_BIRCH_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_BIRCH_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_JUNGLE_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_JUNGLE_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_ACACIA_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_ACACIA_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_DARK_OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_DARK_OAK_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_MANGROVE_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_MANGROVE_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_CHERRY_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_CHERRY_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_PALE_OAK_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_PALE_OAK_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_WARPED_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_WARPED_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD)
+    );
+    public static final Block BREAKING_CRIMSON_STUMP = registerBlockItem(
+            MEOBlockItemIds.BREAKING_CRIMSON_STUMP,
+            BreakingStumpBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(55, 5)
+                    .sound(SoundType.WOOD)
+    );
+
+    public static final Block BREAKING_OAK_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_OAK_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_SPRUCE_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_SPRUCE_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_BIRCH_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_BIRCH_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_JUNGLE_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_JUNGLE_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_ACACIA_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_ACACIA_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_DARK_OAK_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_DARK_OAK_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_MANGROVE_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_MANGROVE_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_CHERRY_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_CHERRY_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_PALE_OAK_LOG = registerBlockItem(
+            MEOBlockItemIds.BREAKING_PALE_OAK_LOG,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+    public static final Block BREAKING_WARPED_STEM = registerBlockItem(
+            MEOBlockItemIds.BREAKING_WARPED_STEM,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD)
+    );
+    public static final Block BREAKING_CRIMSON_STEM = registerBlockItem(
+            MEOBlockItemIds.BREAKING_CRIMSON_STEM,
+            BreakingLogBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD)
+    );
+
+    //registers block and its item counterpart
+    private static Block registerBlockItem(BlockItemId id, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+        Block block = registerBlock(id.block(), blockFactory, properties);
+
+        BlockItem blockItem = new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix().setId(id.item()));
+        Registry.register(BuiltInRegistries.ITEM, id.item(), blockItem);
+
+        return block;
+    }
+
+    //registers block, without its item counterpart
+    private static Block registerBlock(ResourceKey<Block> id, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties properties) {
+        Block block = blockFactory.apply(properties.setId(id));
+
+        return Registry.register(BuiltInRegistries.BLOCK, id, block);
+    }
+
+    public static void initialize(){}
+}

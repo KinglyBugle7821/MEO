@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meo:block/flint_nodule"
+    },
+    "facing=south": {
+      "model": "meo:block/flint_nodule",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meo:block/flint_nodule",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meo:block/flint_nodule",
+      "y": 270
+    }
+  }
+}

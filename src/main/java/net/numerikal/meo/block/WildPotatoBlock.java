@@ -1,0 +1,41 @@
+package net.numerikal.meo.block;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.numerikal.meo.data.MEOTags;
+
+public class WildPotatoBlock extends CropBlock {
+    public static final MapCodec<WildPotatoBlock> CODEC = simpleCodec(WildPotatoBlock::new);
+    private static final VoxelShape[] SHAPES = Block.boxes(7, age -> Block.column(16.0, 0.0, 2 + age));
+
+    @Override
+    public MapCodec<WildPotatoBlock> codec() {
+        return CODEC;
+    }
+
+    public WildPotatoBlock(final Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
+        return SHAPES[this.getAge(state)];
+    }
+
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.is(MEOTags.FERTILE_SOILS);
+    }
+    @Override
+    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+        BlockPos below = pos.below();
+        return mayPlaceOn(level.getBlockState(below), level, below);
+    }
+}

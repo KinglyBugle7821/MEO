@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,can_grill=false": {
+      "model": "meo:block/campfire_unlit_0"
+    },
+    "lit=true,can_grill=false": {
+      "model": "meo:block/campfire_lit_0"
+    },
+    "lit=false,can_grill=true": {
+      "model": "meo:block/campfire_unlit_1"
+    },
+    "lit=true,can_grill=true": {
+      "model": "meo:block/campfire_lit_1"
+    }
+  }
+}

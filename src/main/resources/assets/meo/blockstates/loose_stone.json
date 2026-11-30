@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meo:block/loose_stone"
+    },
+    "facing=south": {
+      "model": "meo:block/loose_stone",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "meo:block/loose_stone",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "meo:block/loose_stone",
+      "y": 270
+    }
+  }
+}

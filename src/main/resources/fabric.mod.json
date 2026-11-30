@@ -22,7 +22,7 @@
 			"net.numerikal.meo.client.MEOClient"
 		],
 		"fabric-datagen": [
-			"net.numerikal.meo.client.MEODataGenerator"
+			"net.numerikal.meo.client.datagen.MEODataGenerator"
 		]
 	},
 	"mixins": [

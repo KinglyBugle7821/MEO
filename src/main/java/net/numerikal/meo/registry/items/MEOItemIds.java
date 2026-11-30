@@ -1,0 +1,96 @@
+package net.numerikal.meo.registry.items;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.numerikal.meo.MEO;
+
+public class MEOItemIds {
+    public static final ResourceKey<Item> CLAY_LUMP = create("clay_lump");
+    public static final ResourceKey<Item> REED_BUNDLE = create("reed_bundle");
+
+    public static final ResourceKey<Item> WATER_POUCH = create("water_pouch");
+
+    public static final ResourceKey<Item> BANDAGE = create("bandage");
+
+    public static final ResourceKey<Item> WOOD_CHIP = create("wood_chip");
+
+    public static final ResourceKey<Item> TWINE = create("twine");
+
+    public static final ResourceKey<Item> DRIED_LEATHER = create("dried_leather");
+
+    public static final ResourceKey<Item> GRANITE_CHUNK = create("granite_chunk");
+    public static final ResourceKey<Item> ANDESITE_CHUNK = create("andesite_chunk");
+    public static final ResourceKey<Item> DIORITE_CHUNK = create("diorite_chunk");
+    public static final ResourceKey<Item> DRIPSTONE_CHUNK = create("dripstone_chunk");
+    public static final ResourceKey<Item> SULFUR_CHUNK = create("sulfur_chunk");
+    public static final ResourceKey<Item> CINNABAR_CHUNK = create("cinnabar_chunk");
+    public static final ResourceKey<Item> OBSIDIAN_SHARD = create("obsidian_shard");
+    public static final ResourceKey<Item> TUFF_CHUNK = create("tuff_chunk");
+    public static final ResourceKey<Item> CALCITE_CHUNK = create("calcite_chunk");
+    public static final ResourceKey<Item> SANDSTONE_CHUNK = create("sandstone_chunk");
+    public static final ResourceKey<Item> RED_SANDSTONE_CHUNK = create("red_sandstone_chunk");
+    public static final ResourceKey<Item> NETHERRACK_CHUNK = create("netherrack_chunk");
+    public static final ResourceKey<Item> BLACKSTONE_CHUNK = create("blackstone_chunk");
+    public static final ResourceKey<Item> BASALT_CHUNK = create("basalt_chunk");
+    public static final ResourceKey<Item> END_STONE_CHUNK = create("end_stone_chunk");
+
+    public static final ResourceKey<Item> PEBBLE = create("pebble");
+    public static final ResourceKey<Item> ROCK = create("rock");
+
+    public static final ResourceKey<Item> CLAY_CLUMP = create("clay_clump");
+    public static final ResourceKey<Item> DIRT_CLUMP = create("dirt_clump");
+    public static final ResourceKey<Item> GRAVEL_CLUMP = create("gravel_clump");
+    public static final ResourceKey<Item> MUD_CLUMP = create("mud_clump");
+    public static final ResourceKey<Item> SAND_CLUMP = create("sand_clump");
+    public static final ResourceKey<Item> RED_SAND_CLUMP = create("red_sand_clump");
+    public static final ResourceKey<Item> SOUL_CLUMP = create("soul_clump");
+
+    public static final ResourceKey<Item> DRIED_GRASS_SHEAF = create("dried_grass_sheaf");
+
+    public static final ResourceKey<Item> OAK_BARK = create("oak_bark");
+    public static final ResourceKey<Item> SPRUCE_BARK = create("spruce_bark");
+    public static final ResourceKey<Item> BIRCH_BARK = create("birch_bark");
+    public static final ResourceKey<Item> JUNGLE_BARK = create("jungle_bark");
+    public static final ResourceKey<Item> ACACIA_BARK = create("acacia_bark");
+    public static final ResourceKey<Item> DARK_OAK_BARK = create("dark_oak_bark");
+    public static final ResourceKey<Item> MANGROVE_BARK = create("mangrove_bark");
+    public static final ResourceKey<Item> CHERRY_BARK = create("cherry_bark");
+    public static final ResourceKey<Item> PALE_OAK_BARK = create("pale_oak_bark");
+    public static final ResourceKey<Item> CRIMSON_BARK = create("crimson_bark");
+    public static final ResourceKey<Item> WARPED_BARK = create("warped_bark");
+
+    public static final ResourceKey<Item> STEEL_INGOT = create("steel_ingot");
+
+    public static final ResourceKey<Item> FLINT_FLAKE = create("flint_flake");
+
+    public static final ResourceKey<Item> FLINT_HATCHET_HEAD = create("flint_hatchet_head");
+    public static final ResourceKey<Item> FLINT_PICK_HEAD = create("flint_pick_head");
+    public static final ResourceKey<Item> FLINT_SPADE_HEAD = create("flint_spade_head");
+    public static final ResourceKey<Item> FLINT_HOE_HEAD = create("flint_hoe_head");
+    public static final ResourceKey<Item> FLINT_KNIFE_HEAD = create("flint_knife_head");
+    public static final ResourceKey<Item> FLINT_SPEAR_HEAD = create("flint_spear_head");
+
+    public static final ResourceKey<Item> FLINT_HATCHET = create("flint_hatchet");
+    public static final ResourceKey<Item> FLINT_PICK = create("flint_pick");
+    public static final ResourceKey<Item> FLINT_SPADE = create("flint_spade");
+    public static final ResourceKey<Item> FLINT_HOE = create("flint_hoe");
+    public static final ResourceKey<Item> FLINT_KNIFE = create("flint_knife");
+    public static final ResourceKey<Item> FLINT_SPEAR = create("flint_spear");
+
+    public static final ResourceKey<Item> STEEL_SWORD = create("steel_sword");
+    public static final ResourceKey<Item> STEEL_SPEAR = create("steel_spear");
+    public static final ResourceKey<Item> STEEL_PICKAXE = create("steel_pickaxe");
+    public static final ResourceKey<Item> STEEL_AXE = create("steel_axe");
+    public static final ResourceKey<Item> STEEL_SHOVEL = create("steel_shovel");
+    public static final ResourceKey<Item> STEEL_HOE = create("steel_hoe");
+
+    public static final ResourceKey<Item> STEEL_HELMET = create("steel_helmet");
+    public static final ResourceKey<Item> STEEL_CHESTPLATE = create("steel_chestplate");
+    public static final ResourceKey<Item> STEEL_LEGGINGS = create("steel_leggings");
+    public static final ResourceKey<Item> STEEL_BOOTS = create("steel_boots");
+
+    public static ResourceKey<Item> create(String name) {
+        return ResourceKey.create(Registries.ITEM, MEO.id(name));
+    }
+}
