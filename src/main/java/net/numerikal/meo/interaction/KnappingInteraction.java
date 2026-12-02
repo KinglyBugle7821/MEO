@@ -1,14 +1,11 @@
 package net.numerikal.meo.interaction;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.network.payload.KnappingDataPayload;
 import net.numerikal.meo.network.payload.KnappingSyncPayload;
@@ -35,11 +32,7 @@ public class KnappingInteraction {
     }
 
     public static boolean isFacingStone(Level level, Player player) {
-        BlockPos playerPos = player.blockPosition();
-        Direction facing = player.getDirection();
-        BlockPos frontPos = playerPos.relative(facing);
-        BlockState frontState = level.getBlockState(frontPos);
-        return frontState.is(MEOTags.STONE_BLOCKS);
+        return InteractionConditions.isFacingBlockTag(level, player, MEOTags.STONE_BLOCKS);
     }
 
     public void processServerStrike(ServerPlayer player, KnappingDataPayload payload) {

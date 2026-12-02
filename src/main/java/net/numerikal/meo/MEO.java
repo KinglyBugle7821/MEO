@@ -8,6 +8,7 @@ import net.numerikal.meo.event.MEOSpoilageEvent;
 import net.numerikal.meo.event.MEOStoneBreakingEvent;
 import net.numerikal.meo.event.MEOWindDriftingEvent;
 import net.numerikal.meo.event.MEOWoodBreakingEvent;
+import net.numerikal.meo.interaction.PolishingInteraction;
 import net.numerikal.meo.network.MEONetworking;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
@@ -71,6 +72,7 @@ public class MEO implements ModInitializer {
 				PlayerTemperature.serverTick(player);
 				MEOWindDriftingEvent.serverTick(player);
 				MEOSpoilageEvent.serverTick(player);
+				PolishingInteraction.serverTick(player);
 			}
 		});
 	}

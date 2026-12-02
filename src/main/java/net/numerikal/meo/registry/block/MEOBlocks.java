@@ -158,7 +158,7 @@ public class MEOBlocks {
 
     public static final Block OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.OAK_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -166,7 +166,7 @@ public class MEOBlocks {
     );
     public static final Block SPRUCE_STUMP = registerBlockItem(
             MEOBlockItemIds.SPRUCE_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -174,7 +174,7 @@ public class MEOBlocks {
     );
     public static final Block BIRCH_STUMP = registerBlockItem(
             MEOBlockItemIds.BIRCH_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -182,7 +182,7 @@ public class MEOBlocks {
     );
     public static final Block JUNGLE_STUMP = registerBlockItem(
             MEOBlockItemIds.JUNGLE_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -190,7 +190,7 @@ public class MEOBlocks {
     );
     public static final Block ACACIA_STUMP = registerBlockItem(
             MEOBlockItemIds.ACACIA_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -198,7 +198,7 @@ public class MEOBlocks {
     );
     public static final Block DARK_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.DARK_OAK_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -206,7 +206,7 @@ public class MEOBlocks {
     );
     public static final Block MANGROVE_STUMP = registerBlockItem(
             MEOBlockItemIds.MANGROVE_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -214,7 +214,7 @@ public class MEOBlocks {
     );
     public static final Block CHERRY_STUMP = registerBlockItem(
             MEOBlockItemIds.CHERRY_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -222,7 +222,7 @@ public class MEOBlocks {
     );
     public static final Block PALE_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.PALE_OAK_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -230,7 +230,7 @@ public class MEOBlocks {
     );
     public static final Block WARPED_STUMP = registerBlockItem(
             MEOBlockItemIds.WARPED_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
@@ -238,7 +238,7 @@ public class MEOBlocks {
     );
     public static final Block CRIMSON_STUMP = registerBlockItem(
             MEOBlockItemIds.CRIMSON_STUMP,
-            Block::new, BlockBehaviour.Properties.of()
+            StumpBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)

@@ -170,8 +170,8 @@
   "key.meo.open_injury": "Open Injury",
   "key.meo.switch_hud": "HUD Switcher",
   "key.meo.open_meo_attributes_key": "Attribute Key",
-  "key.meo.knapping": "Knapping",
-  "key.meo.knapping_strike": "Knapping Strike",
+  "key.meo.interact": "Interact",
+  "key.meo.interaction_action": "Interaction Action",
 
   "death.attack.overheating": "%1$s evaporated",
   "death.attack.bleeding": "%1$s bleed to death",
@@ -182,6 +182,7 @@
 
 
   "creativeTab.meoCreativeTab": "MEO Creative Tab",
-  "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!"
+  "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!",
+  "interaction.meo.none_available": "§cNothing to interact with here"
 
 }

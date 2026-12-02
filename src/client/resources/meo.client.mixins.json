@@ -3,7 +3,7 @@
 	"package": "net.numerikal.meo.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"KnappingMouseMixin"
+		"InteractionMouseMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

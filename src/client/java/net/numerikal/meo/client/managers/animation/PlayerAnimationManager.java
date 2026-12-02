@@ -1,10 +1,9 @@
-package net.numerikal.meo.client.animation;
+package net.numerikal.meo.client.managers.animation;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.resources.Identifier;
-import net.numerikal.meo.client.animation.PlayerAnimationRegistry;
 
 public final class PlayerAnimationManager {
     private PlayerAnimationManager(){}

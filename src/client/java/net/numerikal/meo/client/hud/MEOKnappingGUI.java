@@ -3,15 +3,11 @@ package net.numerikal.meo.client.hud;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.client.animation.MEOPlayerAnimations;
-import net.numerikal.meo.client.animation.PlayerAnimationManager;
 import net.numerikal.meo.network.payload.KnappingDataPayload;
-import org.jspecify.annotations.Nullable;
 
 public class MEOKnappingGUI {
     public static boolean visible = false;
@@ -24,25 +20,16 @@ public class MEOKnappingGUI {
         totalTickProgress = 0;
     }
 
-    public static void close(@Nullable AbstractClientPlayer player) {
+    public static void close() {
         if (visible) {
             visible = false;
             totalTickProgress = 0;
-            if (player != null) {
-                PlayerAnimationManager.playAnimation(player, MEOPlayerAnimations.KNAPPING_STAND);
-            }
         }
     }
 
     public static void reset() {
         visible = false;
         totalTickProgress = 0;
-    }
-
-    public static void syncFromServer(boolean active, @Nullable AbstractClientPlayer player) {
-        if (!active) {
-            close(player);
-        }
     }
 
     public static HudElement hudLayer() {

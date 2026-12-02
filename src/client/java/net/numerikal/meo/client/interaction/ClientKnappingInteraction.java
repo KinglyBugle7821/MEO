@@ -1,31 +1,103 @@
 package net.numerikal.meo.client.interaction;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.numerikal.meo.client.animation.MEOPlayerAnimations;
-import net.numerikal.meo.client.animation.PlayerAnimationManager;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.resources.Identifier;
+import net.numerikal.meo.MEO;
+import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.hud.MEOKnappingGUI;
+import net.numerikal.meo.client.managers.interaction.ClientInteraction;
+import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
+import net.numerikal.meo.interaction.KnappingInteraction;
+import net.numerikal.meo.network.payload.KnappingDataPayload;
+import org.jspecify.annotations.Nullable;
 
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+public class ClientKnappingInteraction extends ClientInteraction {
+    public static final Identifier ID = MEO.id("knapping");
+    private static final long ACTION_COOLDOWN_MS = 500L;
 
-public class ClientKnappingInteraction {
-    private static final Map<UUID, Long> LAST_CLICK_TIMES = new ConcurrentHashMap<>();
-    private static final long COOLDOWN = 500;
+    @Override
+    public Identifier getId() {
+        return ID;
+    }
 
-    public static void onClientKnapping(Minecraft client) {
-        AbstractClientPlayer player = client.player;
-        if (player == null) return;
-        long now = System.currentTimeMillis();
-        long lastClickTime = LAST_CLICK_TIMES.getOrDefault(player.getUUID(), 0L);
-        if (!MEOKnappingGUI.visible || now - lastClickTime < COOLDOWN) return;
-        LAST_CLICK_TIMES.put(player.getUUID(), now);
-        PlayerAnimationManager.playAnimation(player, MEOPlayerAnimations.KNAPPING);
+    @Override
+    public Identifier getStartAnimation() {
+        return MEOPlayerAnimations.KNAPPING_KNEEL;
+    }
+
+    @Override
+    public @Nullable Identifier getActionAnimation() {
+        return MEOPlayerAnimations.KNAPPING;
+    }
+
+    @Override
+    public @Nullable Identifier getEndAnimation() {
+        return MEOPlayerAnimations.KNAPPING_STAND;
+    }
+
+    @Override
+    public boolean canStart(Minecraft client, LocalPlayer player) {
+        return client.level != null && KnappingInteraction.isFacingStone(client.level, player);
+    }
+
+    @Override
+    public boolean isContinuous() {
+        return true;
+    }
+
+    @Override
+    public long getActionCooldownMs() {
+        return ACTION_COOLDOWN_MS;
+    }
+
+    @Override
+    public boolean locksMovement() {
+        return true;
+    }
+
+    @Override
+    public boolean locksCamera() {
+        return true;
+    }
+
+    @Override
+    public boolean blocksAttackKey() {
+        return true;
+    }
+
+    @Override
+    public void onStart(Minecraft client, LocalPlayer player) {
+        MEOKnappingGUI.open();
+    }
+
+    @Override
+    public void onAction(Minecraft client, LocalPlayer player) {
+        if (!MEOKnappingGUI.visible) return;
         MEOKnappingGUI.processStrike(player);
     }
 
-    public static void reset() {
-        LAST_CLICK_TIMES.clear();
+    @Override
+    public void onEnd(Minecraft client, @Nullable LocalPlayer player, boolean cancelled) {
+        MEOKnappingGUI.close();
+        if (cancelled && client.getConnection() != null) {
+            ClientPlayNetworking.send(new KnappingDataPayload(false, 0));
+        }
+    }
+
+    @Override
+    public void reset() {
+        MEOKnappingGUI.reset();
+    }
+
+    public static void syncFromServer(boolean active, Minecraft client) {
+        if (!active) {
+            if (ClientInteractionManager.isActive(ID)) {
+                ClientInteractionManager.stopIfActive(ID, client, false);
+            } else {
+                MEOKnappingGUI.close();
+            }
+        }
     }
 }

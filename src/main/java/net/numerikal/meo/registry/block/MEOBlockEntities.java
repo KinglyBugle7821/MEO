@@ -17,6 +17,20 @@ public class MEOBlockEntities {
             register("campfire", CampfireBlockEntity::new, MEOBlocks.CAMPFIRE);
     public static final BlockEntityType<DryingTrayBlockEntity> DRYING_TRAY_BLOCK_ENTITY =
             register("drying_tray", DryingTrayBlockEntity::new, MEOBlocks.DRYING_TRAY);
+    public static final BlockEntityType<StumpBlockEntity> STUMP_BLOCK_ENTITY =
+            register("stump", StumpBlockEntity::new,
+                    MEOBlocks.OAK_STUMP,
+                    MEOBlocks.SPRUCE_STUMP,
+                    MEOBlocks.BIRCH_STUMP,
+                    MEOBlocks.JUNGLE_STUMP,
+                    MEOBlocks.ACACIA_STUMP,
+                    MEOBlocks.DARK_OAK_STUMP,
+                    MEOBlocks.MANGROVE_STUMP,
+                    MEOBlocks.CHERRY_STUMP,
+                    MEOBlocks.PALE_OAK_STUMP,
+                    MEOBlocks.CRIMSON_STUMP,
+                    MEOBlocks.WARPED_STUMP
+                    );
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,

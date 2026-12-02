@@ -3,19 +3,24 @@ package net.numerikal.meo.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.client.animation.PlayerAnimationRegistry;
+import net.numerikal.meo.client.managers.animation.PlayerAnimationRegistry;
 import net.numerikal.meo.client.event.MEOTooltipEvent;
 import net.numerikal.meo.client.hud.*;
+import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
+import net.numerikal.meo.client.managers.interaction.ClientInteractionRegistry;
 import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
+import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.keybind.KeyHandler;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.renderer.CampfireBlockEntityRenderer;
 import net.numerikal.meo.client.renderer.DryingTrayBlockEntityRenderer;
+import net.numerikal.meo.client.renderer.StumpBlockEntityRenderer;
 import net.numerikal.meo.network.payload.KnappingSyncPayload;
+import net.numerikal.meo.network.payload.PolishingSyncPayload;
 import net.numerikal.meo.network.payload.SeasonDataPayload;
 import net.numerikal.meo.network.payload.WindDataPayload;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -38,27 +43,37 @@ public class MEOClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(
 				KnappingSyncPayload.TYPE,
 				(payload, context) -> context.client().execute(() ->
-						MEOKnappingGUI.syncFromServer(payload.active(), context.player())
+						ClientKnappingInteraction.syncFromServer(payload.active(), context.client())
+				)
+		);
+		ClientPlayNetworking.registerGlobalReceiver(
+				PolishingSyncPayload.TYPE,
+				(payload, context) -> context.client().execute(() ->
+						ClientPolishingInteraction.syncFromServer(payload.active(), payload.progress(), context.client())
 				)
 		);
 
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientEnvironmentData.reset();
-			MEOKnappingGUI.reset();
-			ClientKnappingInteraction.reset();
+			ClientInteractionManager.reset();
 		});
 
+		ClientInteractionRegistry.register();
 		KeyHandler.register();
 		PlayerAnimationRegistry.register();
 		new MEOTooltipEvent();
 
-		BlockEntityRendererRegistry.register(
+		BlockEntityRenderers.register(
 				MEOBlockEntities.CAMPFIRE_BLOCK_ENTITY,
 				CampfireBlockEntityRenderer::new
 		);
-		BlockEntityRendererRegistry.register(
+		BlockEntityRenderers.register(
 				MEOBlockEntities.DRYING_TRAY_BLOCK_ENTITY,
 				DryingTrayBlockEntityRenderer::new
+		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.STUMP_BLOCK_ENTITY,
+				StumpBlockEntityRenderer::new
 		);
 
 		HudElementRegistry.attachElementAfter(
@@ -66,13 +81,13 @@ public class MEOClient implements ClientModInitializer {
 				MEO.id("effect_gui"),
 				MEOEffectGUI.hudLayer()
 		);
-		HudElementRegistry.addLast(MEO.id("temp_bar_gui"), MEOTempBarGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("hydration_gui"), MEOHydrationGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("nutrition_gui"), MEONutritionGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("stamina_gui"), MEOStaminaGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("fatigue_gui"), MEOFatigueGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("injury_gui"), MEOInjuryGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("knapping_gui"), MEOKnappingGUI.hudLayer());
-		HudElementRegistry.addLast(MEO.id("attributes_gui"), MEOAttributesGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("temp_bar_gui"), MEOTempBarGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("hydration_gui"), MEOHydrationGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("nutrition_gui"), MEONutritionGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("stamina_gui"), MEOStaminaGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("fatigue_gui"), MEOFatigueGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("injury_gui"), MEOInjuryGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("knapping_gui"), MEOKnappingGUI.hudLayer());
+		HudElementRegistry.addFirst(MEO.id("attributes_gui"), MEOAttributesGUI.hudLayer());
 	}
 }

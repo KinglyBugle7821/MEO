@@ -8,8 +8,11 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.interaction.KnappingInteraction;
+import net.numerikal.meo.interaction.PolishingInteraction;
 import net.numerikal.meo.network.payload.KnappingDataPayload;
 import net.numerikal.meo.network.payload.KnappingSyncPayload;
+import net.numerikal.meo.network.payload.PolishingDataPayload;
+import net.numerikal.meo.network.payload.PolishingSyncPayload;
 import net.numerikal.meo.network.payload.SeasonDataPayload;
 import net.numerikal.meo.network.payload.WindDataPayload;
 import net.numerikal.meo.registry.misc.MEOAttachments;
@@ -34,29 +37,48 @@ public class MEONetworking {
                 KnappingDataPayload.TYPE,
                 KnappingDataPayload.CODEC
         );
+        PayloadTypeRegistry.clientboundPlay().register(
+                PolishingSyncPayload.TYPE,
+                PolishingSyncPayload.CODEC
+        );
+        PayloadTypeRegistry.serverboundPlay().register(
+                PolishingDataPayload.TYPE,
+                PolishingDataPayload.CODEC
+        );
 
         ServerPlayNetworking.registerGlobalReceiver(
                 KnappingDataPayload.TYPE,
                 (payload, context) -> KnappingInteraction.forPlayer(context.player()).processServerStrike(context.player(), payload)
+        );
+        ServerPlayNetworking.registerGlobalReceiver(
+                PolishingDataPayload.TYPE,
+                (payload, context) -> PolishingInteraction.forPlayer(context.player()).processServerAction(context.player(), payload)
         );
 
         ServerPlayConnectionEvents.JOIN.register(
                 (handler, sender, server) -> syncPlayer(handler.player)
         );
         ServerPlayConnectionEvents.DISCONNECT.register(
-                (handler, server) -> KnappingInteraction.removePlayer(handler.player.getUUID())
+                (handler, server) -> {
+                    KnappingInteraction.removePlayer(handler.player.getUUID());
+                    PolishingInteraction.removePlayer(handler.player.getUUID());
+                }
         );
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(
                 (player, origin, destination) -> {
                     KnappingInteraction.removePlayer(player.getUUID());
+                    PolishingInteraction.removePlayer(player.getUUID());
                     ServerPlayNetworking.send(player, new KnappingSyncPayload(false, 0));
+                    ServerPlayNetworking.send(player, new PolishingSyncPayload(false, 0));
                     syncPlayer(player);
                 }
         );
         ServerPlayerEvents.AFTER_RESPAWN.register(
                 (oldPlayer, newPlayer, alive) -> {
                     KnappingInteraction.removePlayer(newPlayer.getUUID());
+                    PolishingInteraction.removePlayer(newPlayer.getUUID());
                     ServerPlayNetworking.send(newPlayer, new KnappingSyncPayload(false, 0));
+                    ServerPlayNetworking.send(newPlayer, new PolishingSyncPayload(false, 0));
                     syncPlayer(newPlayer);
                 }
         );

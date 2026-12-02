@@ -1,4 +1,4 @@
-package net.numerikal.meo.client.animation;
+package net.numerikal.meo.client.managers.animation;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
