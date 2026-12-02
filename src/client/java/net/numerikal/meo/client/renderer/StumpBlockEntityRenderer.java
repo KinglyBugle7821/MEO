@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.phys.Vec3;
@@ -44,7 +45,9 @@ public class StumpBlockEntityRenderer implements BlockEntityRenderer<StumpBlockE
     @Override
     public void extractRenderState(StumpBlockEntity blockEntity, StumpBlockEntityRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
-        state.lightCoords = 0xF000F0;
+        if (blockEntity.getLevel() != null) {
+            state.lightCoords = LightCoordsUtil.getLightCoords(blockEntity.getLevel(), blockEntity.getBlockPos().above());
+        }
         for (int slot = 0; slot < state.items.size(); slot++) {
             state.items.set(slot, blockEntity.getItem(slot).copy());
         }

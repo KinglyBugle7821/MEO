@@ -4,7 +4,10 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,6 +15,7 @@ import net.numerikal.meo.block.StumpBlock;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.network.payload.PolishingDataPayload;
 import net.numerikal.meo.network.payload.PolishingSyncPayload;
+import net.numerikal.meo.registry.items.MEOItems;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -47,6 +51,10 @@ public class PolishingInteraction {
                         && state.hasProperty(StumpBlock.CAN_CRAFT)
                         && !state.getValue(StumpBlock.CAN_CRAFT));
     }
+    public static boolean isHoldingFlake(Player player){
+        ItemStack stack = player.getMainHandItem();
+        return stack.is(MEOItems.FLINT_FLAKE);
+    }
 
     public void processServerAction(ServerPlayer player, PolishingDataPayload payload) {
         if (!payload.active()) {
@@ -65,6 +73,7 @@ public class PolishingInteraction {
         polishing = true;
         polishingProgress = 0;
         targetPos = InteractionConditions.getFrontBlockPos(player);
+        player.level().playSound(null, targetPos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
         ServerPlayNetworking.send(player, new PolishingSyncPayload(true, 0));
     }
 

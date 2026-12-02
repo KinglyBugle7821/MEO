@@ -3,6 +3,8 @@ package net.numerikal.meo.interaction;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -79,6 +81,12 @@ public class KnappingInteraction {
             } else if (knappingPoint < 0) {
                 offHandItem.consume(1, player);
                 knappingProgress = 0;
+            }
+
+            if (knappingPoint < 0) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
+            } else {
+                level.playSound(null, InteractionConditions.getFrontBlockPos(player), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
 
             boolean canContinue = !offHandItem.isEmpty() && level.getServer().getRecipeManager().getRecipeFor(

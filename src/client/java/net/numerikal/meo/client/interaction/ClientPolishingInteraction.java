@@ -66,7 +66,7 @@ public class ClientPolishingInteraction extends ClientInteraction {
     @Override
     public void onAction(Minecraft client, LocalPlayer player) {
         if (polishing) return;
-        if (client.level == null || !PolishingInteraction.isFacingStump(client.level, player)) {
+        if (client.level == null || !(PolishingInteraction.isFacingStump(client.level, player) && PolishingInteraction.isHoldingFlake(player)) ) {
             ClientInteractionManager.stopIfActive(ID, client, true);
             return;
         }
