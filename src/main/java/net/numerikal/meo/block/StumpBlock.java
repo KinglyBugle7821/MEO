@@ -43,12 +43,8 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
 
-        //If CAN_CRAFT is false, then the block checks if the player will polish the stump block
-        if (!state.getValue(CAN_CRAFT)) {
-
-
-            return InteractionResult.PASS;
-        } else { // Puts item into the inventory of Stump Block
+        if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
+        else {
             if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
             OptionalInt hitSlot = getHitSlot(hitResult);

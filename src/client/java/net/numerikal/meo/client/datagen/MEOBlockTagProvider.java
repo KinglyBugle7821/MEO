@@ -138,7 +138,6 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.PALE_OAK_STUMP)
                 .add(MEOBlockItemIds.WARPED_STUMP)
                 .add(MEOBlockItemIds.CRIMSON_STUMP);
-
         builder(BREAKING_LOGS)
                 .add(MEOBlockItemIds.BREAKING_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_SPRUCE_LOG)

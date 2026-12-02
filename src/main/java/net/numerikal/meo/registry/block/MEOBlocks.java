@@ -72,6 +72,7 @@ public class MEOBlocks {
                     .instabreak()
                     .sound(SoundType.STONE)
                     .noCollision()
+                    .pushReaction(PushReaction.DESTROY)
     );
     public static final Block FLINT_NODULE = registerBlockItem(
             MEOBlockItemIds.FLINT_NODULE,
@@ -81,6 +82,7 @@ public class MEOBlocks {
                     .instabreak()
                     .sound(SoundType.STONE)
                     .noCollision()
+                    .pushReaction(PushReaction.DESTROY)
     );
     public static final Block FALLEN_BRANCH = registerBlockItem(
             MEOBlockItemIds.FALLEN_BRANCH,
@@ -90,6 +92,7 @@ public class MEOBlocks {
                     .instabreak()
                     .sound(SoundType.WOOD)
                     .noCollision()
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block LOOSE_DIRT = registerBlockItem(
@@ -99,6 +102,7 @@ public class MEOBlocks {
                     .mapColor(MapColor.DIRT)
                     .strength(1.5f, 0.5f)
                     .sound(SoundType.GRAVEL)
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block CAMPFIRE_BASE = registerBlockItem(
@@ -108,6 +112,7 @@ public class MEOBlocks {
                     .mapColor(MapColor.WOOD)
                     .instabreak()
                     .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.DESTROY)
     );
     public static final Block CAMPFIRE = registerBlock(
             MEOBlockIds.CAMPFIRE,
@@ -117,6 +122,7 @@ public class MEOBlocks {
                     .instabreak()
                     .sound(SoundType.WOOD)
                     .lightLevel(CampfireBlock::getLightEmission)
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block GRASS_SHEAF = registerBlockItem(
@@ -126,7 +132,8 @@ public class MEOBlocks {
                     .mapColor(MapColor.COLOR_GREEN)
                     .instabreak()
                     .sound(SoundType.GRASS)
-                        .ignitedByLava()
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block DRYING_TRAY = registerBlockItem(
@@ -137,6 +144,7 @@ public class MEOBlocks {
                     .instabreak()
                     .sound(SoundType.WOOD)
                     .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block BREAKING_STONE = registerBlockItem(
@@ -163,6 +171,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block SPRUCE_STUMP = registerBlockItem(
             MEOBlockItemIds.SPRUCE_STUMP,
@@ -170,7 +179,9 @@ public class MEOBlocks {
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
-                    .sound(SoundType.WOOD).ignitedByLava()
+                    .sound(SoundType.WOOD)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BIRCH_STUMP = registerBlockItem(
             MEOBlockItemIds.BIRCH_STUMP,
@@ -179,6 +190,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block JUNGLE_STUMP = registerBlockItem(
             MEOBlockItemIds.JUNGLE_STUMP,
@@ -187,6 +199,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block ACACIA_STUMP = registerBlockItem(
             MEOBlockItemIds.ACACIA_STUMP,
@@ -195,6 +208,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block DARK_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.DARK_OAK_STUMP,
@@ -203,6 +217,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block MANGROVE_STUMP = registerBlockItem(
             MEOBlockItemIds.MANGROVE_STUMP,
@@ -211,6 +226,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block CHERRY_STUMP = registerBlockItem(
             MEOBlockItemIds.CHERRY_STUMP,
@@ -219,6 +235,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block PALE_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.PALE_OAK_STUMP,
@@ -227,6 +244,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block WARPED_STUMP = registerBlockItem(
             MEOBlockItemIds.WARPED_STUMP,
@@ -235,6 +253,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block CRIMSON_STUMP = registerBlockItem(
             MEOBlockItemIds.CRIMSON_STUMP,
@@ -243,6 +262,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.BLOCK)
     );
 
     public static final Block BREAKING_OAK_STUMP = registerBlockItem(
@@ -252,6 +272,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_SPRUCE_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_SPRUCE_STUMP,
@@ -260,6 +281,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_BIRCH_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_BIRCH_STUMP,
@@ -268,6 +290,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_JUNGLE_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_JUNGLE_STUMP,
@@ -276,6 +299,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_ACACIA_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_ACACIA_STUMP,
@@ -284,6 +308,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_DARK_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_DARK_OAK_STUMP,
@@ -292,6 +317,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_MANGROVE_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_MANGROVE_STUMP,
@@ -300,6 +326,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_CHERRY_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_CHERRY_STUMP,
@@ -308,6 +335,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_PALE_OAK_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_PALE_OAK_STUMP,
@@ -316,6 +344,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD).ignitedByLava()
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_WARPED_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_WARPED_STUMP,
@@ -324,6 +353,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.BLOCK)
     );
     public static final Block BREAKING_CRIMSON_STUMP = registerBlockItem(
             MEOBlockItemIds.BREAKING_CRIMSON_STUMP,
@@ -332,6 +362,7 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(55, 5)
                     .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.BLOCK)
     );
 
     public static final Block BREAKING_OAK_LOG = registerBlockItem(
