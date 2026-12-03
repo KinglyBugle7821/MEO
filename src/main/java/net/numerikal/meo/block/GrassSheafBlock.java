@@ -48,7 +48,7 @@ public class GrassSheafBlock extends BaseEntityBlock {
     }
 
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-        return !state.is(BlockTags.AIR);
+        return state.isFaceSturdy(level, pos, Direction.UP);
     }
     @Override
     protected BlockState updateShape(

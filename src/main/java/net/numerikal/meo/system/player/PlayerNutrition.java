@@ -18,7 +18,7 @@ public class PlayerNutrition {
 
         ServerLevel level = player.level();
 
-        if (player.tickCount % 20 == 0) {
+        if (player.tickCount % 20 * 30 == 0) {
             carbs -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
             proteins -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
             fats -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
