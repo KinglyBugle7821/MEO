@@ -29,9 +29,12 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.numerikal.meo.block.*;
+import net.numerikal.meo.block.CampfireBlock;
+import net.numerikal.meo.block.GrassSheafBlock;
+import net.numerikal.meo.block.WildCarrotBlock;
+import net.numerikal.meo.block.WildPotatoBlock;
 import net.numerikal.meo.data.MEOTags;
-import net.numerikal.meo.registry.block.*;
+import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 
 import java.util.List;
@@ -45,6 +48,9 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        dropSelf(MEOBlocks.DRYING_TRAY);
+        add(MEOBlocks.CAMPFIRE, createCampfireDrop());
+
         add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
         add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
 
@@ -55,6 +61,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(MEOBlocks.REED, createFibrousBlockDrop(MEOBlocks.REED, MEOItems.REED_BUNDLE));
         add(MEOBlocks.TALL_REED, createFibrousBlockDrop(MEOBlocks.TALL_REED, MEOItems.REED_BUNDLE));
 
+        add(MEOBlocks.LOOSE_DIRT, createClumpDrop(MEOBlocks.LOOSE_DIRT, MEOBlocks.LOOSE_DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
         add(Blocks.DIRT, createClumpDrop(Blocks.DIRT, Blocks.DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
         add(Blocks.COARSE_DIRT, createClumpDrop(Blocks.COARSE_DIRT, Blocks.COARSE_DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
         add(Blocks.DIRT_PATH, createClumpDrop(Blocks.DIRT_PATH, Blocks.DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
@@ -150,6 +157,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(Blocks.WARPED_HYPHAE, createClumpDrop(Blocks.WARPED_HYPHAE, Blocks.WARPED_HYPHAE.asItem(), MEOItems.WOOD_CHIP, 1f, 4f, ItemTags.AXES));
         add(Blocks.STRIPPED_WARPED_HYPHAE, createClumpDrop(Blocks.STRIPPED_WARPED_HYPHAE, Blocks.STRIPPED_WARPED_HYPHAE.asItem(), MEOItems.WOOD_CHIP, 1f, 4f, ItemTags.AXES));
 
+        add(MEOBlocks.GRASS_SHEAF, createGrassSheafDrop());
         add(Blocks.SHORT_GRASS, block -> this.createGrassDrops(block)
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
@@ -161,26 +169,46 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         )
                 )
         );
-        add(MEOBlocks.GRASS_SHEAF,
-                LootTable.lootTable()
-                        .withPool(
-                                LootPool.lootPool()
-                                        .setRolls(ConstantValue.exactly(1))
-                                        .add(
-                                                AlternativesEntry.alternatives(
-                                                        LootItem.lootTableItem(MEOItems.DRIED_GRASS_SHEAF)
-                                                                .when(
-                                                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.GRASS_SHEAF)
-                                                                                .setProperties(
-                                                                                        StatePropertiesPredicate.Builder.properties()
-                                                                                                .hasProperty(GrassSheafBlock.IS_DRY, true)
-                                                                                )
-                                                                ),
-                                                        LootItem.lootTableItem(MEOBlocks.GRASS_SHEAF)
-                                                )
+    }
+
+    private LootTable.Builder createGrassSheafDrop() {
+        return LootTable.lootTable()
+                .withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(
+                                        AlternativesEntry.alternatives(
+                                                LootItem.lootTableItem(MEOItems.DRIED_GRASS_SHEAF)
+                                                        .when(
+                                                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.GRASS_SHEAF)
+                                                                        .setProperties(
+                                                                                StatePropertiesPredicate.Builder.properties()
+                                                                                        .hasProperty(GrassSheafBlock.IS_DRY, true)
+                                                                        )
+                                                        ),
+                                                LootItem.lootTableItem(MEOBlocks.GRASS_SHEAF)
                                         )
-                        )
-        );
+                                )
+                );
+    }
+    private LootTable.Builder createCampfireDrop(){
+        return LootTable.lootTable()
+                .withPool(
+                        LootPool.lootPool()
+                                .setRolls(ConstantValue.exactly(1))
+                                .add(
+                                        AlternativesEntry.alternatives(
+                                                LootItem.lootTableItem(Items.CHARCOAL)
+                                                        .when(
+                                                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.CAMPFIRE)
+                                                                        .setProperties(
+                                                                                StatePropertiesPredicate.Builder.properties()
+                                                                                        .hasProperty(CampfireBlock.BURNT, true)
+                                                                        )
+                                                        )
+                                        )
+                                )
+                );
     }
 
     private LootTable.Builder createWildCropBlockDrop(Block cropBlock, IntegerProperty ageProperty, Item drop) {
@@ -202,7 +230,6 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         )
         );
     }
-
     private LootTable.Builder createFibrousBlockDrop(Block fibrousBlock, Item drop){
         HolderGetter<Enchantment> enchantmentLookup =
                 registries.lookupOrThrow(Registries.ENCHANTMENT);
@@ -246,6 +273,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         ))
                 );
     }
+
     private LootTable.Builder createClumpDrop(Block silkTouchBlock, Item toolBlock, Item dropItem, float min, float max, TagKey<Item> toolTag) {
         HolderGetter<Enchantment> enchantmentLookup =
                 registries.lookupOrThrow(Registries.ENCHANTMENT);
@@ -289,7 +317,6 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         ))
                 );
     }
-
     private LootTable.Builder createClumpDrop(Block silkTouchBlock, Item dropItem, float min, float max, TagKey<Item> toolTag) {
         HolderGetter<Enchantment> enchantmentLookup =
                 registries.lookupOrThrow(Registries.ENCHANTMENT);

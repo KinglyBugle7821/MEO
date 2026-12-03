@@ -6,8 +6,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.ItemTags;
-import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.registry.items.MEOItemIds;
 
 import java.util.concurrent.CompletableFuture;

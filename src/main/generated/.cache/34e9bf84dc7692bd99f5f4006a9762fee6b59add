@@ -1,7 +1,10 @@
 // 26.2	-999999999-01-01T00:00:00	MEO/Block Loot Tables
+6a4d46192c496c366c93b66c543cec76e3215904 data/meo/loot_table/blocks/campfire.json
+139c26b1c1ce3a3b30b0d2378d8edfe1d7c80372 data/meo/loot_table/blocks/drying_tray.json
 4c6170851e200ee840546f1384f90163417dfe19 data/meo/loot_table/blocks/fallen_branch.json
 fc23ab8c16fc7e35dec236172dd82b732e39747e data/meo/loot_table/blocks/flint_nodule.json
 66dc55252021c9d57408e021fbea7f95cd611089 data/meo/loot_table/blocks/grass_sheaf.json
+3f86ea467f7e1990d72b02db83d91671a3fb928f data/meo/loot_table/blocks/loose_dirt.json
 1211c0d9545a7020acd625866da73783e33123d6 data/meo/loot_table/blocks/loose_stone.json
 77528739a0f8d4dc29e9e852020101603478f1d5 data/meo/loot_table/blocks/reed.json
 70a5c7618997791dc0a589fcd7f3e96f73af5526 data/meo/loot_table/blocks/tall_reed.json

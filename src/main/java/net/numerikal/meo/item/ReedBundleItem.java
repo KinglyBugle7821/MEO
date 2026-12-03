@@ -1,6 +1,7 @@
 package net.numerikal.meo.item;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -23,7 +24,7 @@ public class ReedBundleItem extends Item {
         BlockPos clickedPos = context.getClickedPos();
         BlockState state = level.getBlockState(clickedPos);
         boolean canBeReplaced = state.canBeReplaced();
-        if (state.isAir()) return InteractionResult.PASS;
+        if (state.isAir() || !state.isFaceSturdy(level, clickedPos, Direction.UP)) return InteractionResult.PASS;
 
         if (canBeReplaced) return placeSheaf(context, clickedPos);
         else return switch (context.getClickedFace()){

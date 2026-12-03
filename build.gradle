@@ -14,6 +14,7 @@ repositories {
 		name = "RedlanceMinecraft"
 		url = uri("https://repo.redlance.org/public")
 	}
+	maven { url "https://maven.shedaniel.me" }
 }
 
 loom {
@@ -42,6 +43,12 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation("com.zigythebird.playeranim:PlayerAnimationLibFabric:$pal_version")
+
+	implementation "me.shedaniel:RoughlyEnoughItems-api-fabric:26.2.820"
+	implementation "me.shedaniel:RoughlyEnoughItems-fabric:26.2.820"
+
+	include api("dev.architectury:architectury-fabric:21.0.4")
+	compileOnly("me.shedaniel.cloth:basic-math:0.6.1")
 }
 
 processResources {

@@ -23,6 +23,12 @@
 		],
 		"fabric-datagen": [
 			"net.numerikal.meo.client.datagen.MEODataGenerator"
+		],
+		"rei_client": [
+			"net.numerikal.meo.client.compat.rei.MEOREIClient"
+		],
+		"rei_common": [
+			"net.numerikal.meo.compat.rei.MEOREICommon"
 		]
 	},
 	"mixins": [

@@ -179,7 +179,9 @@
   "death.attack.dehydration": "%1$s lacked water",
   "death.attack.infection": "%1$s died of infection",
 
-
+  "menu.meo.knapping": "Knapping",
+  "menu.meo.grilling": "Grilling",
+  "menu.meo.drying": "Drying",
 
   "creativeTab.meoCreativeTab": "MEO Creative Tab",
   "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!",

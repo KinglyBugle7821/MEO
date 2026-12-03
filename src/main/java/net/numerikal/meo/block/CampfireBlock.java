@@ -42,6 +42,7 @@ import org.jspecify.annotations.Nullable;
 public class CampfireBlock extends BaseEntityBlock {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     public static final BooleanProperty CAN_GRILL = BooleanProperty.create("can_grill");
+    public static final BooleanProperty BURNT = BooleanProperty.create("burnt");
 
     public static final VoxelShape SHAPE_0 = Block.box(3, 0, 3, 13, 12, 13);
     public static final VoxelShape SHAPE_1 = Shapes.or(
@@ -53,14 +54,14 @@ public class CampfireBlock extends BaseEntityBlock {
     public CampfireBlock(Properties properties) {
         super(properties);
 
-        registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(CAN_GRILL, false));
+        registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(CAN_GRILL, false).setValue(BURNT, false));
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, CAN_GRILL);
+        builder.add(LIT, CAN_GRILL, BURNT);
     }
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-        return !state.is(BlockTags.AIR);
+        return state.isFaceSturdy(level, pos, Direction.UP);
     }
 
     public static int getLightEmission(BlockState currentBlockState) {
@@ -149,7 +150,7 @@ public class CampfireBlock extends BaseEntityBlock {
     }
 
     private boolean canLitFire(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        if (!state.getValue(LIT)){
+        if (!state.getValue(LIT) && !state.getValue(BURNT)){
             if (stack.is(Items.FLINT_AND_STEEL)){
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
@@ -166,7 +167,7 @@ public class CampfireBlock extends BaseEntityBlock {
         } else return false;
     }
     private boolean canAddFireTime(ItemStack stack, BlockState state, CampfireBlockEntity be) {
-        return (state.getValue(LIT) && stack.is(MEOTags.CAMPFIRE_FUELS)) &&
+        return (state.getValue(LIT) && stack.is(MEOTags.CAMPFIRE_FUELS) && !state.getValue(BURNT)) &&
                 !(be.getFireTime() > CampfireBlockEntity.MAX_FIRE_TIME);
     }
 

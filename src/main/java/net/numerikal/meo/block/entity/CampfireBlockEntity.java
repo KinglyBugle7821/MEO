@@ -97,6 +97,12 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
         boolean dirty = false;
         boolean shouldSync = false;
 
+        if (state.getValue(CampfireBlock.BURNT)) {
+            be.fireTime = 0;
+            state.setValue(CampfireBlock.LIT, false);
+            return;
+        }
+
         if (level.isRainingAt(pos) || level.isRainingAt(pos.above())) {
             if (state.getValue(CampfireBlock.LIT)) {
                 state = state.setValue(CampfireBlock.LIT, false);
@@ -115,6 +121,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 } else {
                     int prevFireTime = be.fireTime;
                     be.fireTime--;
+                    if (be.fireTime == 0) level.setBlock(pos, state.setValue(CampfireBlock.BURNT, true), Block.UPDATE_ALL);
                     dirty = true;
                     if ((prevFireTime > MAX_FIRE_TIME && be.fireTime <= MAX_FIRE_TIME) || be.fireTime == 0) {
                         shouldSync = true;

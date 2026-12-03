@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "meo:campfire",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "burnt": "true"
+                  }
+                }
+              ],
+              "name": "minecraft:charcoal"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

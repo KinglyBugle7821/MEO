@@ -15,7 +15,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.block.*;
+import net.numerikal.meo.block.BreakingLogBlock;
+import net.numerikal.meo.block.BreakingStoneBlock;
+import net.numerikal.meo.block.BreakingStumpBlock;
 
 import java.util.Optional;
 
