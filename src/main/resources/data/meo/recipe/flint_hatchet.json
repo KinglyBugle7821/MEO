@@ -1,0 +1,13 @@
+{
+  "type": "meo:stump",
+  "input7": "meo:flint_hatchet_head",
+  "input8": "meo:flint_hatchet_head",
+  "input4": "meo:flint_hatchet_head",
+
+  "input2": "minecraft:stick",
+  "input5": "minecraft:stick",
+
+  "result": {
+    "id": "meo:flint_hatchet"
+  }
+}

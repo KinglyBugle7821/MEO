@@ -58,7 +58,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.items.replaceAll(ignored -> ItemStack.EMPTY);
+        this.items.replaceAll(ignored -> ItemStack.EMPTY); // SYNCS BETWEEN SERVER-CLIENT
         ContainerHelper.loadAllItems(input, this.items);
         fireTime = input.getIntOr("fireTime", 0);
         for (int i = 0; i < CONTAINER_SIZE; i++){

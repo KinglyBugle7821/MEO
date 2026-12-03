@@ -8,6 +8,7 @@ import net.numerikal.meo.MEO;
 import net.numerikal.meo.recipes.DryingRecipe;
 import net.numerikal.meo.recipes.GrillingRecipe;
 import net.numerikal.meo.recipes.KnappingRecipe;
+import net.numerikal.meo.recipes.StumpRecipe;
 
 public class MEORecipes {
     public static final RecipeSerializer<GrillingRecipe> GRILLING_RECIPE_SERIALIZER = Registry.register(
@@ -42,6 +43,18 @@ public class MEORecipes {
             BuiltInRegistries.RECIPE_TYPE,
             MEO.id("knapping"),
             new RecipeType<KnappingRecipe>() { }
+    );
+
+    public static final RecipeSerializer<StumpRecipe> STUMP_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MEO.id("stump"),
+            new RecipeSerializer<>(StumpRecipe.CODEC, StumpRecipe.STREAM_CODEC)
+    );
+
+    public static final RecipeType<StumpRecipe> STUMP_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MEO.id("stump"),
+            new RecipeType<StumpRecipe>() { }
     );
 
     public static void initialize(){}

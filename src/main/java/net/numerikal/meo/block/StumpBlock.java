@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,7 +23,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
+import net.numerikal.meo.recipes.inputs.DryingRecipeInput;
+import net.numerikal.meo.recipes.inputs.StumpRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.registry.misc.MEORecipes;
 import net.numerikal.meo.util.UpSelectableSlotContainer;
 import org.jspecify.annotations.Nullable;
 
@@ -45,17 +49,20 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
-
-        if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
-        else {
-            if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
-
-            OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
-            if (hitSlot.isEmpty()) return InteractionResult.PASS;
+        if (player.isCrouching()) {
+            return craft(level, pos, player, be);
+        } else {
+            if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
             else {
-                int slot = hitSlot.getAsInt();
-                if (be.getItem(slot).isEmpty()) addItem(level, pos, player, be, stack, slot);
-                return InteractionResult.SUCCESS;
+                if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+
+                OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
+                if (hitSlot.isEmpty()) return InteractionResult.PASS;
+                else {
+                    int slot = hitSlot.getAsInt();
+                    if (be.getItem(slot).isEmpty()) addItem(level, pos, player, be, stack, slot);
+                    return InteractionResult.SUCCESS;
+                }
             }
         }
     }
@@ -63,6 +70,7 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
+        if (player.isCrouching()) return craft(level, pos, player, be);
         if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
 
         OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
@@ -71,6 +79,30 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
             removeItem(level, pos, player, be, hitSlot.getAsInt());
             return InteractionResult.SUCCESS;
         }
+    }
+
+    private InteractionResult craft(Level level, BlockPos pos, Player player, StumpBlockEntity be) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (level.getServer() == null) return InteractionResult.PASS;
+
+        ItemStack[] beStack = {
+                be.getItem(0), be.getItem(1), be.getItem(2),
+                be.getItem(3), be.getItem(4), be.getItem(5),
+                be.getItem(6), be.getItem(7), be.getItem(8),
+        };
+        StumpRecipeInput input = new StumpRecipeInput(
+                beStack[0], beStack[1], beStack[2],
+                beStack[3], beStack[4], beStack[5],
+                beStack[6], beStack[7], beStack[8]
+        );
+        var recipe = level.getServer().getRecipeManager()
+                .getRecipeFor(MEORecipes.STUMP_RECIPE_TYPE, input, level);
+        if (recipe.isEmpty()) return InteractionResult.PASS;
+
+        ItemStack result = recipe.get().value().assemble(input);
+        be.consumeCraftingItems();
+        level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, result));
+        return InteractionResult.SUCCESS;
     }
 
     private void addItem(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack stack, int slot) {

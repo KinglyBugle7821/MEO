@@ -39,13 +39,21 @@ public class StumpBlockEntity extends BlockEntity implements ImplementedContaine
     public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }
+    @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
+    }
+
+    public void consumeCraftingItems() {
+        for (int slot = 0; slot < getContainerSize(); slot++) {
+            if (!getItem(slot).isEmpty()) removeItem(slot, 1);
+        }
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.items.replaceAll(ignored -> ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, this.items);
     }
 
@@ -64,21 +72,17 @@ public class StumpBlockEntity extends BlockEntity implements ImplementedContaine
 
     public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, StumpBlockEntity be) {
         /* N ^
-        6, 7, 8
-        3, 4, 5
-        0, 1, 2
+        7, 8, 9
+        4, 5, 6
+        1, 2, 3
         */
 
-        Item[][] blockStackArray = {
-                {be.items.get(0).getItem(), be.items.get(1).getItem(), be.items.get(2).getItem()},
-                {be.items.get(3).getItem(), be.items.get(4).getItem(), be.items.get(5).getItem()},
-                {be.items.get(6).getItem(), be.items.get(7).getItem(), be.items.get(8).getItem()}
-        };
-        for (Item[] blockStack : blockStackArray){
-            for (Item itemsInBlock : blockStack){
-                System.out.print(itemsInBlock + " ");
-            }
-            System.out.println();
+        Item[] blockStackArray = new Item[9];
+
+        for (int i = 0; i < blockStackArray.length; i++) {
+            blockStackArray[i] = be.items.get(i).getItem();
+
+            System.out.println("Input " + (i + 1) + ": " + blockStackArray[i]);
         }
     }
 }
