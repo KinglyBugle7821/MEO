@@ -14,12 +14,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
+import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.util.UpSelectableSlotContainer;
 import org.jspecify.annotations.Nullable;
 
@@ -47,7 +50,7 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         else {
             if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 
-            OptionalInt hitSlot = getHitSlot(hitResult);
+            OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
             if (hitSlot.isEmpty()) return InteractionResult.PASS;
             else {
                 int slot = hitSlot.getAsInt();
@@ -62,7 +65,7 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
         if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
 
-        OptionalInt hitSlot = getHitSlot(hitResult);
+        OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
         if (hitSlot.isEmpty()) return InteractionResult.PASS;
         else {
             removeItem(level, pos, player, be, hitSlot.getAsInt());
@@ -84,6 +87,12 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
             player.drop(retrievedItem, false);
         }
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
+        if (level.isClientSide()) return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::clientTick);
+        return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::serverTick);
     }
 
     @Override

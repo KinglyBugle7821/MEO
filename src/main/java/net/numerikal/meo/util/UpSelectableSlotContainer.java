@@ -14,13 +14,48 @@ public interface UpSelectableSlotContainer {
 
     int getColumns();
 
-    default OptionalInt getHitSlot(final BlockHitResult hitResult) {
-        return getRelativeHitCoordinatesForTopFace(hitResult).map(hitCoords -> {
-            int row = getSection(1.0F - hitCoords.y, this.getRows());
-            int column = getSection(hitCoords.x, this.getColumns());
-            return OptionalInt.of(column + row * this.getColumns());
-        }).orElseGet(OptionalInt::empty);
+
+    default OptionalInt getHitSlot(
+            final BlockHitResult hitResult,
+            final Direction facing
+    ) {
+        return getRelativeHitCoordinatesForTopFace(hitResult)
+                .map(hitCoords -> {
+                    float x = hitCoords.x;
+                    float z = hitCoords.y;
+
+                    int row;
+                    int column;
+
+                    switch (facing) {
+                        case NORTH -> {
+                            row = getSection(1.0F - z, getRows());
+                            column = getSection(x, getColumns());
+                        }
+                        case EAST -> {
+                            row = getSection(x, getRows());
+                            column = getSection(z, getColumns());
+                        }
+                        case SOUTH -> {
+                            row = getSection(z, getRows());
+                            column = getSection(1.0F - x, getColumns());
+                        }
+                        case WEST -> {
+                            row = getSection(1.0F - x, getRows());
+                            column = getSection(1.0F - z, getColumns());
+                        }
+                        default -> throw new IllegalArgumentException(
+                                "Unsupported facing: " + facing
+                        );
+                    }
+
+                    return OptionalInt.of(
+                            column + row * getColumns()
+                    );
+                })
+                .orElseGet(OptionalInt::empty);
     }
+
 
     private static Optional<Vec2> getRelativeHitCoordinatesForTopFace(final BlockHitResult hitResult) {
         if (hitResult.getDirection() != Direction.UP) return Optional.empty();

@@ -18,19 +18,39 @@ import net.numerikal.meo.client.renderer.renderstates.StumpBlockEntityRenderStat
 import org.jspecify.annotations.Nullable;
 
 public class StumpBlockEntityRenderer implements BlockEntityRenderer<StumpBlockEntity, StumpBlockEntityRenderState> {
-    private static final Vec3[] SLOT_POSITIONS = {
-            new Vec3(1d/6, 1d, 5d/6),
-            new Vec3(0.5d, 1d, 5d/6),
-            new Vec3(5d/6, 1d, 5d/6),
+    private static final Vec3 A = new Vec3(1d/6, 1d, 5d/6);
+    private static final Vec3 B = new Vec3(0.5, 1d, 5d/6);
+    private static final Vec3 C = new Vec3(5d/6, 1d, 5d/6);
 
-            new Vec3(1d/6, 1d, 0.5d),
-            new Vec3(0.5d, 1d, 0.5d),
-            new Vec3(5d/6, 1d, 0.5d),
+    private static final Vec3 D = new Vec3(1d/6, 1d, 0.5d);
+    private static final Vec3 E = new Vec3(0.5d, 1d, 0.5d);
+    private static final Vec3 F = new Vec3(5d/6, 1d, 0.5d);
 
-            new Vec3(1d/6, 1d, 1d/6),
-            new Vec3(0.5d, 1d, 1d/6),
-            new Vec3(5d/6, 1d, 1d/6)
+    private static final Vec3 G = new Vec3(1d/6, 1d, 1d/6);
+    private static final Vec3 H = new Vec3(0.5d, 1d, 1d/6);
+    private static final Vec3 I = new Vec3(5d/6, 1d, 1d/6);
+
+    private static final Vec3[] SLOT_POSITIONS_NORTH = {
+            I, H, G,
+            F, E, D,
+            C, B, A
     };
+    private static final Vec3[] SLOT_POSITIONS_EAST = {
+            C, F, I,
+            B, E, H,
+            A, D, G
+    };
+    private static final Vec3[] SLOT_POSITIONS_SOUTH = {
+            A, B, C,
+            D, E, F,
+            G, H, I
+    };
+    private static final Vec3[] SLOT_POSITIONS_WEST = {
+            G, D, A,
+            H, E, B,
+            I, F, C
+    };
+
     private final BlockEntityRendererProvider.Context context;
 
     public StumpBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
@@ -62,11 +82,13 @@ public class StumpBlockEntityRenderer implements BlockEntityRenderer<StumpBlockE
             ItemStackRenderState itemState = new ItemStackRenderState();
             context.itemModelResolver().updateForTopItem(itemState, stack, ItemDisplayContext.FIXED, null, null, 0);
 
-            Vec3 position = SLOT_POSITIONS[slot];
+            Vec3 position = getPosition(state, camera, slot);
+
             poseStack.pushPose();
             poseStack.translate(position.x, position.y, position.z);
             poseStack.scale(0.5f, 0.5f, 0.5f);
             if (!(stack.getItem() instanceof BlockItem)) poseStack.mulPose(Axis.XP.rotationDegrees(90));
+
             itemState.submit(
                     poseStack,
                     submitNodeCollector,
@@ -75,6 +97,30 @@ public class StumpBlockEntityRenderer implements BlockEntityRenderer<StumpBlockE
                     0
             );
             poseStack.popPose();
+        }
+    }
+
+    private static Vec3 getPosition(
+            StumpBlockEntityRenderState state,
+            CameraRenderState camera,
+            int slot
+    ) {
+        Vec3 blockCenter = new Vec3(
+                state.blockPos.getX() + 0.5,
+                state.blockPos.getY(),
+                state.blockPos.getZ() + 0.5
+        );
+
+        Vec3 relativePos = camera.pos.subtract(blockCenter);
+
+        if (Math.abs(relativePos.x) > Math.abs(relativePos.z)) {
+            return relativePos.x > 0
+                    ? SLOT_POSITIONS_EAST[slot]
+                    : SLOT_POSITIONS_WEST[slot];
+        } else {
+            return relativePos.z > 0
+                    ? SLOT_POSITIONS_SOUTH[slot]
+                    : SLOT_POSITIONS_NORTH[slot];
         }
     }
 }
