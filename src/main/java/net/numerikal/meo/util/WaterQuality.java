@@ -1,9 +1,10 @@
 package net.numerikal.meo.util;
 
 public enum WaterQuality {
-    CLEAN,
+    SAFE,
     MURKY,
     DIRTY,
     TOXIC,
+    SALTY,
     UNKNOWN
 }

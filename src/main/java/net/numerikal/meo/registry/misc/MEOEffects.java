@@ -13,6 +13,7 @@ public class MEOEffects {
     public static final Holder<MobEffect> BLEEDING = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, MEO.id("bleeding"), new BleedingEffect());
     public static final Holder<MobEffect> FEVER = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, MEO.id("fever"), new FeverEffect());
     public static final Holder<MobEffect> INFECTION = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, MEO.id("infection"), new InfectionEffect());
+    public static final Holder<MobEffect> DEHYDRATION = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, MEO.id("dehydration"), new DehydrationEffect());
 
     public static void initialize(){}
 }

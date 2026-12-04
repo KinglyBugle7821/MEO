@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;
+import net.numerikal.meo.util.MEOEffectManager;
 
 public class PlayerInjury {
     public static void initialize() {
@@ -73,11 +74,6 @@ public class PlayerInjury {
         float armsInjury = Math.clamp(origArms, 0.0F, 1.0F);
         float legsInjury = Math.clamp(origLegs, 0.0F, 1.0F);
 
-        MobEffectInstance blindness = new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0, false, false, false);
-        MobEffectInstance slowness = new MobEffectInstance(MobEffects.SLOWNESS, 3 * 20, 5, false, false, false);
-        MobEffectInstance miningFatigue = new MobEffectInstance(MobEffects.MINING_FATIGUE, 3 * 20, 2, false, false, false);
-        MobEffectInstance bleeding = new MobEffectInstance(MEOEffects.BLEEDING, 3 * 20, 0, false, false, false);
-
         if (player.isSleepingLongEnough()){
             headInjury = Math.max(0f, headInjury - 0.1f);
             bodyInjury = Math.max(0f, bodyInjury - 0.1f);
@@ -120,20 +116,36 @@ public class PlayerInjury {
             if (feverTick != 8400) player.setAttached(MEOAttachments.FEVER_TICK, 8400);
         }
 
-        if (headInjury > 0.9F){
-            player.addEffect(blindness);
-            player.addEffect(bleeding);
+        if (headInjury >= 0.9f) {
+            MEOEffectManager.InjuryEffect.head(player, 3);
+        } else if (headInjury >= 0.5f) {
+            MEOEffectManager.InjuryEffect.head(player, 2);
+        } else if (headInjury >= 0.3f) {
+            MEOEffectManager.InjuryEffect.head(player, 1);
         }
-        if (bodyInjury > 0.9F) {
-            player.addEffect(bleeding);
+
+        if (bodyInjury >= 0.9f) {
+            MEOEffectManager.InjuryEffect.body(player, 3);
+        } else if (bodyInjury >= 0.5f) {
+            MEOEffectManager.InjuryEffect.body(player, 2);
+        } else if (bodyInjury >= 0.3f) {
+            MEOEffectManager.InjuryEffect.body(player, 1);
         }
-        if (armsInjury > 0.9F) {
-            player.addEffect(miningFatigue);
-            player.addEffect(bleeding);
+
+        if (armsInjury >= 0.9f) {
+            MEOEffectManager.InjuryEffect.arms(player, 3);
+        } else if (armsInjury >= 0.5f) {
+            MEOEffectManager.InjuryEffect.arms(player, 2);
+        } else if (armsInjury >= 0.3f) {
+            MEOEffectManager.InjuryEffect.arms(player, 1);
         }
-        if (legsInjury > 0.9F) {
-            player.addEffect(slowness);
-            player.addEffect(bleeding);
+
+        if (legsInjury >= 0.9f) {
+            MEOEffectManager.InjuryEffect.legs(player, 3);
+        } else if (legsInjury >= 0.5f) {
+            MEOEffectManager.InjuryEffect.legs(player, 2);
+        } else if (legsInjury >= 0.3f) {
+            MEOEffectManager.InjuryEffect.legs(player, 1);
         }
     }
 

@@ -47,6 +47,7 @@ public class MEOItems {
                             DataComponents.CONSUMABLE,
                             Consumables.DEFAULT_DRINK
                     ).component(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN)
+                    .component(MEOComponents.IS_BOILED, false)
     );
 
     public static final Item BANDAGE = register(

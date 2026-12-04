@@ -24,11 +24,12 @@ public class MEOTooltipEvent {
 
             if (waterAmount != null && waterQuality != null) {
                 String waterQualityText =
-                        waterQuality == WaterQuality.CLEAN ? "Clean" :
+                        waterQuality == WaterQuality.SAFE ? "Safe" :
                                 waterQuality == WaterQuality.MURKY ? "Murky" :
                                         waterQuality == WaterQuality.DIRTY ? "Dirty" :
                                                 waterQuality == WaterQuality.TOXIC ? "Toxic" :
-                                                        waterQuality == WaterQuality.UNKNOWN ? "-" : "Unknown";
+                                                        waterQuality == WaterQuality.SALTY ? "Salty" :
+                                                                waterQuality == WaterQuality.UNKNOWN ? "-" : "Unknown";
 
                 tooltip.add(Component.translatable("item.meo.water_pouch.amount_info", Math.ceil(waterAmount)).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.translatable("item.meo.water_pouch.quality_info", waterQualityText).withStyle(ChatFormatting.GRAY));

@@ -5,11 +5,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,13 +22,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.numerikal.meo.data.MEOTags;
-import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.util.MEOWaterItemHandler;
 import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
@@ -46,8 +45,8 @@ public class WaterPouchItem extends Item {
                 MEOComponents.WATER_QUALITY,
                 WaterQuality.UNKNOWN
         ) != WaterQuality.UNKNOWN) {
-
             stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
+            stack.set(MEOComponents.IS_BOILED, false);
         }
     }
 
@@ -79,13 +78,27 @@ public class WaterPouchItem extends Item {
                     boolean dirty = isWaterDirty(level, pos);
                     boolean murky = isWaterMurky(level, pos);
                     boolean toxic = isWaterToxic(level, pos);
-                    stack.set(
-                            MEOComponents.WATER_QUALITY,
-                            toxic ? WaterQuality.TOXIC :
-                                    dirty ? WaterQuality.DIRTY :
-                                            murky ? WaterQuality.MURKY :
-                                                    WaterQuality.CLEAN
-                    );
+                    boolean salty = isWaterSalty(level, pos);
+                    WaterQuality currentWaterQuality = stack.get(MEOComponents.WATER_QUALITY);
+                    switch (currentWaterQuality){
+                        case SAFE, UNKNOWN -> stack.set(MEOComponents.WATER_QUALITY,
+                                toxic ? WaterQuality.TOXIC :
+                                        dirty ? WaterQuality.DIRTY :
+                                                murky ? WaterQuality.MURKY :
+                                                        salty ? WaterQuality.SALTY :
+                                                                WaterQuality.SAFE);
+                        case MURKY -> stack.set(MEOComponents.WATER_QUALITY,
+                                toxic ? WaterQuality.TOXIC :
+                                        dirty ? WaterQuality.DIRTY : WaterQuality.MURKY);
+                        case DIRTY -> stack.set(MEOComponents.WATER_QUALITY,
+                                toxic ? WaterQuality.TOXIC : WaterQuality.DIRTY);
+                        case TOXIC -> stack.set(MEOComponents.WATER_QUALITY, WaterQuality.TOXIC);
+                        case SALTY -> stack.set(MEOComponents.WATER_QUALITY,
+                                toxic ? WaterQuality.TOXIC :
+                                        dirty ? WaterQuality.DIRTY :
+                                                murky ? WaterQuality.MURKY : WaterQuality.SALTY);
+                        case null -> stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
+                    }
                     stack.set(MEOComponents.WATER_AMOUNT, 100.0f);
 
                     level.playSound(
@@ -112,37 +125,8 @@ public class WaterPouchItem extends Item {
         Level level = context.getLevel();
         BlockState state = level.getBlockState(pos);
         ItemStack stack = context.getItemInHand();
-
         if (state.is(Blocks.WATER_CAULDRON)) {
-            int waterLevel = state.getValue(BlockStateProperties.LEVEL_CAULDRON);
-            float waterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0.0f);
-            if (waterLevel <= 0 || waterAmount >= 100.0f) return InteractionResult.PASS;
-            if (!level.isClientSide()) {
-                float addedWater = Math.min(
-                        100.0f - waterAmount,
-                        100.0f / 3.0f
-                );
-                float newWaterAmount = waterAmount + addedWater;
-                if (waterLevel == 1){
-                    level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), Block.UPDATE_ALL);
-                } else {
-                    level.setBlock(pos, state.setValue(
-                            BlockStateProperties.LEVEL_CAULDRON, waterLevel - 1), Block.UPDATE_ALL
-                    );
-                }
-                stack.set(MEOComponents.WATER_AMOUNT, newWaterAmount);
-                stack.set(MEOComponents.WATER_QUALITY, WaterQuality.CLEAN);
-
-                level.playSound(
-                        null,
-                        pos,
-                        SoundEvents.BOTTLE_FILL,
-                        SoundSource.BLOCKS,
-                        1.0f,
-                        1.0f
-                );
-            }
-            return InteractionResult.SUCCESS;
+            return MEOWaterItemHandler.playerPickUpWaterFromCauldron(state, stack, level, pos);
         }
         return InteractionResult.PASS;
     }
@@ -151,74 +135,39 @@ public class WaterPouchItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide() && entity instanceof ServerPlayer player) {
             if (!stack.has(MEOComponents.WATER_AMOUNT)) return stack;
-
-            float hydration = player.getAttachedOrElse(MEOAttachments.HYDRATION, 1f);
-            float waterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0.0f);
-
-            float hydrationGain = Math.min(1.0f - hydration, waterAmount / 100.0f);
-
-            hydration += hydrationGain;
-            waterAmount -= hydrationGain * 100.0f;
-
-            hydration = Math.clamp(hydration, 0.0f, 1.0f);
-            waterAmount = Math.clamp(waterAmount, 0.0f, 100.0f);
-
-            player.setAttached(MEOAttachments.HYDRATION, hydration);
-            stack.set(MEOComponents.WATER_AMOUNT, (float) Math.ceil(waterAmount));
-
-            MobEffectInstance nausea = new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 0, false, false, false);
-            MobEffectInstance poison = new MobEffectInstance(MobEffects.POISON, 10 * 20, 0, false, false, false);
-
-            WaterQuality quality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
-
-            if (quality != WaterQuality.CLEAN) {
-                player.addEffect(nausea);
-            }
-            if (quality.equals(WaterQuality.TOXIC)) {
-                player.addEffect(poison);
-            }
-            stack.hurtAndBreak(1, player, player.getUsedItemHand());
+            MEOWaterItemHandler.playerDrink(stack, player);
         }
 
         return stack;
     }
-    private boolean isWaterDirty(Level level, BlockPos center) {
-        for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-1, -1, -1),
-                center.offset(1, 1, 1)
-        )) {
-            BlockState state = level.getBlockState(pos);
+    private boolean hasNearbyBlock(Level level, BlockPos center, TagKey<Block> tag) {
+        BlockPos[] offsets = {
+                center.north(),
+                center.west(),
+                center.east(),
+                center.south(),
+                center.below()
+        };
 
-            if (state.is(MEOTags.DIRTY_BLOCKS)) {
+        for (BlockPos pos : offsets) {
+            if (level.getBlockState(pos).is(tag)) {
                 return true;
             }
         }
+
         return false;
+    }
+
+    private boolean isWaterSalty(Level level, BlockPos pos) {
+        return level.getBiome(pos).is(BiomeTags.IS_OCEAN) || level.getBiome(pos).is(BiomeTags.IS_BEACH);
+    }
+    private boolean isWaterDirty(Level level, BlockPos center) {
+        return hasNearbyBlock(level, center, MEOTags.DIRTY_BLOCKS);
     }
     private boolean isWaterMurky(Level level, BlockPos center) {
-        for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-1, -1, -1),
-                center.offset(1, 1, 1)
-        )){
-            BlockState state = level.getBlockState(pos);
-
-            if (state.is(MEOTags.STONE_BLOCKS)){
-                return true;
-            }
-        }
-        return false;
+        return hasNearbyBlock(level, center, MEOTags.STONE_BLOCKS);
     }
     private boolean isWaterToxic(Level level, BlockPos center) {
-        for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-1, -1, -1),
-                center.offset(1, 1, 1)
-        )){
-            BlockState state = level.getBlockState(pos);
-
-            if (state.is(MEOTags.TOXIC_BLOCKS)){
-                return true;
-            }
-        }
-        return false;
+        return hasNearbyBlock(level, center, MEOTags.TOXIC_BLOCKS);
     }
 }

@@ -26,6 +26,11 @@ public class MEOComponents {
             MEO.id("is_spoiled"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
     );
+    public static final DataComponentType<Boolean> IS_BOILED = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("is_boiled"),
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
+    );
 
     public static final DataComponentType<WaterQuality> WATER_QUALITY =
             Registry.register(
