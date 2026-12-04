@@ -1,5 +1,6 @@
 package net.numerikal.meo.mixin;
 
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -9,7 +10,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 import net.numerikal.meo.registry.misc.MEOAttachments;
+import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.FoodNutrition;
+import net.numerikal.meo.util.MEOEffectManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,7 +24,12 @@ public class EatingMixin {
     @Inject(method = "onConsume", at = @At("HEAD"))
     private void onFoodConsumed(Level level, LivingEntity user, ItemStack stack, Consumable consumable, CallbackInfo ci) {
         if (level.isClientSide() || !(user instanceof Player player)) return;
-
+        if (stack.has(MEOComponents.IS_SPOILED) &&
+                stack.getOrDefault(MEOComponents.IS_SPOILED, false))
+            MEOEffectManager.addEffectWithProbability(
+                    player, MobEffects.HUNGER,
+                    20 * 30, 0,
+                    0.8f);
 
         setNutrition(Items.BREAD, FoodNutrition.BREAD, player, stack);
         setNutrition(Items.POTATO, FoodNutrition.POTATO, player, stack);

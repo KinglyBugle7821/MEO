@@ -45,7 +45,7 @@ public class MEOTempMech {
                                     Math.cos(Math.PI * (time - 6000) / 12000.0)
             );
             // Shaded
-            shadedAdjustment = Math.max(Math.min(skyLightLevel, 15), 0)/3;
+            shadedAdjustment = Math.clamp(skyLightLevel, 0, 15) /3;
             // Weather
             if (level.isRaining() && !level.isThundering()) weatherAdjustment = -3;
             else if (level.isRaining() && level.isThundering()) weatherAdjustment = -5;
@@ -57,7 +57,7 @@ public class MEOTempMech {
         //LocalBlockThermalField
         float localBlockAdjustment = (float) LocalBlockThermalField.getTemperatureOffset(level, player);
 
-                    //Player PlayerTemperature
+                //Player PlayerTemperature
         //Leather Armor Insulation
         boolean isWearingCap = player.getItemBySlot(EquipmentSlot.HEAD).is(MEOTags.CAP);
         boolean isWearingTunic = player.getItemBySlot(EquipmentSlot.CHEST).is(MEOTags.TUNIC);

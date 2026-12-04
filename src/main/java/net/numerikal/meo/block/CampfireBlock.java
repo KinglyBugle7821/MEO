@@ -37,6 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.CampfireBlockEntity;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.registry.items.MEOItems;
 import org.jspecify.annotations.Nullable;
 
 public class CampfireBlock extends BaseEntityBlock {
@@ -106,7 +107,7 @@ public class CampfireBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if (stack.is(MEOTags.RAW_FOOD) && state.getValue(CAN_GRILL)){
+        if ((stack.is(MEOTags.RAW_FOOD) || stack.is(MEOItems.WATER_POUCH)) && state.getValue(CAN_GRILL)){
             for (int i = 0; i < be.getContainerSize(); i++) {
                 if (be.getItem(i).isEmpty()){
                     if (!level.isClientSide()) {
