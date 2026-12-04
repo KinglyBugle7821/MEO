@@ -102,11 +102,11 @@ public class PlayerInjury {
             int nextInfection = infectionTick - 1;
             int nextFever = feverTick - 1;
             if (nextInfection <= 0) {
-                player.addEffect(new MobEffectInstance(MEOEffects.INFECTION, 20 * 60 * 5, 0, false, false, false));
+                MEOEffectManager.addEffect(player, MEOEffects.INFECTION, 20 * 60 * 5, 0);
                 nextInfection = 6000;
             }
             if (nextFever <= 0){
-                player.addEffect(new MobEffectInstance(MEOEffects.FEVER, 20 * 60 * 7, 0, false, false, false));
+                MEOEffectManager.addEffect(player, MEOEffects.FEVER, 20 * 60 * 7, 0);
                 nextFever = 8400;
             }
             if (nextInfection != infectionTick) player.setAttached(MEOAttachments.INFECTION_TICK, nextInfection);
@@ -115,38 +115,27 @@ public class PlayerInjury {
             if (infectionTick != 6000) player.setAttached(MEOAttachments.INFECTION_TICK, 6000);
             if (feverTick != 8400) player.setAttached(MEOAttachments.FEVER_TICK, 8400);
         }
+        int headSeverity = getInjurySeverity(headInjury);
+        int bodySeverity = getInjurySeverity(bodyInjury);
+        int armsSeverity = getInjurySeverity(armsInjury);
+        int legsSeverity = getInjurySeverity(legsInjury);
 
-        if (headInjury >= 0.9f) {
-            MEOEffectManager.InjuryEffect.head(player, 3);
-        } else if (headInjury >= 0.5f) {
-            MEOEffectManager.InjuryEffect.head(player, 2);
-        } else if (headInjury >= 0.3f) {
-            MEOEffectManager.InjuryEffect.head(player, 1);
-        }
+        if (headSeverity > 0) MEOEffectManager.InjuryEffect.head(player, headSeverity);
+        if (bodySeverity > 0) MEOEffectManager.InjuryEffect.body(player, bodySeverity);
+        if (armsSeverity > 0) MEOEffectManager.InjuryEffect.arms(player, armsSeverity);
+        if (legsSeverity > 0) MEOEffectManager.InjuryEffect.legs(player, legsSeverity);
 
-        if (bodyInjury >= 0.9f) {
-            MEOEffectManager.InjuryEffect.body(player, 3);
-        } else if (bodyInjury >= 0.5f) {
-            MEOEffectManager.InjuryEffect.body(player, 2);
-        } else if (bodyInjury >= 0.3f) {
-            MEOEffectManager.InjuryEffect.body(player, 1);
-        }
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.PLAYER_HEAD_INJURY, 0f, 0f, 1f);
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.PLAYER_BODY_INJURY, 0f, 0f, 1f);
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.PLAYER_ARMS_INJURY, 0f, 0f, 1f);
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.PLAYER_LEGS_INJURY, 0f, 0f, 1f);
+    }
+    private static int getInjurySeverity(float injury) {
+        if (injury >= 0.9f) return 3;
+        if (injury >= 0.5f) return 2;
+        if (injury >= 0.3f) return 1;
 
-        if (armsInjury >= 0.9f) {
-            MEOEffectManager.InjuryEffect.arms(player, 3);
-        } else if (armsInjury >= 0.5f) {
-            MEOEffectManager.InjuryEffect.arms(player, 2);
-        } else if (armsInjury >= 0.3f) {
-            MEOEffectManager.InjuryEffect.arms(player, 1);
-        }
-
-        if (legsInjury >= 0.9f) {
-            MEOEffectManager.InjuryEffect.legs(player, 3);
-        } else if (legsInjury >= 0.5f) {
-            MEOEffectManager.InjuryEffect.legs(player, 2);
-        } else if (legsInjury >= 0.3f) {
-            MEOEffectManager.InjuryEffect.legs(player, 1);
-        }
+        return 0;
     }
 
     private static void setInjury(ResourceKey<DamageType> damageType,

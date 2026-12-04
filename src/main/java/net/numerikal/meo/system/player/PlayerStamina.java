@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;
 import net.numerikal.meo.util.MEOCalculations;
+import net.numerikal.meo.util.MEOEffectManager;
 
 public class PlayerStamina {
     public static void serverTick(ServerPlayer player) {
@@ -28,10 +29,8 @@ public class PlayerStamina {
 
         player.setAttached(MEOAttachments.STAMINA, Math.clamp(stamina, 0F, 1F));
 
-        MobEffectInstance slowness = new MobEffectInstance(MobEffects.SLOWNESS, 5 * 20, 0, false, false, false);
-
         if (stamina <= 0) {
-            player.addEffect(slowness);
+            MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 20 * 5, 0);
         }
     }
 }

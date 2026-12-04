@@ -26,14 +26,6 @@ public class MEOItems {
             MEOItemIds.FLINT_FLAKE,
             Item::new,
             new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
-                    .component(
-                            DataComponents.CONSUMABLE,
-                            Consumable.builder()
-                                    .consumeSeconds(4.0f)
-                                    .animation(ItemUseAnimation.BRUSH)
-                                    .hasConsumeParticles(false)
-                                    .sound(SoundEvents.ITEM_BREAK)
-                                    .build())
     );
 
     public static final Item WATER_POUCH = register(

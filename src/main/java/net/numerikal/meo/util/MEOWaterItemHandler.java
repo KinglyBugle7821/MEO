@@ -69,8 +69,7 @@ public class MEOWaterItemHandler {
         player.setAttached(MEOAttachments.HYDRATION, hydration);
         waterStack.set(MEOComponents.WATER_AMOUNT, (float) Math.ceil(waterAmount));
 
-        WaterQuality quality = waterStack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
-        MEOEffectManager.addWaterQualityDebuff(quality, player);
+        MEOEffectManager.addWaterQualityDebuff(waterStack, player);
 
         waterStack.hurtAndBreak(1, player, player.getUsedItemHand());
     }

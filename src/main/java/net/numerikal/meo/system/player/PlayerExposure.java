@@ -54,6 +54,7 @@ public class PlayerExposure {
         if (Float.compare(current, exposure) != 0) {
             player.setAttached(MEOAttachments.EXPOSURE, exposure);
         }
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.EXPOSURE, 1f, 0f, 1f);
     }
     private static boolean isBlocked(
             ServerPlayer player,

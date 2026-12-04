@@ -1,66 +1,59 @@
 package net.numerikal.meo.util;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.registry.misc.MEOEffects;
 
 public class MEOEffectManager {
-    private static final MobEffectInstance NAUSEA = new MobEffectInstance(
-            MobEffects.NAUSEA,
-            20 * 7,
-            0,
-            false,
-            false,
-            false);
-    private static final MobEffectInstance POISON = new MobEffectInstance(
-            MobEffects.POISON,
-            20 * 5,
-            0,
-            false,
-            false,
-            false);
-    private static final MobEffectInstance DEHYDRATION = new MobEffectInstance(
-            MEOEffects.DEHYDRATION,
-            20 * 5,
-            0,
-            false,
-            false,
-            false);
+    public static void addEffect(
+            Player player,
+            Holder<MobEffect> effect,
+            int duration,
+            int amplifier
+    ) {
+        player.addEffect(new MobEffectInstance(
+                effect,
+                duration,
+                amplifier,
+                false,
+                false,
+                false
+        ));
+    }
 
-    private static final MobEffectInstance BLEEDING_0 =
-            new MobEffectInstance(
-                    MEOEffects.BLEEDING,
-                    20 * 5,
-                    0,
-                    false, false, false
-            );
-    private static final MobEffectInstance BLEEDING_1 =
-            new MobEffectInstance(
-                    MEOEffects.BLEEDING,
-                    20 * 5,
-                    1,
-                    false, false, false
-            );
-    private static final MobEffectInstance BLEEDING_2 =
-            new MobEffectInstance(
-                    MEOEffects.BLEEDING,
-                    20 * 5,
-                    2,
-                    false, false, false
-            );
+    public static void addEffectWithProbability(Player player, Holder<MobEffect> effect, int duration, int amplifier, float probability) {
+        RandomSource random = player.getRandom();
 
-    public static void addWaterQualityDebuff(WaterQuality quality, Player player){
-        if (quality != WaterQuality.SAFE) {
-            player.addEffect(NAUSEA);
+        if (random.nextFloat() < probability) {
+            player.addEffect(new MobEffectInstance(
+                    effect,
+                    duration,
+                    amplifier,
+                    false,
+                    false,
+                    false
+            ));
         }
-        if (quality.equals(WaterQuality.TOXIC)) {
-            player.addEffect(POISON);
-        }
-        if (quality.equals(WaterQuality.SALTY)){
-            player.addEffect(DEHYDRATION);
+    }
+
+    public static void addWaterQualityDebuff(ItemStack waterStack, Player player){
+        WaterQuality waterQuality = waterStack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
+        boolean isBoiled = waterStack.getOrDefault(MEOComponents.IS_BOILED, false);
+
+        float boiledModifier = isBoiled ? 0.05f : 1f;
+        switch (waterQuality) {
+            case MURKY -> addEffectWithProbability(player, MEOEffects.INFECTION, 20 * 60 * 2, 0, 0.2f * boiledModifier);
+            case DIRTY -> addEffectWithProbability(player, MEOEffects.INFECTION, 20 * 60 * 2, 0, 0.45f * boiledModifier);
+            case TOXIC -> addEffectWithProbability(player, MobEffects.POISON, 20 * 15, 0,0.8f);
+            case SALTY -> addEffectWithProbability(player, MEOEffects.DEHYDRATION, 20 * 10, 0, 0.7f);
+            default -> {}
         }
     }
 

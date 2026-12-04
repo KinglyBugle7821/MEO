@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.entity.player.Player;
 import net.numerikal.meo.MEO;
 
 public class MEOAttachments {
@@ -220,5 +221,10 @@ public class MEOAttachments {
                             .initializer(() -> 0)
                             .persistent(Codec.INT)
             );
+    public static void keepAttachmentInbound(Player player, AttachmentType<Float> attachment, float defaultAttachmentValue, float min, float max){
+        float attachmentValue = player.getAttachedOrElse(attachment, defaultAttachmentValue);
+        if (attachmentValue < 0) player.setAttached(attachment, min);
+        if (attachmentValue > 1) player.setAttached(attachment, max);
+    }
     public static void initialize(){}
 }

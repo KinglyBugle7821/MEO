@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.numerikal.meo.data.MEODamageTypes;
+import net.numerikal.meo.util.MEOMiniHelper;
 
 public class BleedingEffect extends MobEffect {
 
@@ -37,16 +38,7 @@ public class BleedingEffect extends MobEffect {
             default -> 2.0F;
         };
 
-        if (entity.tickCount % interval == 0) {
-            DamageSource damageSource = new DamageSource(
-                    level.registryAccess()
-                            .lookupOrThrow(Registries.DAMAGE_TYPE)
-                            .getOrThrow(MEODamageTypes.BLEEDING_DAMAGE)
-            );
-
-            entity.hurtServer(level, damageSource, damage);
-        }
-
+        if (entity.tickCount % interval == 0) MEOMiniHelper.hurtServer(entity, MEODamageTypes.BLEEDING_DAMAGE, damage);
         return true;
     }
 }

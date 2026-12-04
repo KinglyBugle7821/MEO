@@ -21,6 +21,7 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
+                .add(BlockItemIds.POTENT_SULFUR)
                 .add(BlockItemIds.CINNABAR)
                 .add(BlockItemIds.NETHERRACK)
                 .add(BlockItemIds.BLACKSTONE)

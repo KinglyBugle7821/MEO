@@ -21,8 +21,9 @@ public class MEOTooltipEvent {
             WaterQuality waterQuality = stack.get(MEOComponents.WATER_QUALITY);
             Float spoilTime = stack.get(MEOComponents.SPOIL_TIME);
             Boolean isSpoiled = stack.get(MEOComponents.IS_SPOILED);
+            Boolean isBoiled = stack.get(MEOComponents.IS_BOILED);
 
-            if (waterAmount != null && waterQuality != null) {
+            if (waterAmount != null && waterQuality != null && isBoiled != null) {
                 String waterQualityText =
                         waterQuality == WaterQuality.SAFE ? "Safe" :
                                 waterQuality == WaterQuality.MURKY ? "Murky" :
@@ -30,9 +31,11 @@ public class MEOTooltipEvent {
                                                 waterQuality == WaterQuality.TOXIC ? "Toxic" :
                                                         waterQuality == WaterQuality.SALTY ? "Salty" :
                                                                 waterQuality == WaterQuality.UNKNOWN ? "-" : "Unknown";
+                String isBoiledText = isBoiled ? "Boiled" : "Not Boiled";
 
                 tooltip.add(Component.translatable("item.meo.water_pouch.amount_info", Math.ceil(waterAmount)).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.translatable("item.meo.water_pouch.quality_info", waterQualityText).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.literal(isBoiledText).withStyle(ChatFormatting.GRAY));
             }
             if (spoilTime != null && isSpoiled != null){
                 int days = (int) Math.floor(spoilTime/4);

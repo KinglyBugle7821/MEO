@@ -12,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.numerikal.meo.MEO;
+import net.numerikal.meo.util.MEOMiniHelper;
 
 public class FreezingEffect extends MobEffect {
     private static final Identifier FREEZING_ID =
@@ -26,12 +27,8 @@ public class FreezingEffect extends MobEffect {
     }
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
-        DamageSource damageSource = new DamageSource(
-                level.registryAccess()
-                        .lookupOrThrow(Registries.DAMAGE_TYPE)
-                        .get(DamageTypes.FREEZE.identifier()).orElseThrow());
         if (entity.tickCount % 20 == 0) {
-            entity.hurtServer(level, damageSource, 1.0f);
+            MEOMiniHelper.hurtServer(entity, DamageTypes.FREEZE, 1.0f * (amplifier + 1));
             applySlowness(entity, 0);
         }
 

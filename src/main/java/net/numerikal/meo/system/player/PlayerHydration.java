@@ -9,6 +9,8 @@ import net.numerikal.meo.data.MEODamageTypes;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;
 import net.numerikal.meo.util.MEOCalculations;
+import net.numerikal.meo.util.MEOEffectManager;
+import net.numerikal.meo.util.MEOMiniHelper;
 
 public class PlayerHydration {
     public static void serverTick(ServerPlayer player) {
@@ -16,7 +18,6 @@ public class PlayerHydration {
 
         if (player.tickCount % 20 == 0){
             float hydrationDecreaser = MEOCalculations.THCorrelation(player);
-            if (player.hasEffect(MEOEffects.FEVER)) hydrationDecreaser += 0.02f;
             hydration -= hydrationDecreaser;
 
             player.setAttached(MEOAttachments.HYDRATION, Math.clamp(hydration, 0f, 1f));
@@ -30,18 +31,10 @@ public class PlayerHydration {
                 player.setAttached(MEOAttachments.HYDRATION, hydration);
             }
 
-            if (hydration == 0){
-                DamageSource damageSource = new DamageSource(
-                        player.level().registryAccess()
-                                .lookupOrThrow(Registries.DAMAGE_TYPE)
-                                .get(MEODamageTypes.DEHYDRATION_DAMAGE.identifier()).orElseThrow());
-                player.hurtServer(player.level(), damageSource, 1f);
-            }
+            if (hydration == 0) MEOMiniHelper.hurtServer(player, MEODamageTypes.DEHYDRATION_DAMAGE, 1f);
         }
-        MobEffectInstance nausea = new MobEffectInstance(MobEffects.NAUSEA, 5 * 20, 0, false, false, false);
+        if (hydration <= 0.2f) MEOEffectManager.addEffect(player, MobEffects.NAUSEA, 20 * 5, 0);
 
-        if (hydration < 0.2f) player.addEffect(nausea);
-        if (hydration < 0) player.setAttached(MEOAttachments.HYDRATION, 0f);
-        if (hydration > 1) player.setAttached(MEOAttachments.HYDRATION, 1f);
+        MEOAttachments.keepAttachmentInbound(player, MEOAttachments.HYDRATION, 1.0f, 0f, 1f);
     }
 }

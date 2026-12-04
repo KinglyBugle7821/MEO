@@ -9,14 +9,14 @@ import net.minecraft.world.effect.MobEffects;
 import net.numerikal.meo.data.MEODamageTypes;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.util.MEOCalculations;
+import net.numerikal.meo.util.MEOEffectManager;
+import net.numerikal.meo.util.MEOMiniHelper;
 
 public class PlayerNutrition {
     public static void serverTick(ServerPlayer player) {
         float carbs = player.getAttachedOrElse(MEOAttachments.CARBOHYDRATE, 1.0F);
         float proteins = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1.0F);
         float fats = player.getAttachedOrElse(MEOAttachments.FAT, 1.0F);
-
-        ServerLevel level = player.level();
 
         if (player.tickCount % 20 * 30 == 0) {
             carbs -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
@@ -28,33 +28,30 @@ public class PlayerNutrition {
             player.setAttached(MEOAttachments.FAT, Math.max(fats, 0));
         }
         if (player.tickCount % 20 == 0 && (carbs == 0 || proteins == 0 || fats == 0)) {
-            DamageSource damageSource = new DamageSource(
-                    level.registryAccess()
-                            .lookupOrThrow(Registries.DAMAGE_TYPE)
-                            .get(MEODamageTypes.MALNUTRITION_DAMAGE.identifier()).orElseThrow());
-            player.hurtServer(level, damageSource, 1f);
-        }
-        MobEffectInstance miningFatigue = new MobEffectInstance(MobEffects.MINING_FATIGUE, 3 * 20, 0, false, false, false);
-        MobEffectInstance nausea = new MobEffectInstance(MobEffects.NAUSEA, 10 * 20, 0, false, false, false);
-        MobEffectInstance weakness = new MobEffectInstance(MobEffects.WEAKNESS, 3 * 20, 0, false, false, false);
-        MobEffectInstance slowness = new MobEffectInstance(MobEffects.SLOWNESS, 3 * 20, 0, false, false, false);
-        MobEffectInstance hunger = new MobEffectInstance(MobEffects.HUNGER, 3 * 20, 1, false, false, false);
+            MEOMiniHelper.hurtServer(player, MEODamageTypes.MALNUTRITION_DAMAGE, 1f);
 
-        if (carbs <= 0.25 || proteins <= 0.25 || fats <= 0.25){
-            player.addEffect(hunger);
-        }
 
-        if (carbs == 0F){
-            player.addEffect(miningFatigue);
-            player.addEffect(slowness);
-        }
-        if (proteins == 0F){
-            player.addEffect(weakness);
-            player.addEffect(nausea);
-        }
-        if (fats == 0F){
-            player.addEffect(weakness);
-        }
+            if (carbs <= 0.25f) {
+                MEOEffectManager.addEffect(player, MobEffects.HUNGER, 60, 0);
+            }
+            if (carbs <= 0f) {
+                MEOEffectManager.addEffect(player, MobEffects.HUNGER, 60, 1);
+                MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 60, 0);
+                MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 60, 0);
+            }
 
+            if (proteins <= 0.25f) {
+                MEOEffectManager.addEffect(player, MobEffects.WEAKNESS, 60, 0);
+            }
+            if (proteins <= 0f) {
+                MEOEffectManager.addEffect(player, MobEffects.WEAKNESS, 60, 1);
+                MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 60, 0);
+            }
+
+            if (fats <= 0f) {
+                MEOEffectManager.addEffect(player, MobEffects.WEAKNESS, 60, 0);
+                MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 60, 0);
+            }
+        }
     }
 }
