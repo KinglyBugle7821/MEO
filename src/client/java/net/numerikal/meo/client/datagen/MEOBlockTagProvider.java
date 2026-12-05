@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
+import net.numerikal.meo.registry.block.MEOBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -18,6 +19,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        builder(BlockTags.CLIMBABLE)
+                .add(MEOBlockItemIds.ROPE);
 
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)

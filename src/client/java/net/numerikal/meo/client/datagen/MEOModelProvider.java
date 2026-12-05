@@ -4,9 +4,13 @@ import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.numerikal.meo.MEO;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 
@@ -166,6 +170,7 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.BANDAGE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_FLAKE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.FLINT_SCRAPER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.PEBBLE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.ROCK, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -176,6 +181,7 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_HOE_HEAD, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_KNIFE_HEAD, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_SPEAR_HEAD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.FLINT_ARROWHEAD, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_HATCHET, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_PICK, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -195,6 +201,7 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOBlocks.TALL_REED.asItem(), ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.DRIED_LEATHER, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.LEATHER_STRIP, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.CLAY_LUMP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.CLAY_CLUMP, ModelTemplates.FLAT_ITEM);

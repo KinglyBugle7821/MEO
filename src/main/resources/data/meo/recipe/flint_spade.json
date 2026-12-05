@@ -1,0 +1,12 @@
+{
+  "type": "meo:stump",
+  "input7": "meo:flint_spade_head",
+  "input8": "meo:twine",
+
+  "input5": "minecraft:stick",
+  "input2": "minecraft:stick",
+
+  "result": {
+    "id": "meo:flint_spade"
+  }
+}

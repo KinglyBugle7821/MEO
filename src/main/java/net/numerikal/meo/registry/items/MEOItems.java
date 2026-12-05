@@ -27,6 +27,11 @@ public class MEOItems {
             Item::new,
             new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
     );
+    public static final Item FLINT_SCRAPER = register(
+            MEOItemIds.FLINT_SCRAPER,
+            Item::new,
+            new Item.Properties()
+    );
 
     public static final Item WATER_POUCH = register(
             MEOItemIds.WATER_POUCH,
@@ -62,6 +67,7 @@ public class MEOItems {
     public static final Item REED_BUNDLE = register(MEOItemIds.REED_BUNDLE, ReedBundleItem::new, new Item.Properties());
 
     public static final Item DRIED_LEATHER = register(MEOItemIds.DRIED_LEATHER, Item::new, new Item.Properties());
+    public static final Item LEATHER_STRIP = register(MEOItemIds.LEATHER_STRIP, Item::new, new Item.Properties());
 
     public static final Item GRANITE_CHUNK = register(MEOItemIds.GRANITE_CHUNK, Item::new, new Item.Properties());
     public static final Item ANDESITE_CHUNK = register(MEOItemIds.ANDESITE_CHUNK, Item::new, new Item.Properties());
@@ -100,6 +106,7 @@ public class MEOItems {
     public static final Item FLINT_HOE_HEAD = register(MEOItemIds.FLINT_HOE_HEAD, Item::new, new Item.Properties());
     public static final Item FLINT_KNIFE_HEAD = register(MEOItemIds.FLINT_KNIFE_HEAD, Item::new, new Item.Properties());
     public static final Item FLINT_SPEAR_HEAD = register(MEOItemIds.FLINT_SPEAR_HEAD, Item::new, new Item.Properties());
+    public static final Item FLINT_ARROWHEAD = register(MEOItemIds.FLINT_ARROWHEAD, Item::new, new Item.Properties());
 
     public static final Item FLINT_HATCHET = register(MEOItemIds.FLINT_HATCHET, Item::new,
             new Item.Properties().axe(MEOToolMaterials.REINFORCED_FLINT_TOOL_MATERIAL, 1.0f, -3f));
@@ -193,6 +200,7 @@ public class MEOItems {
                 output.accept(MEOItems.WATER_POUCH);
 
                 output.accept(MEOItems.DRIED_LEATHER);
+                output.accept(MEOItems.LEATHER_STRIP);
 
                 output.accept(MEOBlocks.CAMPFIRE_BASE);
                 output.accept(MEOItems.BANDAGE);
@@ -202,6 +210,7 @@ public class MEOItems {
                 output.accept(MEOBlocks.LOOSE_DIRT);
 
                 output.accept(MEOItems.TWINE);
+                output.accept(MEOBlocks.ROPE);
 
                 output.accept(MEOItems.CLAY_CLUMP);
                 output.accept(MEOItems.DIRT_CLUMP);
@@ -247,6 +256,7 @@ public class MEOItems {
                 output.accept(MEOItems.FLINT_HOE_HEAD);
                 output.accept(MEOItems.FLINT_KNIFE_HEAD);
                 output.accept(MEOItems.FLINT_SPEAR_HEAD);
+                output.accept(MEOItems.FLINT_ARROWHEAD);
 
                 output.accept(MEOItems.FLINT_HATCHET);
                 output.accept(MEOItems.FLINT_PICK);
@@ -255,6 +265,7 @@ public class MEOItems {
                 output.accept(MEOItems.FLINT_KNIFE);
                 output.accept(MEOItems.FLINT_SPEAR);
 
+                output.accept(MEOItems.FLINT_SCRAPER);
                 output.accept(MEOItems.FLINT_FLAKE);
 
                 output.accept(MEOBlocks.DRYING_TRAY);

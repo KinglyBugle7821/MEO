@@ -1,0 +1,8 @@
+{
+  "type": "meo:knapping",
+  "mainHandItem": "meo:loose_stone",
+  "offHandItem": "meo:flint_flake",
+  "result": {
+    "id": "meo:flint_scraper"
+  }
+}

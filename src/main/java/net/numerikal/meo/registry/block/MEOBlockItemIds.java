@@ -5,6 +5,8 @@ import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId ROPE = create("rope");
+
     public static final BlockItemId LOOSE_DIRT = create("loose_dirt");
 
     public static final BlockItemId LOOSE_STONE = create("loose_stone");

@@ -13,6 +13,7 @@ e98a00af0ffb1c557458ddba1946e1f85720e6b5 data/meo/tags/block/stumps.json
 2815ac568c127f1ee04db26c61a8e68641b60124 data/meo/tags/block/tough_stone_blocks.json
 ac8bff29649f235e8c8062934af0d0d4ab34dbc5 data/meo/tags/block/toxic_blocks.json
 68604fc455d7f6bca9e814e5b176b19c24f5f34b data/meo/tags/block/wood_blocks.json
+44e8d0c12b1a86c79c2297e9160032da84265d77 data/minecraft/tags/block/climbable.json
 d18d16fc00de0dfbe809b6f1508fff2f4c6de774 data/minecraft/tags/block/logs.json
 c634488ff4150884f373b5f0a1930f640f7936c2 data/minecraft/tags/block/mineable/axe.json
 aee4e51f12efd824ec3216349ef3a33ee24dec53 data/minecraft/tags/block/mineable/pickaxe.json

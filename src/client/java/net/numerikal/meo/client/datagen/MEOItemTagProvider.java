@@ -20,6 +20,9 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        builder(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD)
+                .add(MEOItemIds.LEATHER_STRIP);
+
         builder(MEOTags.LOG_BARKS)
                 .add(MEOItemIds.OAK_BARK)
                 .add(MEOItemIds.SPRUCE_BARK)

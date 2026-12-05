@@ -1,0 +1,10 @@
+{
+  "type": "meo:stump",
+  "input8": "meo:dried_leather",
+  "input5": "meo:dried_leather",
+  "input2": "meo:dried_leather",
+
+  "result": {
+    "id": "meo:leather_strip"
+  }
+}

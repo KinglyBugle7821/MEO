@@ -87,6 +87,7 @@ ddb6e061357ca4d6bcc12f88a3e20e42f2f490d6 assets/meo/items/dried_grass_sheaf.json
 a0caa6a5293e36519dd86d434c1b33b292fb5fbc assets/meo/items/dried_leather.json
 1f8469508f2c80d8e5af83cabf3cb368003bb894 assets/meo/items/dripstone_chunk.json
 feb80b8fce61bc9381129558341ad1d19705b5bd assets/meo/items/end_stone_chunk.json
+74a549ce4c1f18f80eed5cf5aa1ad45555fdcf24 assets/meo/items/flint_arrowhead.json
 56bbcd96a184025c0224c259db4260c6190ecf04 assets/meo/items/flint_flake.json
 45e6d1d0f3d9aa055998751ff4c815ce7896fbff assets/meo/items/flint_hatchet.json
 e0bf9f682696c9d6f27ac98b0f4e3de70362716d assets/meo/items/flint_hatchet_head.json
@@ -96,6 +97,7 @@ e0bf9f682696c9d6f27ac98b0f4e3de70362716d assets/meo/items/flint_hatchet_head.jso
 7b3a0524dc00c30b9d1dc5230ba758f73d82572a assets/meo/items/flint_knife_head.json
 d3f43f4e16acbd25c3eed6e495b1d5981f7c1fc6 assets/meo/items/flint_pick.json
 66372d28365fdfcbb15cda33a987d9e0246cf8f4 assets/meo/items/flint_pick_head.json
+d9468df694f5736f09bdaa52977fac9f7abab0af assets/meo/items/flint_scraper.json
 b30f9191eacf4e0b96d04fc48b3d2b92f2080414 assets/meo/items/flint_spade.json
 0cf67d0710d2010bc32abc892c24a7a8b9d9ddb3 assets/meo/items/flint_spade_head.json
 f5d50614ba939887504dca94c5c397e08a9529e1 assets/meo/items/flint_spear.json
@@ -104,6 +106,7 @@ cda19caac63319b1ff9a28ae5ff378c9314920b3 assets/meo/items/flint_spear_head.json
 d405205888531945ba34398010d5a24bec717402 assets/meo/items/gravel_clump.json
 b129c3710eb722c09e6a6bd759af617a54466c32 assets/meo/items/jungle_bark.json
 e8e80556a7bb93d3a96a1dad62ea12c19248c0e5 assets/meo/items/jungle_stump.json
+739343c7848e535e48736649472e718504a62a69 assets/meo/items/leather_strip.json
 c30ab891f4f6ac48bf4fd0063aebec78f41a0eb9 assets/meo/items/loose_dirt.json
 70e39d27591abf437f4da9c2224d8b9fc48ddec4 assets/meo/items/mangrove_bark.json
 83fd2a76f4b6ed109cebefc14894855f73550c83 assets/meo/items/mangrove_stump.json
@@ -258,6 +261,7 @@ c965761fc0481f58be19e55770eba0782a0644ed assets/meo/models/item/clay_clump.json
 ef3adba230ebbc65b43d0401831b2dc0a0618ace assets/meo/models/item/dried_leather.json
 87acf0f758d6fd88aaad6ac0328ba979b3829f0d assets/meo/models/item/dripstone_chunk.json
 8a6c340b363c081def2d2c7d72c19dd943d69200 assets/meo/models/item/end_stone_chunk.json
+c4cb2f5b7264f05e8fec954d071e4be68c2a2458 assets/meo/models/item/flint_arrowhead.json
 a2feda6a4be750b58a6e1c52756348e32b723dd7 assets/meo/models/item/flint_flake.json
 5b51878e0c7a50e3e636e98a59ca98bb58552115 assets/meo/models/item/flint_hatchet.json
 bff370bd20106c25924528b86a9a1b96f93d6a10 assets/meo/models/item/flint_hatchet_head.json
@@ -267,6 +271,7 @@ a883d3eba223506caf3983d6071977d1b54a2ef3 assets/meo/models/item/flint_knife.json
 d860c27d1c09d89e3a5b7638661d7b7091328cf3 assets/meo/models/item/flint_knife_head.json
 7f0bbfecb951e8867680a97420474ae1e2df6d17 assets/meo/models/item/flint_pick.json
 080d571caae6764565fa9dd70216200b583a86c3 assets/meo/models/item/flint_pick_head.json
+c95b97cb88decf41d9ce4849c0d8802736d4003d assets/meo/models/item/flint_scraper.json
 4960d9b2ec8a71cdcd9a6a48b3ecfbf157949868 assets/meo/models/item/flint_spade.json
 4a4d8b0a5b5480bf154954079bc237bde665a7b8 assets/meo/models/item/flint_spade_head.json
 a1d1dffe3ee1febc1b0f11f24753b4ee1df624eb assets/meo/models/item/flint_spear.json
@@ -275,6 +280,7 @@ b2c3e7f7d0dfde23c9a3fdad61745ad0f4ae0214 assets/meo/models/item/flint_spear_in_h
 d741c35dfff4e7f8489fbfbcf851c1f8a617e3bf assets/meo/models/item/granite_chunk.json
 2261b12a3ceedcd9fe4a1c77244b7d6c290537e7 assets/meo/models/item/gravel_clump.json
 1b57f05f079f9d17a41b4eb4e66b3794748ef721 assets/meo/models/item/jungle_bark.json
+d680d7424d908962fea9e1c53b8a9f1548cdcb1c assets/meo/models/item/leather_strip.json
 068672610ab8b8905579ec1596fad2101e17e189 assets/meo/models/item/mangrove_bark.json
 3ea69e7fdb0d780f7be407a8ef25f42ed08c2ae5 assets/meo/models/item/mud_clump.json
 ae3fca7c142b1b4389d2f2036d7c1e650f599e22 assets/meo/models/item/netherrack_chunk.json

@@ -4,6 +4,7 @@
   "item.meo.bandage": "Bandage",
 
   "item.meo.dried_leather": "Dried Leather",
+  "item.meo.leather_strip": "Leather Strip",
 
   "item.meo.water_pouch": "Water Pouch",
   "item.meo.water_pouch.amount_info": "%1$s mL of Water Left",
@@ -23,7 +24,9 @@
   "item.meo.flint_hoe_head": "Flint Hoe Head",
   "item.meo.flint_knife_head": "Flint Knife Head",
   "item.meo.flint_spear_head": "Flint Spear Head",
+  "item.meo.flint_arrowhead": "Flint Arrowhead",
 
+  "item.meo.flint_scraper": "Flint Scraper",
   "item.meo.flint_flake": "Flint Flake",
   "item.meo.flint_hatchet": "Flint Hatchet",
   "item.meo.flint_pick": "Flint Pick",
@@ -53,6 +56,7 @@
   "block.meo.fallen_branch": "Fallen Branch",
 
   "item.meo.twine": "Twine",
+  "block.meo.rope": "Rope",
 
   "item.meo.clay_clump": "Clay Clump",
   "item.meo.dirt_clump": "Dirt Clump",

@@ -17,6 +17,18 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block ROPE = registerBlockItem(
+            MEOBlockItemIds.ROPE,
+            RopeBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+                    .dynamicShape()
+    );
+
     public static final Block WILD_CARROT = registerBlockItem(
             MEOBlockItemIds.WILD_CARROT,
             WildCarrotBlock::new,

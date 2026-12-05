@@ -8,38 +8,20 @@ import net.numerikal.meo.registry.misc.MEOAttachments;
 public class WorldWindStrength {
 
     public static boolean serverTick(ServerLevel level) {
-        float windStrength = level.getAttachedOrElse(
-                MEOAttachments.WIND_STRENGTH, 0.05f
-        );
-
-        float targetStrength = level.getAttachedOrElse(
-                MEOAttachments.WIND_STRENGTH_TARGET, 0.05f
-        );
+        float windStrength = level.getAttachedOrElse(MEOAttachments.WIND_STRENGTH, 0.05f);
+        float targetStrength = level.getAttachedOrElse(MEOAttachments.WIND_STRENGTH_TARGET, 0.05f);
 
         if (level.getGameTime() % 4000 == 0) {
             targetStrength = generateWindStrength(level.getRandom());
-
-            level.setAttached(
-                    MEOAttachments.WIND_STRENGTH_TARGET,
-                    targetStrength
-            );
+            level.setAttached(MEOAttachments.WIND_STRENGTH_TARGET, targetStrength);
         }
-
-        if (Float.compare(windStrength, targetStrength) == 0) {
-            return false;
-        }
-
+        if (Float.compare(windStrength, targetStrength) == 0) return false;
         float difference = targetStrength - windStrength;
-
         float nextStrength = windStrength + Math.copySign(
                 Math.min(Math.abs(difference), 0.0025f),
                 difference
         );
-
-        level.setAttached(
-                MEOAttachments.WIND_STRENGTH,
-                nextStrength
-        );
+        level.setAttached(MEOAttachments.WIND_STRENGTH, nextStrength);
 
         return true;
     }

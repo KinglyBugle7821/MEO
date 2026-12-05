@@ -9,6 +9,11 @@ import net.numerikal.meo.MEO;
 public class MEOTags {
     public static final TagKey<Item> FOODS_THAT_SPOIL = TagKey.create(Registries.ITEM, MEO.id("foods_that_spoil"));
 
+    public static final TagKey<Item> STUMP_CRAFTING_REQUIRES_SWORD = TagKey.create(Registries.ITEM, MEO.id("stump_craftin_requires_sword"));
+    public static final TagKey<Item> STUMP_CRAFTING_REQUIRES_AXE = TagKey.create(Registries.ITEM, MEO.id("stump_craftin_requires_axe"));
+    public static final TagKey<Item> STUMP_CRAFTING_REQUIRES_PICKAXE = TagKey.create(Registries.ITEM, MEO.id("stump_craftin_requires_pickaxe"));
+    public static final TagKey<Item> STUMP_CRAFTING_REQUIRES_SHOVEL = TagKey.create(Registries.ITEM, MEO.id("stump_craftin_requires_shovel"));
+
     public static final TagKey<Item> CAMPFIRE_FUELS = TagKey.create(Registries.ITEM, MEO.id("campfire_fuels"));
     public static final TagKey<Item> LOG_BARKS = TagKey.create(Registries.ITEM, MEO.id("log_barks"));
 

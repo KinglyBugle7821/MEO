@@ -18,6 +18,7 @@ public class MEOItemIds {
     public static final ResourceKey<Item> TWINE = create("twine");
 
     public static final ResourceKey<Item> DRIED_LEATHER = create("dried_leather");
+    public static final ResourceKey<Item> LEATHER_STRIP = create("leather_strip");
 
     public static final ResourceKey<Item> GRANITE_CHUNK = create("granite_chunk");
     public static final ResourceKey<Item> ANDESITE_CHUNK = create("andesite_chunk");
@@ -63,6 +64,7 @@ public class MEOItemIds {
     public static final ResourceKey<Item> STEEL_INGOT = create("steel_ingot");
 
     public static final ResourceKey<Item> FLINT_FLAKE = create("flint_flake");
+    public static final ResourceKey<Item> FLINT_SCRAPER = create("flint_scraper");
 
     public static final ResourceKey<Item> FLINT_HATCHET_HEAD = create("flint_hatchet_head");
     public static final ResourceKey<Item> FLINT_PICK_HEAD = create("flint_pick_head");
@@ -70,6 +72,7 @@ public class MEOItemIds {
     public static final ResourceKey<Item> FLINT_HOE_HEAD = create("flint_hoe_head");
     public static final ResourceKey<Item> FLINT_KNIFE_HEAD = create("flint_knife_head");
     public static final ResourceKey<Item> FLINT_SPEAR_HEAD = create("flint_spear_head");
+    public static final ResourceKey<Item> FLINT_ARROWHEAD = create("flint_arrowhead");
 
     public static final ResourceKey<Item> FLINT_HATCHET = create("flint_hatchet");
     public static final ResourceKey<Item> FLINT_PICK = create("flint_pick");

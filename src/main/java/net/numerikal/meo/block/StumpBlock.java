@@ -6,6 +6,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
+import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.recipes.inputs.DryingRecipeInput;
 import net.numerikal.meo.recipes.inputs.StumpRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -49,16 +51,16 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
-        if (player.isCrouching()) {
-            return craft(level, pos, player, be);
+        if (player.isCrouching()){
+            return craft(level, pos, player, be, stack);
         } else {
             if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
             else {
                 if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
-
                 OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
-                if (hitSlot.isEmpty()) return InteractionResult.PASS;
-                else {
+                if (hitSlot.isEmpty()) {
+                    return InteractionResult.PASS;
+                } else {
                     int slot = hitSlot.getAsInt();
                     if (be.getItem(slot).isEmpty()) addItem(level, pos, player, be, stack, slot);
                     return InteractionResult.SUCCESS;
@@ -70,8 +72,12 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
-        if (player.isCrouching()) return craft(level, pos, player, be);
-        if (!state.getValue(CAN_CRAFT)) return InteractionResult.PASS;
+        if (player.isCrouching()) {
+            return craft(level, pos, player, be, ItemStack.EMPTY);
+        }
+        if (!state.getValue(CAN_CRAFT)) {
+            return InteractionResult.PASS;
+        }
 
         OptionalInt hitSlot = getHitSlot(hitResult, player.getDirection());
         if (hitSlot.isEmpty()) return InteractionResult.PASS;
@@ -81,7 +87,12 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         }
     }
 
-    private InteractionResult craft(Level level, BlockPos pos, Player player, StumpBlockEntity be) {
+    public InteractionResult tryCraft(Level level, BlockPos pos, Player player, ItemStack tool) {
+        if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
+        return craft(level, pos, player, be, tool);
+    }
+
+    private InteractionResult craft(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack tool) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getServer() == null) return InteractionResult.PASS;
 
@@ -100,11 +111,27 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         if (recipe.isEmpty()) return InteractionResult.PASS;
 
         ItemStack result = recipe.get().value().assemble(input);
-        be.consumeCraftingItems();
-        level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, result));
-        return InteractionResult.SUCCESS;
+        if (isCorrectTool(result, tool)){
+            be.consumeCraftingItems();
+            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, result));
+            return InteractionResult.SUCCESS;
+        }
+        else {
+            return InteractionResult.PASS;
+        }
     }
+    private boolean isCorrectTool(ItemStack result, ItemStack playerStack) {
+        boolean requiresAxe = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_AXE);
+        boolean requiresPickaxe = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_PICKAXE);
+        boolean requiresShovel = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_SHOVEL);
+        boolean requiresSword = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD);
 
+        if (!requiresAxe && !requiresPickaxe && !requiresShovel && !requiresSword) return true;
+        return (requiresAxe && playerStack.is(ItemTags.AXES))
+                || (requiresPickaxe && playerStack.is(ItemTags.PICKAXES))
+                || (requiresShovel && playerStack.is(ItemTags.SHOVELS))
+                || (requiresSword && playerStack.is(ItemTags.SWORDS));
+    }
     private void addItem(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack stack, int slot) {
         player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         SoundEvent soundEvent = SoundEvents.ITEM_FRAME_ADD_ITEM;
@@ -119,12 +146,6 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
             player.drop(retrievedItem, false);
         }
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-    }
-
-    @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
-        if (level.isClientSide()) return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::clientTick);
-        return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::serverTick);
     }
 
     @Override

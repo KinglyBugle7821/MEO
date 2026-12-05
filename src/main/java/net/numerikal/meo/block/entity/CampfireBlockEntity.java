@@ -127,7 +127,6 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
         boolean shouldSync = false;
         boolean cookingStateChanged = false;
 
-        // A burnt campfire cannot be lit or process items.
         if (state.getValue(CampfireBlock.BURNT)) {
             if (be.fireTime != 0) {
                 be.fireTime = 0;
@@ -178,7 +177,6 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 dirty = true;
 
                 if (be.fireTime == 0) {
-                    // Extinguish the fire at the same time it becomes burnt.
                     state = state.setValue(CampfireBlock.BURNT, true)
                             .setValue(CampfireBlock.LIT, false);
                     level.setBlock(pos, state, Block.UPDATE_ALL);

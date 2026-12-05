@@ -85,42 +85,26 @@ public class MEOEffectManager {
         public static void head(Player player, int severity) {
             switch (severity) {
                 case 1 -> {
-                    apply(player,
-                            MobEffects.NAUSEA,
-                            20 * 3,
-                            0);
-                    apply(player,
-                            MEOEffects.BLEEDING,
-                            20 * 5,
-                            0);
+                    apply(player, MobEffects.NAUSEA,
+                            20 * 3, 0);
+                    apply(player, MEOEffects.BLEEDING,
+                            20 * 5, 0);
                 }
                 case 2 -> {
-                    apply(player,
-                            MobEffects.NAUSEA,
-                            20 * 4,
-                            1);
-                    apply(player,
-                            MobEffects.SLOWNESS,
-                            20 * 4,
-                            0);
-                    apply(player,
-                            MEOEffects.BLEEDING,
-                            20 * 5,
-                            1);
+                    apply(player, MobEffects.NAUSEA,
+                            20 * 4, 1);
+                    apply(player, MobEffects.SLOWNESS,
+                            20 * 4, 0);
+                    apply(player, MEOEffects.BLEEDING,
+                            20 * 5, 1);
                 }
                 case 3 -> {
-                    apply(player,
-                            MobEffects.BLINDNESS,
-                            20 * 2,
-                            0);
-                    apply(player,
-                            MobEffects.NAUSEA,
-                            20 * 5,
-                            1);
-                    apply(player,
-                            MEOEffects.BLEEDING,
-                            20 * 5,
-                            2);
+                    apply(player, MobEffects.BLINDNESS,
+                            20 * 2, 0);
+                    apply(player, MobEffects.NAUSEA,
+                            20 * 5, 1);
+                    apply(player, MEOEffects.BLEEDING,
+                            20 * 5, 2);
                 }
             }
         }
@@ -128,22 +112,15 @@ public class MEOEffectManager {
         public static void body(Player player, int severity) {
             switch (severity) {
                 case 1 -> {
-                    apply(player,
-                            MobEffects.WEAKNESS,
-                            20 * 3,
-                            0);
-                    apply(player,
-                            MEOEffects.BLEEDING,
-                            20 * 5,
-                            0);
+                    apply(player, MobEffects.WEAKNESS,
+                            20 * 3, 0);
+                    apply(player, MEOEffects.BLEEDING,
+                            20 * 5, 0);
                 }
                 case 2 -> {
-                    apply(player,
-                            MobEffects.WEAKNESS,
-                            20 * 4,
-                            1);
-                    apply(player,
-                            MEOEffects.BLEEDING,
+                    apply(player, MobEffects.WEAKNESS,
+                            20 * 4, 1);
+                    apply(player, MEOEffects.BLEEDING,
                             20 * 5,
                             1);
                 }

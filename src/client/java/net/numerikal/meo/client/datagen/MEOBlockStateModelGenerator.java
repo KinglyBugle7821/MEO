@@ -3,6 +3,7 @@ package net.numerikal.meo.client.datagen;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
@@ -18,6 +19,7 @@ import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.BreakingLogBlock;
 import net.numerikal.meo.block.BreakingStoneBlock;
 import net.numerikal.meo.block.BreakingStumpBlock;
+import net.numerikal.meo.registry.block.MEOBlocks;
 
 import java.util.Optional;
 

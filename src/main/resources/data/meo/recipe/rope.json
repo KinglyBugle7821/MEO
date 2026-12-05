@@ -1,0 +1,11 @@
+{
+  "type": "meo:stump",
+  "input8": "meo:twine",
+  "input4": "meo:twine",
+  "input6": "meo:twine",
+  "input2": "meo:twine",
+
+  "result": {
+    "id": "meo:rope"
+  }
+}

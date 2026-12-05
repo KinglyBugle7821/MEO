@@ -66,23 +66,4 @@ public class StumpBlockEntity extends BlockEntity implements ImplementedContaine
     public NonNullList<ItemStack> getItems() {
         return this.items;
     }
-
-    public static void clientTick(Level level, BlockPos blockPos, BlockState blockState, StumpBlockEntity workStumpBlockEntity) {
-    }
-
-    public static void serverTick(Level level, BlockPos blockPos, BlockState blockState, StumpBlockEntity be) {
-        /* N ^
-        7, 8, 9
-        4, 5, 6
-        1, 2, 3
-        */
-
-        Item[] blockStackArray = new Item[9];
-
-        for (int i = 0; i < blockStackArray.length; i++) {
-            blockStackArray[i] = be.items.get(i).getItem();
-
-            System.out.println("Input " + (i + 1) + ": " + blockStackArray[i]);
-        }
-    }
 }

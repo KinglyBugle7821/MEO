@@ -3,7 +3,8 @@
 	"package": "net.numerikal.meo.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"InteractionMouseMixin"
+		"InteractionMouseMixin",
+		"LocalPlayerWindMovementMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

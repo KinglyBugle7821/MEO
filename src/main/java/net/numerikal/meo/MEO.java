@@ -2,11 +2,14 @@ package net.numerikal.meo;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.numerikal.meo.command.MEOWindCommand;
+import net.numerikal.meo.block.StumpBlock;
+import net.numerikal.meo.event.MEOMiscEvent;
 import net.numerikal.meo.event.MEOSpoilageEvent;
 import net.numerikal.meo.event.MEOStoneBreakingEvent;
-import net.numerikal.meo.event.MEOWindDriftingEvent;
 import net.numerikal.meo.event.MEOWoodBreakingEvent;
 import net.numerikal.meo.interaction.PolishingInteraction;
 import net.numerikal.meo.network.MEONetworking;
@@ -48,7 +51,10 @@ public class MEO implements ModInitializer {
 		MEOSpoilageEvent.initialize();
 		new MEOStoneBreakingEvent();
 		new MEOWoodBreakingEvent();
+		new MEOMiscEvent();
 		PlayerInjury.initialize();
+
+		MEOWindCommand.register();
 
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (WorldSeasons.serverTick(level)) {
@@ -70,7 +76,6 @@ public class MEO implements ModInitializer {
 				PlayerStamina.serverTick(player);
 				PlayerWetness.serverTick(player);
 				PlayerTemperature.serverTick(player);
-				MEOWindDriftingEvent.serverTick(player);
 				MEOSpoilageEvent.serverTick(player);
 				PolishingInteraction.serverTick(player);
 			}

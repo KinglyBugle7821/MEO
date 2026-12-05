@@ -1,0 +1,50 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "meo:block/rope_dot"
+      }
+    },
+    {
+      "when": { "down": "true" },
+      "apply": {
+        "model": "meo:block/rope_half"
+      }
+    },
+    {
+      "when": { "up": "true" },
+      "apply": {
+        "model": "meo:block/rope_half",
+        "x": 180
+      }
+    },
+    {
+      "when": { "north": "true" },
+      "apply": {
+        "model": "meo:block/rope_half",
+        "x": 270
+      }
+    },
+    {
+      "when": { "south": "true" },
+      "apply": {
+        "model": "meo:block/rope_half",
+        "x": 90
+      }
+    },
+    {
+      "when": { "east": "true" },
+      "apply": {
+        "model": "meo:block/rope_half",
+        "z": 270
+      }
+    },
+    {
+      "when": { "west": "true" },
+      "apply": {
+        "model": "meo:block/rope_half",
+        "z": 90
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@
   "package": "net.numerikal.meo.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "DisableCraftingTable",
     "EatingMixin",
     "MEOSpoilageMixin",
     "NaturalTreeStumpMixin",
