@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "stage=1": {
+      "model": "meo:block/thatch_block_1"
+    },
+    "stage=2": {
+      "model": "meo:block/thatch_block_2"
+    },
+    "stage=3": {
+      "model": "meo:block/thatch_block_3"
+    },
+    "stage=4": {
+      "model": "meo:block/thatch_block_4"
+    },
+    "stage=5": {
+      "model": "meo:block/thatch_block_5"
+    },
+    "stage=6": {
+      "model": "meo:block/thatch_block_6"
+    },
+    "stage=7": {
+      "model": "meo:block/thatch_block_7"
+    },
+    "stage=8": {
+      "model": "meo:block/thatch_block_8"
+    }
+  }
+}

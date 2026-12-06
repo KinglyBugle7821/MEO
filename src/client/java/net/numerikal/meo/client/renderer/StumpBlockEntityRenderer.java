@@ -86,7 +86,7 @@ public class StumpBlockEntityRenderer implements BlockEntityRenderer<StumpBlockE
 
             poseStack.pushPose();
             poseStack.translate(position.x, position.y, position.z);
-            poseStack.scale(0.5f, 0.5f, 0.5f);
+            poseStack.scale(0.3f, 0.3f, 0.3f);
             if (!(stack.getItem() instanceof BlockItem)) poseStack.mulPose(Axis.XP.rotationDegrees(90));
 
             itemState.submit(

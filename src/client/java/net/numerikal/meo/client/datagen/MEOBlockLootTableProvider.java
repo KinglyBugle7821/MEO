@@ -31,6 +31,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.numerikal.meo.block.CampfireBlock;
 import net.numerikal.meo.block.GrassSheafBlock;
+import net.numerikal.meo.block.ThatchBlock;
 import net.numerikal.meo.block.WildCarrotBlock;
 import net.numerikal.meo.block.WildPotatoBlock;
 import net.numerikal.meo.data.MEOTags;
@@ -48,6 +49,9 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        add(MEOBlocks.THATCH, createThatchDrop());
+        dropSelf(MEOBlocks.ROPE);
+
         dropSelf(MEOBlocks.DRYING_TRAY);
         add(MEOBlocks.CAMPFIRE, createCampfireDrop());
 
@@ -170,7 +174,6 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                 )
         );
     }
-
     private LootTable.Builder createGrassSheafDrop() {
         return LootTable.lootTable()
                 .withPool(
@@ -209,6 +212,19 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                                         )
                                 )
                 );
+    }
+
+    private LootTable.Builder createThatchDrop() {
+        LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+        for (int stage = 1; stage <= 8; stage++) {
+            pool.add(LootItem.lootTableItem(MEOItems.DRIED_GRASS_SHEAF)
+                    .setWeight(1)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(stage)))
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.THATCH)
+                            .setProperties(StatePropertiesPredicate.Builder.properties()
+                                    .hasProperty(ThatchBlock.STAGE, stage))));
+        }
+        return LootTable.lootTable().withPool(pool);
     }
 
     private LootTable.Builder createWildCropBlockDrop(Block cropBlock, IntegerProperty ageProperty, Item drop) {
@@ -359,3 +375,4 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                 );
     }
 }
+

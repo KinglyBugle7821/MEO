@@ -11,4 +11,23 @@ public class MEOPlayerAnimations {
     public static final Identifier POLISHING_START = MEO.id("block_polishing_start");
     public static final Identifier POLISHING = MEO.id("block_polishing");
     public static final Identifier POLISHING_STOP = MEO.id("block_polishing_stop");
+
+    public static final Identifier STUMP_HAND_START = MEO.id("stump_hand_start");
+    public static final Identifier STUMP_HAND = MEO.id("stump_hand");
+    public static final Identifier STUMP_HAND_STOP = MEO.id("stump_hand_stop");
+
+    public static final Identifier STUMP_SWORD_START = MEO.id("stump_sword_start");
+    public static final Identifier STUMP_SWORD = MEO.id("stump_sword");
+    public static final Identifier STUMP_SWORD_STOP = MEO.id("stump_sword_stop");
+
+    public static final Identifier STUMP_AXE_START = MEO.id("stump_axe_start");
+    public static final Identifier STUMP_AXE = MEO.id("stump_axe");
+    public static final Identifier STUMP_AXE_STOP = MEO.id("stump_axex_stop");
+
+    public static final Identifier ROPE_CLIMBING_START = MEO.id("rope_start_climbing");
+    public static final Identifier ROPE_CLIMBING = MEO.id("rope_climbing");
+    public static final Identifier ROPE_DESCENDING = MEO.id("rope_descending");
+    public static final Identifier ROPE_STILL = MEO.id("rope_still");
+    public static final Identifier ROPE_STILL_TO_CLIMBING = MEO.id("rope_still_to_climbing");
+    public static final Identifier ROPE_STILL_TO_DESCENDING = MEO.id("rope_still_to_descending");
 }

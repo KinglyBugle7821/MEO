@@ -2,6 +2,7 @@ package net.numerikal.meo.client.managers.interaction;
 
 import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
 import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
+import net.numerikal.meo.client.interaction.ClientRopeClimbingInteraction;
 
 /**
  * Registers all situational interactions triggered by the interact key (R).
@@ -29,6 +30,8 @@ public final class ClientInteractionRegistry {
             ClientInteractionManager.register(new ClientKnappingInteraction());
     public static final ClientPolishingInteraction POLISHING =
             ClientInteractionManager.register(new ClientPolishingInteraction());
+    public static final ClientRopeClimbingInteraction ROPE_CLIMBING =
+            ClientInteractionManager.register(new ClientRopeClimbingInteraction());
 
     private ClientInteractionRegistry() {}
 

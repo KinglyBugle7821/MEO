@@ -1,0 +1,162 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "1"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 1.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "2"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 2.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "3"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 3.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "4"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 4.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "5"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 5.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "6"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 6.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "7"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 7.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "meo:thatch",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "stage": "8"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "count": 8.0,
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "meo:dried_grass_sheaf"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

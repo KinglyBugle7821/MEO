@@ -1,7 +1,9 @@
 package net.numerikal.meo.block;
 
 import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -23,8 +25,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
+import net.numerikal.meo.block.entity.GrassSheafBlockEntity;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.network.payload.PlayerAnimationPayload;
 import net.numerikal.meo.recipes.inputs.DryingRecipeInput;
 import net.numerikal.meo.recipes.inputs.StumpRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -87,6 +91,12 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         }
     }
 
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
+        if (!level.isClientSide()) return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::tick);
+        else return createTickerHelper(type, MEOBlockEntities.STUMP_BLOCK_ENTITY, StumpBlockEntity::clientTick);
+    }
+
     public InteractionResult tryCraft(Level level, BlockPos pos, Player player, ItemStack tool) {
         if (!(level.getBlockEntity(pos) instanceof StumpBlockEntity be)) return InteractionResult.PASS;
         return craft(level, pos, player, be, tool);
@@ -95,7 +105,6 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     private InteractionResult craft(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack tool) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (level.getServer() == null) return InteractionResult.PASS;
-
         ItemStack[] beStack = {
                 be.getItem(0), be.getItem(1), be.getItem(2),
                 be.getItem(3), be.getItem(4), be.getItem(5),
@@ -112,11 +121,15 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
 
         ItemStack result = recipe.get().value().assemble(input);
         if (isCorrectTool(result, tool)){
-            be.consumeCraftingItems();
-            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, result));
+            otherAnimationKey(be, tool);
+            if (be.isCrafting) return InteractionResult.SUCCESS;
+            be.beginCrafting((ServerPlayer) player, result);
+            ServerPlayNetworking.send((ServerPlayer) player,
+                    new PlayerAnimationPayload(player.getId(), animationKey(tool)));
+
+            be.setChanged();
             return InteractionResult.SUCCESS;
-        }
-        else {
+        } else {
             return InteractionResult.PASS;
         }
     }
@@ -132,6 +145,28 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
                 || (requiresShovel && playerStack.is(ItemTags.SHOVELS))
                 || (requiresSword && playerStack.is(ItemTags.SWORDS));
     }
+    private void otherAnimationKey(StumpBlockEntity be, ItemStack tool){
+        if (tool.isEmpty()) {
+            be.processAnimationKey = 7;
+            be.finishAnimationKey = 8;
+        } else if (tool.is(ItemTags.SWORDS)) {
+            be.processAnimationKey = 10;
+            be.finishAnimationKey = 11;
+        } else if (tool.is(ItemTags.AXES)) {
+            be.processAnimationKey = 13;
+            be.finishAnimationKey = 14;
+        } else {
+            be.processAnimationKey = 7;
+            be.finishAnimationKey = 8;
+        }
+    }
+    private int animationKey(ItemStack tool){
+        if (tool.isEmpty()) return 6;
+        else if (tool.is(ItemTags.SWORDS)) return 9;
+        else if (tool.is(ItemTags.AXES)) return 12;
+        else return 6;
+    }
+
     private void addItem(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack stack, int slot) {
         player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         SoundEvent soundEvent = SoundEvents.ITEM_FRAME_ADD_ITEM;

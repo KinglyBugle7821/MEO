@@ -33,6 +33,11 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .define('b', MEOTags.LOG_BARKS)
                         .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
                         .save(output);
+                shaped(RecipeCategory.MISC, MEOBlocks.THATCH, 2)
+                        .pattern("bb")
+                        .define('b', MEOItems.DRIED_GRASS_SHEAF)
+                        .unlockedBy(getHasName(MEOItems.DRIED_GRASS_SHEAF), has(MEOItems.DRIED_GRASS_SHEAF))
+                        .save(output);
 
                 shapeless(RecipeCategory.MISC, Items.STICK, 2)
                         .requires(MEOBlocks.FALLEN_BRANCH, 1)

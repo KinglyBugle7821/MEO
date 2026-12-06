@@ -11,6 +11,27 @@ import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
 import org.lwjgl.glfw.GLFW;
 
 public class KeyHandler {
+    private static boolean jumpHeldBeforeInteractionLock;
+    private static boolean crouchHeldBeforeInteractionLock;
+    private static boolean upHeldBeforeInteractionLock;
+    private static boolean downHeldBeforeInteractionLock;
+
+    public static boolean isJumpHeldForInteraction() {
+        return jumpHeldBeforeInteractionLock;
+    }
+
+    public static boolean isCrouchHeldForInteraction() {
+        return crouchHeldBeforeInteractionLock;
+    }
+
+    public static boolean isUpHeldForInteraction() {
+        return upHeldBeforeInteractionLock;
+    }
+
+    public static boolean isDownHeldForInteraction() {
+        return downHeldBeforeInteractionLock;
+    }
+
     public static void register() {
         KeyMapping.Category MEO_CATEGORY = KeyMapping.Category.register(
                 MEO.id("meo_category")
@@ -52,6 +73,10 @@ public class KeyHandler {
                 ));
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            jumpHeldBeforeInteractionLock = client.options.keyJump.isDown();
+            crouchHeldBeforeInteractionLock = client.options.keyShift.isDown();
+            upHeldBeforeInteractionLock = client.options.keyUp.isDown();
+            downHeldBeforeInteractionLock = client.options.keyDown.isDown();
             if (ClientInteractionManager.shouldLockMovement()) {
                 client.options.keyUp.setDown(false);
                 client.options.keyDown.setDown(false);

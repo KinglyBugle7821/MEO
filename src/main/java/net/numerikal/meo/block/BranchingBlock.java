@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -11,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.redstone.Orientation;
+import org.jspecify.annotations.Nullable;
 
 public abstract class BranchingBlock extends Block {
     public static final BooleanProperty NORTH;
@@ -26,8 +29,7 @@ public abstract class BranchingBlock extends Block {
 
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
-        boolean connected = !neighbourState.isAir();
-        if (!neighbourState.is(this)) return state;
+        boolean connected = neighbourState.is(this);
         return switch (directionToNeighbour){
             case NORTH -> state.setValue(NORTH, connected);
             case EAST -> state.setValue(EAST, connected);
@@ -37,7 +39,6 @@ public abstract class BranchingBlock extends Block {
             case DOWN -> state.setValue(DOWN, connected);
         };
     }
-
     static {
         NORTH = BlockStateProperties.NORTH;
         EAST = BlockStateProperties.EAST;

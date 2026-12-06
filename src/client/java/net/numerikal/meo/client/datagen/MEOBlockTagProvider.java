@@ -19,9 +19,6 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        builder(BlockTags.CLIMBABLE)
-                .add(MEOBlockItemIds.ROPE);
-
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
                 .add(BlockItemIds.POTENT_SULFUR)

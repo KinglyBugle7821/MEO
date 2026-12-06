@@ -1,0 +1,413 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"rope_start_climbing": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						},
+						"1.0": {
+							"vector": [0, 2, 0]
+						}
+					}
+				}
+			}
+		},
+		"rope_climbing": {
+			"loop": true,
+			"animation_length": 0.5,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-137.4393, -12.4879, -0.554],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "linear"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-85.9809, 11.4356, -9.7724],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "linear"
+						}
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [5, 0, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-25, 0, 0],
+							"easing": "linear"
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 2, 0]
+						},
+						"0.0417": [0, 1.49208, 0],
+						"0.0833": [0, 1.04196, 0],
+						"0.125": [0, 0.64964, 0],
+						"0.1667": [0, 0.32652, 0],
+						"0.2083": [0, 0.095, 0],
+						"0.25": {
+							"vector": [0, 0, 0]
+						},
+						"0.2917": [0, 0.095, 0],
+						"0.3333": [0, 0.32652, 0],
+						"0.375": [0, 0.64964, 0],
+						"0.4167": [0, 1.04196, 0],
+						"0.4583": [0, 1.49208, 0],
+						"0.5": {
+							"vector": [0, 2, 0]
+						}
+					}
+				},
+				"left_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [-27.5, 0, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 2, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"rope_descending": {
+			"loop": true,
+			"animation_length": 0.5,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-137.4393, -12.4879, -0.554],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "linear"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-85.9809, 11.4356, -9.7724],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "linear"
+						}
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [5, 0, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [-25, 0, 0],
+							"easing": "linear"
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 2, 0]
+						},
+						"0.0417": [0, 1.49208, 0],
+						"0.0833": [0, 1.04196, 0],
+						"0.125": [0, 0.64964, 0],
+						"0.1667": [0, 0.32652, 0],
+						"0.2083": [0, 0.095, 0],
+						"0.25": {
+							"vector": [0, 0, 0]
+						},
+						"0.2917": [0, 0.095, 0],
+						"0.3333": [0, 0.32652, 0],
+						"0.375": [0, 0.64964, 0],
+						"0.4167": [0, 1.04196, 0],
+						"0.4583": [0, 1.49208, 0],
+						"0.5": {
+							"vector": [0, 2, 0]
+						}
+					}
+				},
+				"left_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [-27.5, 0, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 2, 0],
+							"easing": "linear"
+						},
+						"0.5": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		},
+		"rope_still": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.6667,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"vector": [-87.4393, -12.4879, -0.554],
+						"easing": "easeInBack"
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"vector": [-130.9809, 11.4356, -9.7724],
+						"easing": "easeInBack"
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"vector": [-25, 0, 0],
+						"easing": "easeInBack"
+					},
+					"position": {
+						"vector": [0, 2, 0]
+					}
+				}
+			}
+		},
+		"rope_still_to_climbing": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 2, 0]
+						},
+						"0.25": {
+							"vector": [0, 2, 0]
+						}
+					}
+				},
+				"left_leg": {
+					"rotation": {
+						"vector": [0, 0, 0]
+					},
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				}
+			}
+		},
+		"rope_still_to_descending": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.25,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-87.4393, -12.4879, -0.554],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-130.9809, 11.4356, -9.7724],
+							"easing": "easeInBack"
+						}
+					}
+				},
+				"right_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						},
+						"0.25": {
+							"vector": [-25, 0, 0],
+							"easing": "easeInBack"
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 2, 0]
+						},
+						"0.25": {
+							"vector": [0, 2, 0]
+						}
+					}
+				},
+				"left_leg": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 0, 0]
+						}
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.25": {
+							"vector": [0, 0, 0]
+						}
+					}
+				}
+			}
+		}
+	}
+}

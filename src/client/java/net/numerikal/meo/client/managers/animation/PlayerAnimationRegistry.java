@@ -2,6 +2,7 @@ package net.numerikal.meo.client.managers.animation;
 
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.animation.layered.modifier.FirstPersonOffsetModifier;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import com.zigythebird.playeranimcore.enums.PlayState;
@@ -41,6 +42,9 @@ public final class PlayerAnimationRegistry {
 
                     controller.setFirstPersonFollowsCamera(true);
 
+                    controller.addModifier(
+                            new FirstPersonOffsetModifier(3.0F),
+                            0);
                     controller.setFirstPersonTransitionLength(4);
 
                     return controller;

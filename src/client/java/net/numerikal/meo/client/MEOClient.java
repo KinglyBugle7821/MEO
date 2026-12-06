@@ -16,6 +16,7 @@ import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
 import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.keybind.KeyHandler;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
+import net.numerikal.meo.client.network.EasyNetworking;
 import net.numerikal.meo.client.renderer.CampfireBlockEntityRenderer;
 import net.numerikal.meo.client.renderer.DryingTrayBlockEntityRenderer;
 import net.numerikal.meo.client.renderer.StumpBlockEntityRenderer;
@@ -28,30 +29,7 @@ import net.numerikal.meo.registry.block.MEOBlockEntities;
 public class MEOClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ClientPlayNetworking.registerGlobalReceiver(
-				WindDataPayload.TYPE,
-				(payload, context) -> context.client().execute(() ->
-						ClientEnvironmentData.updateWind(payload.direction(), payload.strength())
-				)
-		);
-		ClientPlayNetworking.registerGlobalReceiver(
-				SeasonDataPayload.TYPE,
-				(payload, context) -> context.client().execute(() ->
-						ClientEnvironmentData.updateSeason(payload.seasonId())
-				)
-		);
-		ClientPlayNetworking.registerGlobalReceiver(
-				KnappingSyncPayload.TYPE,
-				(payload, context) -> context.client().execute(() ->
-						ClientKnappingInteraction.syncFromServer(payload.active(), context.client())
-				)
-		);
-		ClientPlayNetworking.registerGlobalReceiver(
-				PolishingSyncPayload.TYPE,
-				(payload, context) -> context.client().execute(() ->
-						ClientPolishingInteraction.syncFromServer(payload.active(), payload.progress(), context.client())
-				)
-		);
+		new EasyNetworking();
 
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientEnvironmentData.reset();

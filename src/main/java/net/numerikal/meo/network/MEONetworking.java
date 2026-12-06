@@ -9,12 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.interaction.KnappingInteraction;
 import net.numerikal.meo.interaction.PolishingInteraction;
-import net.numerikal.meo.network.payload.KnappingDataPayload;
-import net.numerikal.meo.network.payload.KnappingSyncPayload;
-import net.numerikal.meo.network.payload.PolishingDataPayload;
-import net.numerikal.meo.network.payload.PolishingSyncPayload;
-import net.numerikal.meo.network.payload.SeasonDataPayload;
-import net.numerikal.meo.network.payload.WindDataPayload;
+import net.numerikal.meo.network.payload.*;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 
 public class MEONetworking {
@@ -41,9 +36,17 @@ public class MEONetworking {
                 PolishingSyncPayload.TYPE,
                 PolishingSyncPayload.CODEC
         );
+        PayloadTypeRegistry.clientboundPlay().register(
+                PlayerAnimationPayload.TYPE,
+                PlayerAnimationPayload.CODEC
+        );
         PayloadTypeRegistry.serverboundPlay().register(
                 PolishingDataPayload.TYPE,
                 PolishingDataPayload.CODEC
+        );
+        PayloadTypeRegistry.serverboundPlay().register(
+                RopeClimbingPayload.TYPE,
+                RopeClimbingPayload.CODEC
         );
 
         ServerPlayNetworking.registerGlobalReceiver(
@@ -54,12 +57,20 @@ public class MEONetworking {
                 PolishingDataPayload.TYPE,
                 (payload, context) -> PolishingInteraction.forPlayer(context.player()).processServerAction(context.player(), payload)
         );
+        ServerPlayNetworking.registerGlobalReceiver(
+                RopeClimbingPayload.TYPE,
+                (payload, context) -> context.server().execute(() -> {
+                    context.player().setNoGravity(payload.active());
+                    if (payload.active()) context.player().setDeltaMovement(0.0, 0.0, 0.0);
+                })
+        );
 
         ServerPlayConnectionEvents.JOIN.register(
                 (handler, sender, server) -> syncPlayer(handler.player)
         );
         ServerPlayConnectionEvents.DISCONNECT.register(
                 (handler, server) -> {
+                    handler.player.setNoGravity(false);
                     KnappingInteraction.removePlayer(handler.player.getUUID());
                     PolishingInteraction.removePlayer(handler.player.getUUID());
                 }

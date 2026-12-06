@@ -9,6 +9,7 @@ af405794192e0a1b317f4f78fc821e237bf5f126 data/meo/advancement/recipes/misc/grave
 2d2a584c2b4cd9cd55127f121f1a94a6e9d8f488 data/meo/advancement/recipes/misc/red_sand.json
 8402c03256bf7e19913ba1e996c52f2abb3dd31f data/meo/advancement/recipes/misc/sand.json
 ea43e388b60ab71e3f1814d8887f16a80027fc48 data/meo/advancement/recipes/misc/stick.json
+01671cfb33171c2f8152e680469ecdbd9d411996 data/meo/advancement/recipes/misc/thatch.json
 2210705c99b1741e2abb2dc56532baeb871df69f data/meo/recipe/campfire_base.json
 d33a2bb9e1efae60d7ae530a3e8b2a26f381c0b4 data/meo/recipe/clay_ball.json
 711038cc14d87a8d5764a1d1cecb6a23de75d1d9 data/meo/recipe/flint.json
@@ -19,3 +20,4 @@ d33a2bb9e1efae60d7ae530a3e8b2a26f381c0b4 data/meo/recipe/clay_ball.json
 91e193e639ac4dcce7c56f85e4c5e6367721804e data/meo/recipe/red_sand.json
 f0d5bb077afc94b590d6e433c3c15b70b43a46af data/meo/recipe/sand.json
 73df923a896741f2f536dc121890670a2acfd015 data/meo/recipe/stick.json
+bcf0371fdf3d9e2af67975e036675eaae5db3f6d data/meo/recipe/thatch.json

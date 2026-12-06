@@ -22,11 +22,18 @@ public class MEOBlocks {
             RopeBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_YELLOW)
-                    .noCollision()
                     .instabreak()
                     .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)
                     .dynamicShape()
+    );
+    public static final Block THATCH = registerBlockItem(
+            MEOBlockItemIds.THATCH,
+            ThatchBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(0.5f, 1.5f)
+                    .sound(SoundType.CROP)
     );
 
     public static final Block WILD_CARROT = registerBlockItem(
@@ -109,7 +116,7 @@ public class MEOBlocks {
 
     public static final Block LOOSE_DIRT = registerBlockItem(
             MEOBlockItemIds.LOOSE_DIRT,
-            MEOLooseBlock::new,
+            LooseBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.DIRT)
                     .strength(1.5f, 0.5f)

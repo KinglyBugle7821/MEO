@@ -7,7 +7,9 @@ fc23ab8c16fc7e35dec236172dd82b732e39747e data/meo/loot_table/blocks/flint_nodule
 3f86ea467f7e1990d72b02db83d91671a3fb928f data/meo/loot_table/blocks/loose_dirt.json
 1211c0d9545a7020acd625866da73783e33123d6 data/meo/loot_table/blocks/loose_stone.json
 77528739a0f8d4dc29e9e852020101603478f1d5 data/meo/loot_table/blocks/reed.json
+acb1c819eb77ecb2dcf9f566047f53f70e8505b5 data/meo/loot_table/blocks/rope.json
 70a5c7618997791dc0a589fcd7f3e96f73af5526 data/meo/loot_table/blocks/tall_reed.json
+d2f6719bb0a2a6f1f0073863b042ee1917aea9dc data/meo/loot_table/blocks/thatch.json
 72bb9f3bb2f09d6c93e96cc90050b01cc50a3b53 data/meo/loot_table/blocks/wild_carrot.json
 08f3fb3e541651db3b1e347d2c30926051e83642 data/meo/loot_table/blocks/wild_potato.json
 0c072dc0bf492b1e4f61bb387ef428a1fe0dea51 data/minecraft/loot_table/blocks/acacia_log.json
