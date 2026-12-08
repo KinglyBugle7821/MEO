@@ -48,7 +48,6 @@ public class MEONetworking {
                 RopeClimbingPayload.TYPE,
                 RopeClimbingPayload.CODEC
         );
-
         ServerPlayNetworking.registerGlobalReceiver(
                 KnappingDataPayload.TYPE,
                 (payload, context) -> KnappingInteraction.forPlayer(context.player()).processServerStrike(context.player(), payload)

@@ -22,7 +22,8 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         builder(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD)
                 .add(MEOItemIds.LEATHER_STRIP);
-
+        builder(MEOTags.STUMP_CRAFTING_REQUIRES_AXE)
+                .add(MEOItemIds.WOODEN_STAKE);
         builder(MEOTags.LOG_BARKS)
                 .add(MEOItemIds.OAK_BARK)
                 .add(MEOItemIds.SPRUCE_BARK)
@@ -35,9 +36,21 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.PALE_OAK_BARK)
                 .add(MEOItemIds.CRIMSON_BARK)
                 .add(MEOItemIds.WARPED_BARK);
+        builder(MEOTags.WOOD_CHIPS)
+                .add(MEOItemIds.OAK_WOOD_CHIP)
+                .add(MEOItemIds.SPRUCE_WOOD_CHIP)
+                .add(MEOItemIds.BIRCH_WOOD_CHIP)
+                .add(MEOItemIds.JUNGLE_WOOD_CHIP)
+                .add(MEOItemIds.ACACIA_WOOD_CHIP)
+                .add(MEOItemIds.DARK_OAK_WOOD_CHIP)
+                .add(MEOItemIds.MANGROVE_WOOD_CHIP)
+                .add(MEOItemIds.CHERRY_WOOD_CHIP)
+                .add(MEOItemIds.PALE_OAK_WOOD_CHIP)
+                .add(MEOItemIds.CRIMSON_WOOD_CHIP)
+                .add(MEOItemIds.WARPED_WOOD_CHIP);
         builder(MEOTags.CAMPFIRE_FUELS)
                 .addTag(MEOTags.LOG_BARKS)
-                .add(MEOItemIds.WOOD_CHIP);
+                .addTag(MEOTags.WOOD_CHIPS);
         builder(MEOTags.RAW_FOOD)
                 .add(ItemIds.BEEF)
                 .add(ItemIds.PORKCHOP)

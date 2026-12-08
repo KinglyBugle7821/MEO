@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,roof_additional_frame=left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_l",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_l",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=none,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=none,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=right,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_r",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=right,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_r",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=right_left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_rl",
+      "y": 90
+    },
+    "facing=east,roof_additional_frame=right_left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_rl",
+      "y": 90
+    },
+    "facing=north,roof_additional_frame=left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_l"
+    },
+    "facing=north,roof_additional_frame=left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_l"
+    },
+    "facing=north,roof_additional_frame=none,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame"
+    },
+    "facing=north,roof_additional_frame=none,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch"
+    },
+    "facing=north,roof_additional_frame=right,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_r"
+    },
+    "facing=north,roof_additional_frame=right,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_r"
+    },
+    "facing=north,roof_additional_frame=right_left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_rl"
+    },
+    "facing=north,roof_additional_frame=right_left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_rl"
+    },
+    "facing=south,roof_additional_frame=left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_l",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_l",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=none,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=none,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=right,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_r",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=right,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_r",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=right_left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_rl",
+      "y": 180
+    },
+    "facing=south,roof_additional_frame=right_left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_rl",
+      "y": 180
+    },
+    "facing=west,roof_additional_frame=left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_l",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_l",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=none,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=none,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=right,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_r",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=right,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_r",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=right_left,roof_frame_filling=none": {
+      "model": "meo:block/spruce_roof_frame_frame_rl",
+      "y": 270
+    },
+    "facing=west,roof_additional_frame=right_left,roof_frame_filling=thatch": {
+      "model": "meo:block/spruce_roof_frame_thatch_rl",
+      "y": 270
+    }
+  }
+}

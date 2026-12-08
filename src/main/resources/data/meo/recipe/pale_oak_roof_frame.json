@@ -1,0 +1,16 @@
+{
+  "type": "meo:stump",
+  "input7": "minecraft:stick",
+
+  "input4": "meo:twine",
+  "input5": "meo:wooden_stake",
+
+  "input1": "meo:pale_oak_wood_chip",
+  "input2": "meo:twine",
+  "input3": "minecraft:stick",
+
+
+  "result": {
+    "id": "meo:pale_oak_roof_frame"
+  }
+}

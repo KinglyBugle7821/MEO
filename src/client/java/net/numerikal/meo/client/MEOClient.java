@@ -2,7 +2,6 @@ package net.numerikal.meo.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -12,24 +11,18 @@ import net.numerikal.meo.client.event.MEOTooltipEvent;
 import net.numerikal.meo.client.hud.*;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionRegistry;
-import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
-import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.keybind.KeyHandler;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
-import net.numerikal.meo.client.network.EasyNetworking;
+import net.numerikal.meo.client.network.ClientEasyNetworking;
 import net.numerikal.meo.client.renderer.CampfireBlockEntityRenderer;
 import net.numerikal.meo.client.renderer.DryingTrayBlockEntityRenderer;
 import net.numerikal.meo.client.renderer.StumpBlockEntityRenderer;
-import net.numerikal.meo.network.payload.KnappingSyncPayload;
-import net.numerikal.meo.network.payload.PolishingSyncPayload;
-import net.numerikal.meo.network.payload.SeasonDataPayload;
-import net.numerikal.meo.network.payload.WindDataPayload;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 
 public class MEOClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		new EasyNetworking();
+		new ClientEasyNetworking();
 
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			ClientEnvironmentData.reset();

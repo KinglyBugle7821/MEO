@@ -21,6 +21,30 @@ public class MEOModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.OAK_ROOF_FRAME, "oak");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.SPRUCE_ROOF_FRAME, "spruce");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.BIRCH_ROOF_FRAME, "birch");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.JUNGLE_ROOF_FRAME, "jungle");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.ACACIA_ROOF_FRAME, "acacia");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.DARK_OAK_ROOF_FRAME, "dark_oak");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.MANGROVE_ROOF_FRAME, "mangrove");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.CHERRY_ROOF_FRAME, "cherry");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.PALE_OAK_ROOF_FRAME, "pale_oak");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.CRIMSON_ROOF_FRAME, "crimson");
+        MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.WARPED_ROOF_FRAME, "warped");
+
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.OAK_WALL_FRAME, "oak");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.SPRUCE_WALL_FRAME, "spruce");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.BIRCH_WALL_FRAME, "birch");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.JUNGLE_WALL_FRAME, "jungle");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.ACACIA_WALL_FRAME, "acacia");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.DARK_OAK_WALL_FRAME, "dark_oak");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.MANGROVE_WALL_FRAME, "mangrove");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.CHERRY_WALL_FRAME, "cherry");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.PALE_OAK_WALL_FRAME, "pale_oak");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.CRIMSON_WALL_FRAME, "crimson");
+        MEOBlockStateModelGenerator.registerWallFrame(blockModelGenerators, MEOBlocks.WARPED_WALL_FRAME, "warped");
+
         blockModelGenerators.createTrivialCube(MEOBlocks.LOOSE_DIRT);
 
         MEOBlockStateModelGenerator.registerStump(blockModelGenerators, MEOBlocks.OAK_STUMP, Blocks.OAK_LOG);
@@ -166,6 +190,8 @@ public class MEOModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        itemModelGenerators.generateFlatItem(MEOItems.WOODEN_STAKE, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerators.generateFlatItem(MEOItems.WATER_POUCH, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.BANDAGE, ModelTemplates.FLAT_ITEM);
 
@@ -189,8 +215,6 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_KNIFE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateSpear(MEOItems.FLINT_SPEAR);
-
-        itemModelGenerators.generateFlatItem(MEOItems.WOOD_CHIP, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.DRIED_GRASS_SHEAF, ModelTemplates.FLAT_ITEM);
 
@@ -239,6 +263,18 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.PALE_OAK_BARK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.CRIMSON_BARK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.WARPED_BARK, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(MEOItems.OAK_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.SPRUCE_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.BIRCH_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.JUNGLE_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.ACACIA_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.DARK_OAK_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.MANGROVE_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.CHERRY_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.PALE_OAK_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.CRIMSON_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.WARPED_WOOD_CHIP, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.STEEL_INGOT, ModelTemplates.FLAT_ITEM);
 

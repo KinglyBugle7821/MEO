@@ -22,6 +22,12 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item WOODEN_STAKE = register(
+            MEOItemIds.WOODEN_STAKE,
+            Item::new,
+            new Item.Properties()
+    );
+
     public static final Item FLINT_FLAKE = register(
             MEOItemIds.FLINT_FLAKE,
             Item::new,
@@ -148,8 +154,6 @@ public class MEOItems {
             new Item.Properties().humanoidArmor(MEOArmorMaterial.STEEL, ArmorType.BOOTS)
                     .durability(ArmorType.BOOTS.getDurability(MEOArmorMaterial.STEEL_BASE_DURABILITY)));
 
-    public static final Item WOOD_CHIP = register(MEOItemIds.WOOD_CHIP, Item::new, new Item.Properties());
-
     public static final Item CLAY_CLUMP = register(MEOItemIds.CLAY_CLUMP, Item::new, new Item.Properties());
     public static final Item DIRT_CLUMP = register(MEOItemIds.DIRT_CLUMP, Item::new, new Item.Properties());
     public static final Item GRAVEL_CLUMP = register(MEOItemIds.GRAVEL_CLUMP, Item::new, new Item.Properties());
@@ -169,6 +173,18 @@ public class MEOItems {
     public static final Item PALE_OAK_BARK = register(MEOItemIds.PALE_OAK_BARK, Item::new, new Item.Properties());
     public static final Item CRIMSON_BARK = register(MEOItemIds.CRIMSON_BARK, Item::new, new Item.Properties());
     public static final Item WARPED_BARK = register(MEOItemIds.WARPED_BARK, Item::new, new Item.Properties());
+
+    public static final Item OAK_WOOD_CHIP = register(MEOItemIds.OAK_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item SPRUCE_WOOD_CHIP = register(MEOItemIds.SPRUCE_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item BIRCH_WOOD_CHIP = register(MEOItemIds.BIRCH_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item JUNGLE_WOOD_CHIP = register(MEOItemIds.JUNGLE_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item ACACIA_WOOD_CHIP = register(MEOItemIds.ACACIA_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item DARK_OAK_WOOD_CHIP = register(MEOItemIds.DARK_OAK_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item MANGROVE_WOOD_CHIP = register(MEOItemIds.MANGROVE_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item CHERRY_WOOD_CHIP = register(MEOItemIds.CHERRY_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item PALE_OAK_WOOD_CHIP = register(MEOItemIds.PALE_OAK_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item CRIMSON_WOOD_CHIP = register(MEOItemIds.CRIMSON_WOOD_CHIP, Item::new, new Item.Properties());
+    public static final Item WARPED_WOOD_CHIP = register(MEOItemIds.WARPED_WOOD_CHIP, Item::new, new Item.Properties());
 
     public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 
@@ -221,7 +237,17 @@ public class MEOItems {
                 output.accept(MEOItems.RED_SAND_CLUMP);
                 output.accept(MEOItems.SOUL_CLUMP);
 
-                output.accept(MEOItems.WOOD_CHIP);
+                output.accept(MEOItems.OAK_WOOD_CHIP);
+                output.accept(MEOItems.SPRUCE_WOOD_CHIP);
+                output.accept(MEOItems.BIRCH_WOOD_CHIP);
+                output.accept(MEOItems.JUNGLE_WOOD_CHIP);
+                output.accept(MEOItems.ACACIA_WOOD_CHIP);
+                output.accept(MEOItems.DARK_OAK_WOOD_CHIP);
+                output.accept(MEOItems.MANGROVE_WOOD_CHIP);
+                output.accept(MEOItems.CHERRY_WOOD_CHIP);
+                output.accept(MEOItems.PALE_OAK_WOOD_CHIP);
+                output.accept(MEOItems.CRIMSON_WOOD_CHIP);
+                output.accept(MEOItems.WARPED_WOOD_CHIP);
 
                 output.accept(MEOItems.OAK_BARK);
                 output.accept(MEOItems.SPRUCE_BARK);
@@ -234,6 +260,18 @@ public class MEOItems {
                 output.accept(MEOItems.PALE_OAK_BARK);
                 output.accept(MEOItems.CRIMSON_BARK);
                 output.accept(MEOItems.WARPED_BARK);
+
+                output.accept(MEOBlocks.OAK_ROOF_FRAME);
+                output.accept(MEOBlocks.SPRUCE_ROOF_FRAME);
+                output.accept(MEOBlocks.BIRCH_ROOF_FRAME);
+                output.accept(MEOBlocks.JUNGLE_ROOF_FRAME);
+                output.accept(MEOBlocks.ACACIA_ROOF_FRAME);
+                output.accept(MEOBlocks.DARK_OAK_ROOF_FRAME);
+                output.accept(MEOBlocks.MANGROVE_ROOF_FRAME);
+                output.accept(MEOBlocks.CHERRY_ROOF_FRAME);
+                output.accept(MEOBlocks.PALE_OAK_ROOF_FRAME);
+                output.accept(MEOBlocks.CRIMSON_ROOF_FRAME);
+                output.accept(MEOBlocks.WARPED_ROOF_FRAME);
 
                 output.accept(MEOItems.GRANITE_CHUNK);
                 output.accept(MEOItems.ANDESITE_CHUNK);
@@ -270,6 +308,7 @@ public class MEOItems {
                 output.accept(MEOItems.FLINT_FLAKE);
 
                 output.accept(MEOBlocks.DRYING_TRAY);
+                output.accept(MEOItems.WOODEN_STAKE);
 
                 output.accept(MEOBlocks.BREAKING_STONE);
                 output.accept(MEOBlocks.BREAKING_DEEPSLATE);

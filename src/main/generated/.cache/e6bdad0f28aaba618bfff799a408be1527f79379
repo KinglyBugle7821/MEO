@@ -1,6 +1,6 @@
 // 26.2	-999999999-01-01T00:00:00	MEO/Tags for minecraft:item
 ddcfeb03849cc33c36357875a58eeb08335f7c7f data/meo/tags/item/boots.json
-85347fba857621c795b1373dbbd9af6fadd1648a data/meo/tags/item/campfire_fuels.json
+4b22d021508bbdc3fe6d887483e12a48cf312786 data/meo/tags/item/campfire_fuels.json
 e58f201917ec180b9568e369479a34a3f2677f50 data/meo/tags/item/cap.json
 9fe7b703446f912f0581ea29a8eee6666ddbea46 data/meo/tags/item/copper_level_axe.json
 91c9a2c4d5fa7b0aceb11f1f412308f687c9ca5c data/meo/tags/item/copper_level_pickaxe.json
@@ -14,8 +14,10 @@ f34fd81a621e13bb0798c1c7abbc03776289b67c data/meo/tags/item/pants.json
 66d1e0cbc5df66ef4746d26174c80654dd8c756c data/meo/tags/item/raw_food.json
 4333e5b0d3c082c5e91baec1955d1a9d418dc318 data/meo/tags/item/repairs_flint_tool.json
 3dbe01c2d23154bb4902de80fc96505962e474bf data/meo/tags/item/repairs_steel_tool.json
+14345d582c750235c5c6a992d40eceb209ba1585 data/meo/tags/item/stump_craftin_requires_axe.json
 6742772f71917595eff660f7b34215ec83f9ebea data/meo/tags/item/stump_craftin_requires_sword.json
 43bff3384448edd293013a35d17fccbe9fa1c477 data/meo/tags/item/tunic.json
+45aa1b22f4855a77839be8021470026ac620b783 data/meo/tags/item/wood_chips.json
 b746171327c6591e172ead8188e376ebda02aefd data/meo/tags/item/wood_level_axe.json
 e0df83fc960372ba1833981931edd3197282c113 data/meo/tags/item/wood_level_pickaxe.json
 e172a8358f15c3ce036ca178a1353b58001341a3 data/minecraft/tags/item/axes.json

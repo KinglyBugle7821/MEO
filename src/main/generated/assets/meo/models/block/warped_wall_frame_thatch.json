@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/wall_frame_filled",
+  "textures": {
+    "texture1": "minecraft:block/hay_block_side"
+  }
+}

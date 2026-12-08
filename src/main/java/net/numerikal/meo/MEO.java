@@ -2,11 +2,9 @@ package net.numerikal.meo;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.command.MEOWindCommand;
-import net.numerikal.meo.block.StumpBlock;
 import net.numerikal.meo.event.MEOMiscEvent;
 import net.numerikal.meo.event.MEOSpoilageEvent;
 import net.numerikal.meo.event.MEOStoneBreakingEvent;

@@ -1,5 +1,6 @@
 package net.numerikal.meo.util;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerEntity;
@@ -9,6 +10,12 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.numerikal.meo.data.MEODamageTypes;
 
 public class MEOMiniHelper {
@@ -29,5 +36,27 @@ public class MEOMiniHelper {
                             .get(damageType.identifier()).orElseThrow());
             livingEntity.hurtServer(level, damageSource, amount);
         }
+    }
+    public static boolean isBlocked(
+            Level level,
+            Vec3 start,
+            Vec3 direction,
+            double distance
+    ) {
+        // Start outside the block containing the origin so the ray cannot
+        // report that block (for example, the caller's thatch block) as cover.
+        Vec3 rayStart = start.add(direction.scale(0.501));
+        Vec3 end = rayStart.add(direction.scale(distance));
+        BlockHitResult hit = level.clip(
+                new ClipContext(
+                        rayStart,
+                        end,
+                        ClipContext.Block.COLLIDER,
+                        ClipContext.Fluid.NONE,
+                        CollisionContext.empty()
+                )
+        );
+
+        return hit.getType() == HitResult.Type.BLOCK;
     }
 }

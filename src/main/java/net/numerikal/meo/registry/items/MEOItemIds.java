@@ -6,14 +6,14 @@ import net.minecraft.world.item.Item;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
+
     public static final ResourceKey<Item> CLAY_LUMP = create("clay_lump");
     public static final ResourceKey<Item> REED_BUNDLE = create("reed_bundle");
 
     public static final ResourceKey<Item> WATER_POUCH = create("water_pouch");
 
     public static final ResourceKey<Item> BANDAGE = create("bandage");
-
-    public static final ResourceKey<Item> WOOD_CHIP = create("wood_chip");
 
     public static final ResourceKey<Item> TWINE = create("twine");
 
@@ -60,6 +60,18 @@ public class MEOItemIds {
     public static final ResourceKey<Item> PALE_OAK_BARK = create("pale_oak_bark");
     public static final ResourceKey<Item> CRIMSON_BARK = create("crimson_bark");
     public static final ResourceKey<Item> WARPED_BARK = create("warped_bark");
+
+    public static final ResourceKey<Item> OAK_WOOD_CHIP = create("oak_wood_chip");
+    public static final ResourceKey<Item> SPRUCE_WOOD_CHIP = create("spruce_wood_chip");
+    public static final ResourceKey<Item> BIRCH_WOOD_CHIP = create("birch_wood_chip");
+    public static final ResourceKey<Item> JUNGLE_WOOD_CHIP = create("jungle_wood_chip");
+    public static final ResourceKey<Item> ACACIA_WOOD_CHIP = create("acacia_wood_chip");
+    public static final ResourceKey<Item> DARK_OAK_WOOD_CHIP = create("dark_oak_wood_chip");
+    public static final ResourceKey<Item> MANGROVE_WOOD_CHIP = create("mangrove_wood_chip");
+    public static final ResourceKey<Item> CHERRY_WOOD_CHIP = create("cherry_wood_chip");
+    public static final ResourceKey<Item> PALE_OAK_WOOD_CHIP = create("pale_oak_wood_chip");
+    public static final ResourceKey<Item> CRIMSON_WOOD_CHIP = create("crimson_wood_chip");
+    public static final ResourceKey<Item> WARPED_WOOD_CHIP = create("warped_wood_chip");
 
     public static final ResourceKey<Item> STEEL_INGOT = create("steel_ingot");
 

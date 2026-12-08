@@ -1,0 +1,10 @@
+{
+  "type": "meo:stump",
+  "input8": "meo:fallen_branch",
+  "input5": "meo:fallen_branch",
+  "input2": "meo:fallen_branch",
+
+  "result": {
+    "id": "meo:wooden_stake"
+  }
+}

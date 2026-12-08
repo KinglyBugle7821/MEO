@@ -22,7 +22,7 @@ public class MEOPlayerAnimations {
 
     public static final Identifier STUMP_AXE_START = MEO.id("stump_axe_start");
     public static final Identifier STUMP_AXE = MEO.id("stump_axe");
-    public static final Identifier STUMP_AXE_STOP = MEO.id("stump_axex_stop");
+    public static final Identifier STUMP_AXE_STOP = MEO.id("stump_axe_stop");
 
     public static final Identifier ROPE_CLIMBING_START = MEO.id("rope_start_climbing");
     public static final Identifier ROPE_CLIMBING = MEO.id("rope_climbing");

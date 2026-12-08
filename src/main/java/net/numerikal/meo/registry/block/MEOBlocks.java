@@ -34,6 +34,7 @@ public class MEOBlocks {
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(0.5f, 1.5f)
                     .sound(SoundType.CROP)
+                    .randomTicks()
     );
 
     public static final Block WILD_CARROT = registerBlockItem(
@@ -471,6 +472,204 @@ public class MEOBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(6, 2)
                     .sound(SoundType.WOOD)
+    );
+
+    public static final Block OAK_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.OAK_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block SPRUCE_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.SPRUCE_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block BIRCH_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.BIRCH_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block JUNGLE_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.JUNGLE_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block ACACIA_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.ACACIA_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block DARK_OAK_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.DARK_OAK_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block MANGROVE_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.MANGROVE_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block CHERRY_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.CHERRY_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block PALE_OAK_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.PALE_OAK_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block CRIMSON_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.CRIMSON_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CRIMSON_STEM)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.NETHER_WOOD)
+    );
+
+    public static final Block WARPED_ROOF_FRAME = registerBlockItem(
+            MEOBlockItemIds.WARPED_ROOF_FRAME,
+            RoofFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WARPED_STEM)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.NETHER_WOOD)
+    );
+
+    public static final Block OAK_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.OAK_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block SPRUCE_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.SPRUCE_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PODZOL)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block BIRCH_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.BIRCH_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block JUNGLE_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.JUNGLE_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block ACACIA_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.ACACIA_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block DARK_OAK_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.DARK_OAK_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block MANGROVE_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.MANGROVE_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block CHERRY_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.CHERRY_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block PALE_OAK_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.PALE_OAK_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.QUARTZ)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.WOOD).ignitedByLava()
+    );
+
+    public static final Block CRIMSON_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.CRIMSON_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CRIMSON_STEM)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.NETHER_WOOD)
+    );
+
+    public static final Block WARPED_WALL_FRAME = registerBlockItem(
+            MEOBlockItemIds.WARPED_WALL_FRAME,
+            WallFrameBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WARPED_STEM)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(6, 2)
+                    .sound(SoundType.NETHER_WOOD)
     );
 
     //registers block and its item counterpart

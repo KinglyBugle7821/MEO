@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/wall_frame",
+  "textures": {
+    "texture": "minecraft:block/pale_oak_planks"
+  }
+}

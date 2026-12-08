@@ -1,6 +1,9 @@
 package net.numerikal.meo.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -14,8 +17,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.numerikal.meo.registry.misc.MEOAttachments;
+import net.numerikal.meo.util.MEOMiniHelper;
 import org.jspecify.annotations.Nullable;
 
 public class ThatchBlock extends LooseBlock {
@@ -31,6 +37,44 @@ public class ThatchBlock extends LooseBlock {
         builder.add(STAGE);
     }
 
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        int protectionDistance = 5;
+        Vec3 posVec3 = Vec3.atCenterOf(pos);
+        boolean northCovered = MEOMiniHelper.isBlocked(level, posVec3,
+                new Vec3(0, 0, -1), protectionDistance);
+        boolean southCovered = MEOMiniHelper.isBlocked(level, posVec3,
+                new Vec3(0, 0, 1), protectionDistance);
+        boolean eastCovered = MEOMiniHelper.isBlocked(level, posVec3,
+                new Vec3(1, 0, 0), protectionDistance);
+        boolean westCovered = MEOMiniHelper.isBlocked(level, posVec3,
+                new Vec3(-1, 0, 0), protectionDistance);
+        boolean upCovered = MEOMiniHelper.isBlocked(level, posVec3,
+                new Vec3(0, 1, 0), 1);
+        super.randomTick(state, level, pos, random);
+        int windDir = level.getAttachedOrElse(MEOAttachments.WIND_DIRECTION, 0);
+        if (northCovered && (windDir >= 315 || windDir < 45)) return;
+        if (westCovered && windDir >= 45 && windDir < 135) return;
+        if (southCovered && windDir >= 135 && windDir < 225) return;
+        if (eastCovered && windDir >= 225 && windDir < 315) return;
+        if (upCovered) return;
+        float windStrength = level.getAttachedOrElse(MEOAttachments.WIND_STRENGTH, 0f);
+        double degradationChance = windStrength <= 0.4
+                ? 0.25 * windStrength
+                : 0.1 + 0.21033 * Math.log(
+                1.0 + 15.494 * (windStrength - 0.4)
+        );
+        if (random.nextFloat() <= degradationChance){
+            int stage = state.getValue(STAGE);
+            if (stage > 1) level.setBlock(pos, state.setValue(STAGE, stage - 1), Block.UPDATE_ALL);
+            else level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+    }
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);

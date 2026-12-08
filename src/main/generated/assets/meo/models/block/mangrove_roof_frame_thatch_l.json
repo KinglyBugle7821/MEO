@@ -1,0 +1,7 @@
+{
+  "parent": "meo:block/roof_frame_filled_l",
+  "textures": {
+    "texture": "minecraft:block/mangrove_planks",
+    "texture1": "minecraft:block/hay_block_side"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "meo:stump",
+  "input8": "meo:wooden_stake",
+  "input2": "meo:wooden_stake",
+
+  "input4": "minecraft:stick",
+  "input6": "minecraft:stick",
+
+  "input5": "meo:jungle_wood_chip",
+
+  "result": {
+    "id": "meo:jungle_wall_frame"
+  }
+}

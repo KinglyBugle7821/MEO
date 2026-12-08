@@ -2,9 +2,11 @@ package net.numerikal.meo.registry.block;
 
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+
     public static final BlockItemId ROPE = create("rope");
     public static final BlockItemId THATCH = create("thatch");
 
@@ -64,8 +66,29 @@ public class MEOBlockItemIds {
     public static final BlockItemId BREAKING_CRIMSON_STEM = create("breaking_crimson_stem");
     public static final BlockItemId BREAKING_WARPED_STEM = create("breaking_warped_stem");
 
+    public static final BlockItemId OAK_ROOF_FRAME = create("oak_roof_frame");
+    public static final BlockItemId SPRUCE_ROOF_FRAME = create("spruce_roof_frame");
+    public static final BlockItemId BIRCH_ROOF_FRAME = create("birch_roof_frame");
+    public static final BlockItemId JUNGLE_ROOF_FRAME = create("jungle_roof_frame");
+    public static final BlockItemId ACACIA_ROOF_FRAME = create("acacia_roof_frame");
+    public static final BlockItemId DARK_OAK_ROOF_FRAME = create("dark_oak_roof_frame");
+    public static final BlockItemId MANGROVE_ROOF_FRAME = create("mangrove_roof_frame");
+    public static final BlockItemId CHERRY_ROOF_FRAME = create("cherry_roof_frame");
+    public static final BlockItemId PALE_OAK_ROOF_FRAME = create("pale_oak_roof_frame");
+    public static final BlockItemId CRIMSON_ROOF_FRAME = create("crimson_roof_frame");
+    public static final BlockItemId WARPED_ROOF_FRAME = create("warped_roof_frame");
 
-
+    public static final BlockItemId OAK_WALL_FRAME = create("oak_wall_frame");
+    public static final BlockItemId SPRUCE_WALL_FRAME = create("spruce_wall_frame");
+    public static final BlockItemId BIRCH_WALL_FRAME = create("birch_wall_frame");
+    public static final BlockItemId JUNGLE_WALL_FRAME = create("jungle_wall_frame");
+    public static final BlockItemId ACACIA_WALL_FRAME = create("acacia_wall_frame");
+    public static final BlockItemId DARK_OAK_WALL_FRAME = create("dark_oak_wall_frame");
+    public static final BlockItemId MANGROVE_WALL_FRAME = create("mangrove_wall_frame");
+    public static final BlockItemId CHERRY_WALL_FRAME = create("cherry_wall_frame");
+    public static final BlockItemId PALE_OAK_WALL_FRAME = create("pale_oak_wall_frame");
+    public static final BlockItemId CRIMSON_WALL_FRAME = create("crimson_wall_frame");
+    public static final BlockItemId WARPED_WALL_FRAME = create("warped_wall_frame");
     //Creates the BlockItemId
     private static BlockItemId create(String name) {
         Identifier id = MEO.id(name);

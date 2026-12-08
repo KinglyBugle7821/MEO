@@ -9,8 +9,8 @@ import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.managers.animation.PlayerAnimationManager;
 import net.numerikal.meo.network.payload.*;
 
-public class EasyNetworking {
-    public EasyNetworking(){
+public class ClientEasyNetworking {
+    public ClientEasyNetworking(){
         ClientPlayNetworking.registerGlobalReceiver(
                 WindDataPayload.TYPE,
                 (payload, context) -> context.client().execute(() ->

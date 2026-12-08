@@ -1,5 +1,5 @@
 {
-
+  "item.meo.wooden_stake": "Wooden Stake",
 
   "item.meo.bandage": "Bandage",
 
@@ -81,8 +81,6 @@
   "item.meo.steel_shovel": "Steel Shovel",
   "item.meo.steel_hoe": "Steel Hoe",
 
-  "item.meo.wood_chip": "Wood Chip",
-
   "item.meo.granite_chunk": "Granite Chunk",
   "item.meo.andesite_chunk": "Andesite Chunk",
   "item.meo.diorite_chunk": "Diorite Chunk",
@@ -110,6 +108,18 @@
   "item.meo.pale_oak_bark": "Pale Oak Bark",
   "item.meo.warped_bark": "Warped Bark",
   "item.meo.crimson_bark": "Crimson Bark",
+
+  "item.meo.oak_wood_chip": "Oak Wood Chip",
+  "item.meo.spruce_wood_chip": "Spruce Wood Chip",
+  "item.meo.birch_wood_chip": "Birch Wood Chip",
+  "item.meo.jungle_wood_chip": "Jungle Wood Chip",
+  "item.meo.acacia_wood_chip": "Acacia Wood Chip",
+  "item.meo.dark_oak_wood_chip": "Dark Oak Wood Chip",
+  "item.meo.mangrove_wood_chip": "Mangrove Wood Chip",
+  "item.meo.cherry_wood_chip": "Cherry Wood Chip",
+  "item.meo.pale_oak_wood_chip": "Pale Wood Chip",
+  "item.meo.warped_wood_chip": "Warped Wood Chip",
+  "item.meo.crimson_wood_chip": "Crimson Wood Chip",
 
   "block.meo.drying_tray": "Drying Tray",
 
@@ -165,6 +175,30 @@
   "block.meo.breaking_pale_oak_log": "Breaking Pale Oak Log",
   "block.meo.breaking_warped_stem": "Breaking Warped Stem",
   "block.meo.breaking_crimson_stem": "Breaking Crimson Stem",
+
+  "block.meo.oak_roof_frame": "Oak Roof Frame",
+  "block.meo.spruce_roof_frame": "Spruce Roof Frame",
+  "block.meo.birch_roof_frame": "Birch Roof Frame",
+  "block.meo.jungle_roof_frame": "Jungle Roof Frame",
+  "block.meo.acacia_roof_frame": "Acacia Roof Frame",
+  "block.meo.dark_oak_roof_frame": "Dark Oak Roof Frame",
+  "block.meo.mangrove_roof_frame": "Mangrove Roof Frame",
+  "block.meo.cherry_roof_frame": "Cherry Roof Frame",
+  "block.meo.pale_oak_roof_frame": "Pale Oak Roof Frame",
+  "block.meo.warped_roof_frame": "Warped Roof Frame",
+  "block.meo.crimson_roof_frame": "Crimson Roof Frame",
+
+  "block.meo.oak_wall_frame": "Oak Wall Frame",
+  "block.meo.spruce_wall_frame": "Spruce Wall Frame",
+  "block.meo.birch_wall_frame": "Birch Wall Frame",
+  "block.meo.jungle_wall_frame": "Jungle Wall Frame",
+  "block.meo.acacia_wall_frame": "Acacia Wall Frame",
+  "block.meo.dark_oak_wall_frame": "Dark Oak Wall Frame",
+  "block.meo.mangrove_wall_frame": "Mangrove Wall Frame",
+  "block.meo.cherry_wall_frame": "Cherry Wall Frame",
+  "block.meo.pale_oak_wall_frame": "Pale Oak Wall Frame",
+  "block.meo.warped_wall_frame": "Warped Wall Frame",
+  "block.meo.crimson_wall_frame": "Crimson Wall Frame",
 
   "attribute.numericalk.meo.player_temperature_attribute": "Player Temperature Attribute",
   "effect.meo.freezing": "Freezing",

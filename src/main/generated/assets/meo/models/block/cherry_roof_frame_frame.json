@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/roof_frame",
+  "textures": {
+    "texture": "minecraft:block/cherry_planks"
+  }
+}
