@@ -102,6 +102,10 @@ public final class ClientInteractionManager {
         current.onTick(client, player);
         if (activeInteraction != current) return;
 
+        if (activeTicks == 14 && current.getLoopAnimation() != null) {
+            PlayerAnimationManager.playAnimation(player, current.getLoopAnimation());
+        }
+
         if (!current.isContinuous() && current.getDurationTicks() > 0) {
             activeTicks++;
             if (activeTicks >= current.getDurationTicks()) {

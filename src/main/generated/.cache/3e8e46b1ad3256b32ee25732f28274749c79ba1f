@@ -193,6 +193,7 @@ bde47fcec0968bdf87b697a9c3bb80b96a173c9f assets/meo/items/steel_spear.json
 07c5bb3526abaea36cbac004ae97a2100f46f275 assets/meo/items/steel_sword.json
 08635a5fb43995fc169f47b18abadc6c718b7e16 assets/meo/items/sulfur_chunk.json
 e2f1d7eef03a1a23e413cfff68571fb18c8798c0 assets/meo/items/tall_reed.json
+0ff3ee23435b6c2e90e084c8aea52684356a0888 assets/meo/items/tinder_bundle.json
 5bc3b5271b8c096ab52a870412b97b2ecbbaa75a assets/meo/items/tuff_chunk.json
 1d2f572d8d13fe02096159642eb3d08dc0f8d1ef assets/meo/items/twine.json
 fc9a8445f86233872f26c8fc213a014792b44f03 assets/meo/items/warped_bark.json
@@ -486,6 +487,7 @@ fc33a8d258516791c13e3ec3d661f95e39fc7b97 assets/meo/models/item/steel_boots.json
 20617353d64194255c05b751e3b7a7b6183ae4a0 assets/meo/models/item/steel_sword.json
 5f363c385d4c98c8d6e5d28e9128deea6ee939e9 assets/meo/models/item/sulfur_chunk.json
 83b48a4aae75c16a184b37b9557403e98a33259a assets/meo/models/item/tall_reed.json
+4962a1e23b80188d7b789a818cda971f89ec614d assets/meo/models/item/tinder_bundle.json
 b2f44871c6b5b216ef290ee3dc36c72a85071700 assets/meo/models/item/tuff_chunk.json
 c0b0ecbde794eabe5fe0d100eac40b1105fd2b09 assets/meo/models/item/twine.json
 165f3c1d3bd06dd92f90482b2094fe08425e22d5 assets/meo/models/item/warped_bark.json

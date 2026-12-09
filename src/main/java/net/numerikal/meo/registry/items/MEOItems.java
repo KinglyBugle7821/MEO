@@ -22,12 +22,26 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item TINDER_BUNDLE = register(
+            MEOItemIds.TINDER_BUNDLE,
+            TinderBundleItem::new,
+            new Item.Properties()
+                    .component(MEOComponents.LIT, false)
+                    .component(MEOComponents.FIRE_TIME, 0)
+                    .component(DataComponents.CONSUMABLE,
+                            Consumable.builder()
+                                    .animation(ItemUseAnimation.BOW)
+                                    .consumeSeconds(4f)
+                                    .hasConsumeParticles(false)
+                                    .sound(SoundEvents.CROSSBOW_LOADING_START)
+                                    .build())
+    );
+
     public static final Item WOODEN_STAKE = register(
             MEOItemIds.WOODEN_STAKE,
             Item::new,
             new Item.Properties()
     );
-
     public static final Item FLINT_FLAKE = register(
             MEOItemIds.FLINT_FLAKE,
             Item::new,
@@ -273,6 +287,18 @@ public class MEOItems {
                 output.accept(MEOBlocks.CRIMSON_ROOF_FRAME);
                 output.accept(MEOBlocks.WARPED_ROOF_FRAME);
 
+                output.accept(MEOBlocks.OAK_WALL_FRAME);
+                output.accept(MEOBlocks.SPRUCE_WALL_FRAME);
+                output.accept(MEOBlocks.BIRCH_WALL_FRAME);
+                output.accept(MEOBlocks.JUNGLE_WALL_FRAME);
+                output.accept(MEOBlocks.ACACIA_WALL_FRAME);
+                output.accept(MEOBlocks.DARK_OAK_WALL_FRAME);
+                output.accept(MEOBlocks.MANGROVE_WALL_FRAME);
+                output.accept(MEOBlocks.CHERRY_WALL_FRAME);
+                output.accept(MEOBlocks.PALE_OAK_WALL_FRAME);
+                output.accept(MEOBlocks.CRIMSON_WALL_FRAME);
+                output.accept(MEOBlocks.WARPED_WALL_FRAME);
+
                 output.accept(MEOItems.GRANITE_CHUNK);
                 output.accept(MEOItems.ANDESITE_CHUNK);
                 output.accept(MEOItems.DIORITE_CHUNK);
@@ -306,6 +332,8 @@ public class MEOItems {
 
                 output.accept(MEOItems.FLINT_SCRAPER);
                 output.accept(MEOItems.FLINT_FLAKE);
+
+                output.accept(MEOItems.TINDER_BUNDLE);
 
                 output.accept(MEOBlocks.DRYING_TRAY);
                 output.accept(MEOItems.WOODEN_STAKE);

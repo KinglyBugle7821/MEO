@@ -36,6 +36,9 @@ public abstract class ClientInteraction {
      */
     public abstract Identifier getStartAnimation();
 
+    /** Optional animation to play after the start animation finishes. */
+    public @Nullable Identifier getLoopAnimation() { return null; }
+
     /**
      * Checks whether the current situation allows starting this interaction.
      * Baseline checks (alive player, non-null level, no open screen) are already handled by {@link ClientInteractionManager}.

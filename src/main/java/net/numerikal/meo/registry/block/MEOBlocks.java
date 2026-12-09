@@ -35,6 +35,7 @@ public class MEOBlocks {
                     .strength(0.5f, 1.5f)
                     .sound(SoundType.CROP)
                     .randomTicks()
+                    .pushReaction(PushReaction.DESTROY)
     );
 
     public static final Block WILD_CARROT = registerBlockItem(

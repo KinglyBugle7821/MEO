@@ -1,7 +1,7 @@
 {
   "type": "meo:knapping",
   "mainHandItem": "minecraft:flint",
-  "offHandItem": "meo:flint_spear_head",
+  "offHandItem": "meo:flint_flake",
   "result": {
     "id": "meo:flint_knife_head"
   }

@@ -6,7 +6,6 @@ import net.minecraft.world.item.BlockItem;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
-
     public static final BlockItemId ROPE = create("rope");
     public static final BlockItemId THATCH = create("thatch");
 

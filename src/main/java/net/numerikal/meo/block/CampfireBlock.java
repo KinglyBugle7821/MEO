@@ -30,18 +30,21 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.CampfireBlockEntity;
+import net.numerikal.meo.block.property.FireSize;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.items.MEOItems;
+import net.numerikal.meo.registry.misc.MEOComponents;
 import org.jspecify.annotations.Nullable;
 
 public class CampfireBlock extends BaseEntityBlock {
-    public static final BooleanProperty LIT = BooleanProperty.create("lit");
+    public static final EnumProperty<FireSize> FIRE_SIZE = EnumProperty.create("fire_size", FireSize.class);
     public static final BooleanProperty CAN_GRILL = BooleanProperty.create("can_grill");
     public static final BooleanProperty BURNT = BooleanProperty.create("burnt");
 
@@ -55,20 +58,28 @@ public class CampfireBlock extends BaseEntityBlock {
     public CampfireBlock(Properties properties) {
         super(properties);
 
-        registerDefaultState(defaultBlockState().setValue(LIT, false).setValue(CAN_GRILL, false).setValue(BURNT, false));
+        registerDefaultState(defaultBlockState()
+                .setValue(CAN_GRILL, false)
+                .setValue(BURNT, false)
+                .setValue(FIRE_SIZE, FireSize.NONE));
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, CAN_GRILL, BURNT);
+        builder.add(CAN_GRILL, BURNT, FIRE_SIZE);
     }
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
         return state.isFaceSturdy(level, pos, Direction.UP);
     }
 
     public static int getLightEmission(BlockState currentBlockState) {
-        boolean lit = currentBlockState.getValue(LIT);
+        FireSize fireSize = currentBlockState.getValue(FIRE_SIZE);
 
-        return lit ? 15 : 0;
+        return switch (fireSize){
+            case NONE -> 0;
+            case SMALL -> 7;
+            case MEDIUM -> 12;
+            case BIG -> 15;
+        };
     }
 
     @Override
@@ -96,6 +107,7 @@ public class CampfireBlock extends BaseEntityBlock {
         if (canLitFire(stack, state, level, pos, player)){
             if (!level.isClientSide()) {
                 be.setFireTime(CampfireBlockEntity.START_FIRE_TIME);
+                level.setBlock(pos, state.setValue(FIRE_SIZE, FireSize.SMALL), Block.UPDATE_ALL);
             }
             return InteractionResult.SUCCESS;
         }
@@ -151,14 +163,14 @@ public class CampfireBlock extends BaseEntityBlock {
     }
 
     private boolean canLitFire(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
-        if (!state.getValue(LIT) && !state.getValue(BURNT)){
+        if ((state.getValue(FIRE_SIZE) == FireSize.NONE) && !state.getValue(BURNT)){
             if (stack.is(Items.FLINT_AND_STEEL)){
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1f, 1f);
                     stack.hurtAndBreak(1, player, player.getUsedItemHand());
                 }
                 return true;
-            } else if (stack.is(Items.FIRE_CHARGE)){
+            } else if (stack.is(Items.FIRE_CHARGE) || (stack.is(MEOItems.TINDER_BUNDLE) && stack.getOrDefault(MEOComponents.LIT, false))){
                 if (!level.isClientSide()) {
                     level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1f, 1f);
                     stack.consume(1, player);
@@ -168,14 +180,14 @@ public class CampfireBlock extends BaseEntityBlock {
         } else return false;
     }
     private boolean canAddFireTime(ItemStack stack, BlockState state, CampfireBlockEntity be) {
-        return (state.getValue(LIT) && stack.is(MEOTags.CAMPFIRE_FUELS) && !state.getValue(BURNT)) &&
+        return ((state.getValue(FIRE_SIZE) != FireSize.NONE) && stack.is(MEOTags.CAMPFIRE_FUELS) && !state.getValue(BURNT)) &&
                 !(be.getFireTime() > CampfireBlockEntity.MAX_FIRE_TIME);
     }
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState onState, Entity entity) {
         if (level instanceof ServerLevel serverLevel) {
-            if (!onState.getValue(LIT)) return;
+            if (onState.getValue(FIRE_SIZE) != FireSize.NONE) return;
             DamageSource damageSource = new DamageSource(
                     level.registryAccess()
                             .lookupOrThrow(Registries.DAMAGE_TYPE)

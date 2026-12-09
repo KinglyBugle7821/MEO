@@ -6,6 +6,8 @@ import net.minecraft.world.item.Item;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> TINDER_BUNDLE = create("tinder_bundle");
+
     public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
 
     public static final ResourceKey<Item> CLAY_LUMP = create("clay_lump");

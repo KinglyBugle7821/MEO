@@ -1,4 +1,9 @@
 {
+  "item.meo.tinder_bundle": "Tinder Bundle",
+  "item.meo.tinder_bundle.is_lit": "%1$s",
+  "item.meo.tinder_bundle.fire_time": "Time left until fire extinguishes: %1$s seconds",
+
+
   "item.meo.wooden_stake": "Wooden Stake",
 
   "item.meo.bandage": "Bandage",

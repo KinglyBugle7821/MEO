@@ -5,6 +5,11 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.world.item.Items;
+import net.numerikal.meo.block.entity.StumpBlockEntity;
+import net.numerikal.meo.interaction.InteractionConditions;
+import net.numerikal.meo.registry.items.MEOItems;
+import net.numerikal.meo.registry.misc.MEOComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.interaction.KnappingInteraction;
@@ -48,6 +53,11 @@ public class MEONetworking {
                 RopeClimbingPayload.TYPE,
                 RopeClimbingPayload.CODEC
         );
+        PayloadTypeRegistry.serverboundPlay().register(
+                FireStartingPayload.TYPE,
+                FireStartingPayload.CODEC
+        );
+
         ServerPlayNetworking.registerGlobalReceiver(
                 KnappingDataPayload.TYPE,
                 (payload, context) -> KnappingInteraction.forPlayer(context.player()).processServerStrike(context.player(), payload)
@@ -61,6 +71,24 @@ public class MEONetworking {
                 (payload, context) -> context.server().execute(() -> {
                     context.player().setNoGravity(payload.active());
                     if (payload.active()) context.player().setDeltaMovement(0.0, 0.0, 0.0);
+                })
+        );
+        ServerPlayNetworking.registerGlobalReceiver(
+                FireStartingPayload.TYPE,
+                (payload, context) -> context.server().execute(() -> {
+                    if (!payload.active()) return;
+                    ServerPlayer player = context.player();
+                    if (!player.isAlive() || !player.getMainHandItem().is(Items.STICK)
+                            || !InteractionConditions.isLookingAtBlockTag(player.level(), player, 4.5, net.numerikal.meo.data.MEOTags.STUMPS)) return;
+                    var pos = InteractionConditions.getFrontBlockPos(player);
+                    if (player.level().getBlockEntity(pos) instanceof StumpBlockEntity stump) {
+                        var tinder = stump.getItem(4);
+                        if (tinder.is(MEOItems.TINDER_BUNDLE)) {
+                            tinder.set(MEOComponents.FIRE_TIME, 100);
+                            tinder.set(MEOComponents.LIT, true);
+                            stump.setChanged();
+                        }
+                    }
                 })
         );
 

@@ -4,12 +4,24 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.util.WaterQuality;
 
 public class MEOComponents {
+    public static final DataComponentType<Boolean> LIT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("lit"),
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
+    );
+    public static final DataComponentType<Integer> FIRE_TIME = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("fire_time"),
+            DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 20 * 10)).networkSynchronized(ByteBufCodecs.INT).build()
+    );
+
     public static final DataComponentType<Float> WATER_AMOUNT = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MEO.id("water_amount"),

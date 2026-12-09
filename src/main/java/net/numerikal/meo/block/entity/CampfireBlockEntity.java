@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.numerikal.meo.block.CampfireBlock;
+import net.numerikal.meo.block.property.FireSize;
 import net.numerikal.meo.recipes.inputs.GrillingRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.misc.MEOComponents;
@@ -27,12 +28,11 @@ import org.jspecify.annotations.Nullable;
 public class CampfireBlockEntity extends BlockEntity implements ImplementedContainer {
     public static final int CONTAINER_SIZE = 3;
 
-    private static final int GRILLING_TIME = 20 * 60 * 3;
-    private static final int BOILING_TIME = 20 * 60 * 3;
-
-    public static final int START_FIRE_TIME = 20 * 60 * 3;
+    public static final int START_FIRE_TIME = (int) (20 * 60 * 1.5);
     public static final int ADD_FIRE_TIME = 20 * 20;
     public static final int MAX_FIRE_TIME = 20 * 60 * 7;
+    private static final int SMALL_FIRE_TIME = (int) (20 * 60 * 2.33);
+    private static final int MEDIUM_FIRE_TIME = 20 * 60 * 14 / 3;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     private final int[] grillingTimes = new int[CONTAINER_SIZE];
@@ -134,8 +134,8 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 shouldSync = true;
             }
 
-            if (state.getValue(CampfireBlock.LIT)) {
-                state = state.setValue(CampfireBlock.LIT, false);
+            if (state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.NONE);
                 level.setBlock(pos, state, Block.UPDATE_ALL);
             }
 
@@ -157,8 +157,8 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
         boolean raining = level.isRainingAt(pos) || level.isRainingAt(pos.above());
 
         if (raining) {
-            if (state.getValue(CampfireBlock.LIT)) {
-                state = state.setValue(CampfireBlock.LIT, false);
+            if (state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.NONE);
                 level.setBlock(pos, state, Block.UPDATE_ALL);
             }
 
@@ -168,17 +168,24 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 shouldSync = true;
             }
         } else if (be.fireTime > 0) {
-            if (!state.getValue(CampfireBlock.LIT)) {
-                state = state.setValue(CampfireBlock.LIT, true);
+            FireSize fireSize = state.getValue(CampfireBlock.FIRE_SIZE);
+            if (be.fireTime <= SMALL_FIRE_TIME && fireSize != FireSize.SMALL) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.SMALL);
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+            } else if (be.fireTime > SMALL_FIRE_TIME && be.fireTime <= MEDIUM_FIRE_TIME && fireSize != FireSize.MEDIUM) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.MEDIUM);
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+            } else if (be.fireTime > MEDIUM_FIRE_TIME && be.fireTime <= MAX_FIRE_TIME && fireSize != FireSize.BIG) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.BIG);
                 level.setBlock(pos, state, Block.UPDATE_ALL);
             } else {
                 int previousFireTime = be.fireTime;
                 be.fireTime--;
                 dirty = true;
 
-                if (be.fireTime == 0) {
+                if (be.fireTime == 0){
                     state = state.setValue(CampfireBlock.BURNT, true)
-                            .setValue(CampfireBlock.LIT, false);
+                            .setValue(CampfireBlock.FIRE_SIZE, FireSize.NONE);
                     level.setBlock(pos, state, Block.UPDATE_ALL);
                     shouldSync = true;
                 } else if (previousFireTime > MAX_FIRE_TIME && be.fireTime <= MAX_FIRE_TIME) {
@@ -186,13 +193,13 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 }
             }
         } else {
-            if (state.getValue(CampfireBlock.LIT)) {
-                state = state.setValue(CampfireBlock.LIT, false);
+            if (state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE) {
+                state = state.setValue(CampfireBlock.FIRE_SIZE, FireSize.NONE);
                 level.setBlock(pos, state, Block.UPDATE_ALL);
             }
         }
 
-        boolean canProcessItems = state.getValue(CampfireBlock.LIT)
+        boolean canProcessItems = state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE
                 && state.getValue(CampfireBlock.CAN_GRILL)
                 && !state.getValue(CampfireBlock.BURNT);
 
@@ -207,15 +214,15 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 continue;
             }
 
-            // IS_BOILED is both the marker for boilable items and their current state:
-            // absent = not a boilable item; false = boilable and not boiled; true = boiled.
             boolean hasBoiledComponent = stack.has(MEOComponents.IS_BOILED);
             boolean isAlreadyBoiled = hasBoiledComponent
                     && stack.getOrDefault(MEOComponents.IS_BOILED, false);
             boolean canBoil = hasBoiledComponent && !isAlreadyBoiled;
 
+            int grillingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
+            int boilingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
+
             if (canBoil) {
-                // Boiling and grilling are mutually exclusive for a slot.
                 if (be.isCooking[i] || be.grillingTimes[i] != 0) {
                     be.isCooking[i] = false;
                     be.grillingTimes[i] = 0;
@@ -231,8 +238,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 be.boilingTimes[i]++;
                 dirty = true;
 
-                if (be.boilingTimes[i] >= BOILING_TIME) {
-                    // Process exactly one item from the stack.
+                if (be.boilingTimes[i] >= boilingTime) {
                     ItemStack result = stack.copy();
                     result.setCount(1);
                     result.set(MEOComponents.IS_BOILED, true);
@@ -251,11 +257,9 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                     dirty = true;
                 }
 
-                // Do not attempt a grilling recipe during the same tick.
                 continue;
             }
 
-            // This slot is not currently boiling; clear any stale boiling progress/state.
             if (be.isBoiling[i] || be.boilingTimes[i] != 0) {
                 be.isBoiling[i] = false;
                 be.boilingTimes[i] = 0;
@@ -289,7 +293,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
             be.grillingTimes[i]++;
             dirty = true;
 
-            if (be.grillingTimes[i] >= GRILLING_TIME) {
+            if (be.grillingTimes[i] >= grillingTime) {
                 ItemStack result = recipe.get().value().assemble(new GrillingRecipeInput(stack));
 
                 if (stack.getCount() > 1) {
@@ -315,12 +319,12 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, CampfireBlockEntity be) {
-        if (state.getValue(CampfireBlock.LIT) && be.fireTime > 0
+        if (state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE && be.fireTime > 0
                 && !level.isRainingAt(pos) && !level.isRainingAt(pos.above())) {
             be.fireTime--;
         }
 
-        if (!state.getValue(CampfireBlock.LIT) || !state.getValue(CampfireBlock.CAN_GRILL)) return;
+        if (state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.NONE || !state.getValue(CampfireBlock.CAN_GRILL)) return;
 
         for (int i = 0; i < be.getContainerSize(); i++) {
             ItemStack stack = be.getItem(i);

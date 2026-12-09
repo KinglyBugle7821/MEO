@@ -23,6 +23,14 @@ public class MEOTooltipEvent {
             Boolean isSpoiled = stack.get(MEOComponents.IS_SPOILED);
             Boolean isBoiled = stack.get(MEOComponents.IS_BOILED);
 
+            Boolean isLit = stack.get(MEOComponents.LIT);
+            Integer fireTime = stack.get(MEOComponents.FIRE_TIME);
+
+            if (isLit != null && fireTime != null){
+                tooltip.add(Component.translatable("item.meo.tinder_bundle.is_lit", isLit ? "Lit" : "Unlit").withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.translatable("item.meo.tinder_bundle.fire_time", Math.round(fireTime / 20d)).withStyle(ChatFormatting.GRAY));
+            }
+
             if (waterAmount != null && waterQuality != null && isBoiled != null) {
                 String waterQualityText =
                         waterQuality == WaterQuality.SAFE ? "Safe" :

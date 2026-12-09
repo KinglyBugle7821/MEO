@@ -1,6 +1,7 @@
 package net.numerikal.meo.client.managers.interaction;
 
 import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
+import net.numerikal.meo.client.interaction.ClientFireStartingInteraction;
 import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.interaction.ClientRopeClimbingInteraction;
 
@@ -28,6 +29,8 @@ import net.numerikal.meo.client.interaction.ClientRopeClimbingInteraction;
 public final class ClientInteractionRegistry {
     public static final ClientKnappingInteraction KNAPPING =
             ClientInteractionManager.register(new ClientKnappingInteraction());
+    public static final ClientFireStartingInteraction FIRE_STARTING =
+            ClientInteractionManager.register(new ClientFireStartingInteraction());
     public static final ClientPolishingInteraction POLISHING =
             ClientInteractionManager.register(new ClientPolishingInteraction());
     public static final ClientRopeClimbingInteraction ROPE_CLIMBING =

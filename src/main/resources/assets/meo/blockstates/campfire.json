@@ -1,28 +1,54 @@
 {
   "variants": {
-    "lit=false,can_grill=false,burnt=false": {
+    "fire_size=none,can_grill=false,burnt=false": {
       "model": "meo:block/campfire_unlit_0"
     },
-    "lit=true,can_grill=false,burnt=false": {
-      "model": "meo:block/campfire_lit_0"
+    "fire_size=small,can_grill=false,burnt=false": {
+      "model": "meo:block/campfire_small_0"
     },
-    "lit=false,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_unlit_1"
+    "fire_size=medium,can_grill=false,burnt=false": {
+      "model": "meo:block/campfire_medium_0"
     },
-    "lit=true,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_lit_1"
+    "fire_size=big,can_grill=false,burnt=false": {
+      "model": "meo:block/campfire_big_0"
     },
 
-    "lit=false,can_grill=false,burnt=true": {
+    "fire_size=none,can_grill=true,burnt=false": {
+      "model": "meo:block/campfire_unlit_1"
+    },
+    "fire_size=small,can_grill=true,burnt=false": {
+      "model": "meo:block/campfire_small_1"
+    },
+    "fire_size=medium,can_grill=true,burnt=false": {
+      "model": "meo:block/campfire_medium_1"
+    },
+    "fire_size=big,can_grill=true,burnt=false": {
+      "model": "meo:block/campfire_big_1"
+    },
+
+    "fire_size=none,can_grill=false,burnt=true": {
       "model": "meo:block/campfire_burnt_0"
     },
-    "lit=true,can_grill=false,burnt=true": {
+    "fire_size=small,can_grill=false,burnt=true": {
       "model": "meo:block/campfire_burnt_0"
     },
-    "lit=false,can_grill=true,burnt=true": {
+    "fire_size=medium,can_grill=false,burnt=true": {
+      "model": "meo:block/campfire_burnt_0"
+    },
+    "fire_size=big,can_grill=false,burnt=true": {
+      "model": "meo:block/campfire_burnt_0"
+    },
+
+    "fire_size=none,can_grill=true,burnt=true": {
       "model": "meo:block/campfire_burnt_1"
     },
-    "lit=true,can_grill=true,burnt=true": {
+    "fire_size=small,can_grill=true,burnt=true": {
+      "model": "meo:block/campfire_burnt_1"
+    },
+    "fire_size=medium,can_grill=true,burnt=true": {
+      "model": "meo:block/campfire_burnt_1"
+    },
+    "fire_size=big,can_grill=true,burnt=true": {
       "model": "meo:block/campfire_burnt_1"
     }
   }
