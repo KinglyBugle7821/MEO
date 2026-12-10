@@ -26,6 +26,10 @@ public class MEOAttributesGUI {
             float bodyInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_INJURY, 0F);
             float armsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_INJURY, 0F);
             float legsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_INJURY, 0F);
+            boolean headBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_BANDAGED, false);
+            boolean bodyBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_BANDAGED, false);
+            boolean armsBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
+            boolean legsBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
             float fatigue = player.getAttachedOrElse(MEOAttachments.FATIGUE, 0F);
             float wetness = player.getAttachedOrElse(MEOAttachments.WETNESS, 0F);
             float exposure = player.getAttachedOrElse(MEOAttachments.EXPOSURE, 1F);
@@ -49,15 +53,19 @@ public class MEOAttributesGUI {
             graphics.text(client.font, "Body PlayerInjury: " + bodyInjury, 0, 70, 0xFFFFFFFF);
             graphics.text(client.font, "Arms PlayerInjury: " + armsInjury, 0, 80, 0xFFFFFFFF);
             graphics.text(client.font, "Legs PlayerInjury: " + legsInjury, 0, 90, 0xFFFFFFFF);
-            graphics.text(client.font, "Player Fatigue: " + fatigue, 0, 100, 0xFFFFFFFF);
-            graphics.text(client.font, "Player Wetness: " + wetness, 0, 110, 0xFFFFFFFF);
-            graphics.text(client.font, "Player Exposure: " + exposure, 0, 120, 0xFFFFFFFF);
-            graphics.text(client.font, "Infection Tick: " + infectionTick, 0, 130, 0xFFFFFFFF);
-            graphics.text(client.font, "Fever Tick: " + feverTick, 0, 140, 0xFFFFFFFF);
+            graphics.text(client.font, "Is Head Bandaged: " + headBandaged, 0, 100, 0xFFFFFFFF);
+            graphics.text(client.font, "Is Body Bandaged: " + bodyBandaged, 0, 110, 0xFFFFFFFF);
+            graphics.text(client.font, "Are Arms Bandaged: " + armsBandaged, 0, 120, 0xFFFFFFFF);
+            graphics.text(client.font, "Are Legs Bandaged: " + legsBandaged, 0, 130, 0xFFFFFFFF);
+            graphics.text(client.font, "Player Fatigue: " + fatigue, 0, 140, 0xFFFFFFFF);
+            graphics.text(client.font, "Player Wetness: " + wetness, 0, 150, 0xFFFFFFFF);
+            graphics.text(client.font, "Player Exposure: " + exposure, 0, 160, 0xFFFFFFFF);
+            graphics.text(client.font, "Infection Tick: " + infectionTick, 0, 170, 0xFFFFFFFF);
+            graphics.text(client.font, "Fever Tick: " + feverTick, 0, 180, 0xFFFFFFFF);
 
-            graphics.text(client.font, "Wind Direction: " + windDirection, 0, 150, 0xFFFFFFFF);
-            graphics.text(client.font, "Wind Strength: " + windStrength, 0, 160, 0xFFFFFFFF);
-            graphics.text(client.font, "Season: " + season, 0, 170, 0xFFFFFFFF);
+            graphics.text(client.font, "Wind Direction: " + windDirection, 0, 190, 0xFFFFFFFF);
+            graphics.text(client.font, "Wind Strength: " + windStrength, 0, 200, 0xFFFFFFFF);
+            graphics.text(client.font, "Season: " + season, 0, 210, 0xFFFFFFFF);
         };
     }
 }

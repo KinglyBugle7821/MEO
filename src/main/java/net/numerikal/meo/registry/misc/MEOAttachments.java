@@ -145,6 +145,50 @@ public class MEOAttachments {
                                     AttachmentSyncPredicate.targetOnly()
                             )
             );
+    public static final AttachmentType<Boolean> PLAYER_HEAD_BANDAGED =
+            AttachmentRegistry.create(
+                    MEO.id("player_head_bandaged"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
+    public static final AttachmentType<Boolean> PLAYER_BODY_BANDAGED =
+            AttachmentRegistry.create(
+                    MEO.id("player_body_bandaged"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
+    public static final AttachmentType<Boolean> PLAYER_ARMS_BANDAGED =
+            AttachmentRegistry.create(
+                    MEO.id("player_arms_bandaged"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
+    public static final AttachmentType<Boolean> PLAYER_LEGS_BANDAGED =
+            AttachmentRegistry.create(
+                    MEO.id("player_legs_bandaged"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
 
     public static final AttachmentType<Integer> INFECTION_TICK =
             AttachmentRegistry.create(

@@ -34,38 +34,44 @@ public class BandageItem extends Item {
             float armsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_INJURY, 0f);
             float legsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_INJURY, 0f);
 
+            boolean playerHeadBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_BANDAGED, false);
+            boolean playerBodyBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_BANDAGED, false);
+            boolean playerArmsBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
+            boolean playerLegsBandaged = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
+
             float max = Math.max(Math.max(headInjury, bodyInjury), Math.max(armsInjury, legsInjury));
 
             if (max == 0) return InteractionResult.PASS;
-            player.getItemInHand(hand).consume(1, player);
-            player.getCooldowns().addCooldown(this.getDefaultInstance(), REUSE_COOLDOWN_TICKS);
-            if (max == headInjury && headInjury <= 0.4f) {
+            if (max == headInjury && headInjury <= 0.4f && !playerHeadBandaged) {
                 MEOMiniHelper.playAnimation(player, level, 15);
-                reduceInjury(MEOAttachments.PLAYER_HEAD_INJURY, headInjury, player);
+                player.setAttached(MEOAttachments.PLAYER_HEAD_BANDAGED, true);
+                player.getItemInHand(hand).consume(1, player);
+                player.getCooldowns().addCooldown(this.getDefaultInstance(), REUSE_COOLDOWN_TICKS);
                 return InteractionResult.SUCCESS;
             }
-            else if (max == bodyInjury && bodyInjury <= 0.4f) {
+            else if (max == bodyInjury && bodyInjury <= 0.4f && !playerBodyBandaged) {
                 MEOMiniHelper.playAnimation(player, level, 16);
-                reduceInjury(MEOAttachments.PLAYER_BODY_INJURY, bodyInjury, player);
+                player.setAttached(MEOAttachments.PLAYER_BODY_BANDAGED, true);
+                player.getItemInHand(hand).consume(1, player);
+                player.getCooldowns().addCooldown(this.getDefaultInstance(), REUSE_COOLDOWN_TICKS);
                 return InteractionResult.SUCCESS;
             }
-            else if (max == legsInjury && legsInjury <= 0.4f) {
+            else if (max == legsInjury && legsInjury <= 0.4f && !playerLegsBandaged) {
                 MEOMiniHelper.playAnimation(player, level, 18);
-                reduceInjury(MEOAttachments.PLAYER_LEGS_INJURY, legsInjury, player);
+                player.setAttached(MEOAttachments.PLAYER_LEGS_BANDAGED, true);
+                player.getItemInHand(hand).consume(1, player);
+                player.getCooldowns().addCooldown(this.getDefaultInstance(), REUSE_COOLDOWN_TICKS);
                 return InteractionResult.SUCCESS;
             }
-            else if (max == armsInjury && armsInjury <= 0.4f){
+            else if (max == armsInjury && armsInjury <= 0.4f && !playerArmsBandaged){
                 MEOMiniHelper.playAnimation(player, level, 17);
-                reduceInjury(MEOAttachments.PLAYER_ARMS_INJURY, armsInjury, player);
+                player.setAttached(MEOAttachments.PLAYER_ARMS_BANDAGED, true);
+                player.getItemInHand(hand).consume(1, player);
+                player.getCooldowns().addCooldown(this.getDefaultInstance(), REUSE_COOLDOWN_TICKS);
                 return InteractionResult.SUCCESS;
             }
         }
         return InteractionResult.PASS;
     }
 
-    private void reduceInjury(AttachmentType<Float> injuryAttachment, float injury, Player player) {
-        float injuryReduced = 0.05f;
-        if (injuryReduced < injury) player.setAttached(injuryAttachment, injury - injuryReduced);
-        else player.setAttached(injuryAttachment, 0f);
-    }
 }

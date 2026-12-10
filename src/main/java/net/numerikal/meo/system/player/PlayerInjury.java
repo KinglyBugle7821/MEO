@@ -82,30 +82,53 @@ public class PlayerInjury {
             armsInjury = Math.max(0f, armsInjury - 0.07f);
             legsInjury = Math.max(0f, legsInjury - 0.07f);
         }
+        if (player.tickCount % 20 == 0){
+            float playerActivityMod = player.isSprinting() ? 0f : 0.001f;
+            float headBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_BANDAGED, false) ? 0.01f : 0f;
+            float bodyBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_BANDAGED, false) ? 0.01f : 0f;
+            float armsBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_BANDAGED, false) ? 0.01f : 0f;
+            float legsBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_BANDAGED, false) ? 0.01f : 0f;
 
+            if (headInjury > 0) headInjury =
+                    Math.max(0f, headInjury  -
+                            playerActivityMod -
+                            headBandageModifier);
+            if (bodyInjury > 0) bodyInjury =
+                    Math.max(0f, bodyInjury -
+                            playerActivityMod -
+                            bodyBandageModifier);
+            if (armsInjury > 0) armsInjury =
+                    Math.max(0f, armsInjury -
+                            playerActivityMod -
+                            armsBandageModifier);
+            if (legsInjury > 0) legsInjury =
+                    Math.max(0f, legsInjury -
+                            playerActivityMod -
+                            legsBandageModifier);
+
+            if (headInjury == 0) player.setAttached(MEOAttachments.PLAYER_HEAD_BANDAGED, false);
+            if (bodyInjury == 0) player.setAttached(MEOAttachments.PLAYER_BODY_BANDAGED, false);
+            if (armsInjury == 0) player.setAttached(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
+            if (legsInjury == 0) player.setAttached(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
+        }
         if (player.tickCount % 1200 == 0){
-            float playerActivityMod = player.isSprinting() ? 0f : 0.01f;
             float playerNutritionModifier = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1f) * 0.03f;
 
             if (headInjury > 0) headInjury =
                     Math.max(0f, headInjury -
                             getBaseRecoveryRate(headInjury) -
-                            playerActivityMod -
                             playerNutritionModifier);
             if (bodyInjury > 0) bodyInjury =
                     Math.max(0f, bodyInjury -
                             getBaseRecoveryRate(bodyInjury) -
-                            playerActivityMod -
                             playerNutritionModifier);
             if (armsInjury > 0) armsInjury =
                     Math.max(0f, armsInjury -
                             getBaseRecoveryRate(armsInjury) -
-                            playerActivityMod -
                             playerNutritionModifier);
             if (legsInjury > 0) legsInjury =
                     Math.max(0f, legsInjury -
                             getBaseRecoveryRate(legsInjury) -
-                            playerActivityMod -
                             playerNutritionModifier);
         }
 
