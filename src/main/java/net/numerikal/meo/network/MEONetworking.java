@@ -73,6 +73,7 @@ public class MEONetworking {
                     if (payload.active()) context.player().setDeltaMovement(0.0, 0.0, 0.0);
                 })
         );
+
         ServerPlayNetworking.registerGlobalReceiver(
                 FireStartingPayload.TYPE,
                 (payload, context) -> context.server().execute(() -> {

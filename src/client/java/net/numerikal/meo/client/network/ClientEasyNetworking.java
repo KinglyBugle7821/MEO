@@ -64,6 +64,11 @@ public class ClientEasyNetworking {
                         case 12 -> MEOPlayerAnimations.STUMP_AXE_START;
                         case 13 -> MEOPlayerAnimations.STUMP_AXE;
                         case 14 -> MEOPlayerAnimations.STUMP_AXE_STOP;
+
+                        case 15 -> MEOPlayerAnimations.BANDAGE_HEAD;
+                        case 16 -> MEOPlayerAnimations.BANDAGE_BODY;
+                        case 17 -> MEOPlayerAnimations.BANDAGE_ARMS;
+                        case 18 -> MEOPlayerAnimations.BANDAGE_LEGS;
                         default -> null;
                     };
 

@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "meo:block/thatch_bedroll_rolled_foot"
+      }
+    ]
+  }
+}

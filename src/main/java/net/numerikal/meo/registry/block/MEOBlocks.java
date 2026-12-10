@@ -17,6 +17,15 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block THATCH_BEDROLL = registerBlockItem(
+            MEOBlockItemIds.THATCH_BEDROLL,
+            ThatchBedrollBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
     public static final Block ROPE = registerBlockItem(
             MEOBlockItemIds.ROPE,
             RopeBlock::new,

@@ -71,17 +71,7 @@ public class MEOItems {
             MEOItemIds.BANDAGE,
             BandageItem::new,
             new Item.Properties()
-                    .stacksTo(16)
-                    .component(
-                            DataComponents.CONSUMABLE,
-                            Consumable.builder()
-                                    .consumeSeconds(2.0f)
-                                    .animation(ItemUseAnimation.BRUSH)
-                                    .hasConsumeParticles(false)
-                                    .sound(SoundEvents.HORSE_SADDLE)
-                                    .build()
-                    )
-    );
+                    .stacksTo(16));
 
     public static final Item CLAY_LUMP = register(MEOItemIds.CLAY_LUMP, Item::new, new Item.Properties());
     public static final Item REED_BUNDLE = register(MEOItemIds.REED_BUNDLE, ReedBundleItem::new, new Item.Properties());

@@ -10,8 +10,7 @@ import net.numerikal.meo.registry.misc.MEOAttachments;
 
 public class MEOTempBarGUI {
 
-    private static final Identifier THERMOMETER = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/thermometer.png");
-    private static final Identifier THERMOMETER_ARROW = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/thermometer_arrow.png");
+    private static final Identifier THERMOMETER = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/thermometer_and_stamina.png");
 
     public static HudElement hudLayer() {
         return (graphics, deltaTracker) -> {
@@ -24,35 +23,64 @@ public class MEOTempBarGUI {
             if (player == null) return;
 
             float playerTemperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 37f);
-            int temperature = Math.round(7.8f * Math.max(Math.min(playerTemperature, 42), 32) - 288.6f);
 
-            int barWidth = 81;
-            int barHeight = 9;
+            int temperatureBaseWidth = 9, temperatureBaseHeight = 26;
+            int temperatureBaseX = width / 2 + 105 - temperatureBaseWidth;
+            int temperatureBaseY = height - temperatureBaseHeight;
 
-            int barX = width / 2 + 91 - barWidth;
-            int barY = height - 49 - barHeight - 2;
-
-            int arrowWidth = 8;
-            int arrowHeight = 8;
-
-            int arrowX = barX + (barWidth - arrowWidth) / 2 + temperature;
-            int arrowY = barY + (barHeight - arrowHeight) / 2 - 2;
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
                     THERMOMETER,
-                    barX, barY,
-                    0, 0,
-                    81, 9,
-                    81, 9
+                    temperatureBaseX, temperatureBaseY,
+                    111, 10,
+                    10, 36,
+                    139, 49
             );
-            graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
-                    THERMOMETER_ARROW,
-                    arrowX, arrowY,
-                    0, 0,
-                    8, 8,
-                    8, 8
-                    );
+            if (playerTemperature <= 34)
+                graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        THERMOMETER,
+                        temperatureBaseX + 1, temperatureBaseY - 2,
+                        86, 8,
+                        23, 30,
+                        139, 49
+                );
+            else if (playerTemperature > 34 && playerTemperature <= 36)
+                graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        THERMOMETER,
+                        temperatureBaseX + 1, temperatureBaseY,
+                        65, 10,
+                        9, 26,
+                        139, 49
+                );
+            else if (playerTemperature > 36 && playerTemperature <= 38)
+                graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        THERMOMETER,
+                        temperatureBaseX, temperatureBaseY,
+                        44, 10,
+                        9, 26,
+                        139, 49
+                );
+            else if (playerTemperature > 38 && playerTemperature <= 40)
+                graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        THERMOMETER,
+                        temperatureBaseX, temperatureBaseY,
+                        23, 10,
+                        9, 26,
+                        139, 49
+                );
+            else if (playerTemperature > 40)
+                graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        THERMOMETER,
+                        temperatureBaseX, temperatureBaseY - 10,
+                        0,0,
+                        16, 36,
+                        139, 49
+                );
         };
     }
 }

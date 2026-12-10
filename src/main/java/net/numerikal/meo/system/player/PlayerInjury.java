@@ -3,6 +3,7 @@ package net.numerikal.meo.system.player;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
@@ -56,7 +57,11 @@ public class PlayerInjury {
             }
         });
     }
+    public static float getBaseRecoveryRate(float injury) {
+        injury = Mth.clamp(injury, 0.0f, 1.0f);
 
+        return 0.002f * ((float) Math.exp(-2.3f * injury));
+    }
     public static void serverTick(ServerPlayer player) {
         int infectionTick = player.getAttachedOrElse(MEOAttachments.INFECTION_TICK, 6000);
         int feverTick = player.getAttachedOrElse(MEOAttachments.FEVER_TICK, 8400);
@@ -71,18 +76,37 @@ public class PlayerInjury {
         float armsInjury = Math.clamp(origArms, 0.0F, 1.0F);
         float legsInjury = Math.clamp(origLegs, 0.0F, 1.0F);
 
-        if (player.isSleepingLongEnough()){
-            headInjury = Math.max(0f, headInjury - 0.1f);
-            bodyInjury = Math.max(0f, bodyInjury - 0.1f);
-            armsInjury = Math.max(0f, armsInjury - 0.1f);
-            legsInjury = Math.max(0f, legsInjury - 0.1f);
+        if (player.isSleeping() && player.getSleepTimer() == 99){
+            headInjury = Math.max(0f, headInjury - 0.07f);
+            bodyInjury = Math.max(0f, bodyInjury - 0.07f);
+            armsInjury = Math.max(0f, armsInjury - 0.07f);
+            legsInjury = Math.max(0f, legsInjury - 0.07f);
         }
 
         if (player.tickCount % 1200 == 0){
-            if (headInjury > 0) headInjury = Math.max(0f, headInjury - 0.01f);
-            if (bodyInjury > 0) bodyInjury = Math.max(0f, bodyInjury - 0.01f);
-            if (armsInjury > 0) armsInjury = Math.max(0f, armsInjury - 0.01f);
-            if (legsInjury > 0) legsInjury = Math.max(0f, legsInjury - 0.01f);
+            float playerActivityMod = player.isSprinting() ? 0f : 0.01f;
+            float playerNutritionModifier = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1f) * 0.03f;
+
+            if (headInjury > 0) headInjury =
+                    Math.max(0f, headInjury -
+                            getBaseRecoveryRate(headInjury) -
+                            playerActivityMod -
+                            playerNutritionModifier);
+            if (bodyInjury > 0) bodyInjury =
+                    Math.max(0f, bodyInjury -
+                            getBaseRecoveryRate(bodyInjury) -
+                            playerActivityMod -
+                            playerNutritionModifier);
+            if (armsInjury > 0) armsInjury =
+                    Math.max(0f, armsInjury -
+                            getBaseRecoveryRate(armsInjury) -
+                            playerActivityMod -
+                            playerNutritionModifier);
+            if (legsInjury > 0) legsInjury =
+                    Math.max(0f, legsInjury -
+                            getBaseRecoveryRate(legsInjury) -
+                            playerActivityMod -
+                            playerNutritionModifier);
         }
 
         headInjury = Math.round(100 * headInjury) / 100f;

@@ -28,6 +28,11 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
+                shaped(RecipeCategory.MISC, MEOBlocks.THATCH_BEDROLL, 1)
+                        .pattern("bb")
+                        .define('b', MEOBlocks.THATCH)
+                        .unlockedBy(getHasName(MEOBlocks.THATCH.asItem()), has(MEOBlocks.THATCH.asItem()))
+                        .save(output);
                 shaped(RecipeCategory.MISC, MEOBlocks.CAMPFIRE_BASE, 1)
                         .pattern("bb")
                         .define('b', MEOTags.LOG_BARKS)

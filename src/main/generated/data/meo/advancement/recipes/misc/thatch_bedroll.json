@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_thatch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "meo:thatch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "meo:thatch_bedroll"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_thatch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "meo:thatch_bedroll"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 package net.numerikal.meo.util;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -17,6 +18,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.numerikal.meo.data.MEODamageTypes;
+import net.numerikal.meo.network.payload.PlayerAnimationPayload;
 
 public class MEOMiniHelper {
     public static void hurtServer(Player player, ResourceKey<DamageType> damageType, float amount){
@@ -58,5 +60,16 @@ public class MEOMiniHelper {
         );
 
         return hit.getType() == HitResult.Type.BLOCK;
+    }
+    public static void playAnimation(Player player, Level level, int animationKey){
+        ServerPlayNetworking.send(
+                (ServerPlayer) player,
+                new PlayerAnimationPayload(player.getId(), animationKey)
+        );
+        var payload = new PlayerAnimationPayload(player.getId(), animationKey);
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        for (ServerPlayer viewer : serverLevel.players()) {
+            ServerPlayNetworking.send(viewer, payload);
+        }
     }
 }

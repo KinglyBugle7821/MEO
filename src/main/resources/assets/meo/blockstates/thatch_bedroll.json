@@ -1,0 +1,65 @@
+{
+  "variants": {
+    "facing=east,part=foot,rolled=false": {
+      "model": "meo:block/thatch_bedroll_foot",
+      "y": 270
+    },
+    "facing=east,part=head,rolled=false": {
+      "model": "meo:block/thatch_bedroll_head",
+      "y": 270
+    },
+    "facing=north,part=foot,rolled=false": {
+      "model": "meo:block/thatch_bedroll_foot",
+      "y": 180
+    },
+    "facing=north,part=head,rolled=false": {
+      "model": "meo:block/thatch_bedroll_head",
+      "y": 180
+    },
+    "facing=south,part=foot,rolled=false": {
+      "model": "meo:block/thatch_bedroll_foot"
+    },
+    "facing=south,part=head,rolled=false": {
+      "model": "meo:block/thatch_bedroll_head"
+    },
+    "facing=west,part=foot,rolled=false": {
+      "model": "meo:block/thatch_bedroll_foot",
+      "y": 90
+    },
+    "facing=west,part=head,rolled=false": {
+      "model": "meo:block/thatch_bedroll_head",
+      "y": 90
+    },
+
+    "facing=east,part=foot,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_foot",
+      "y": 270
+    },
+    "facing=east,part=head,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_head",
+      "y": 270
+    },
+    "facing=north,part=foot,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_foot",
+      "y": 180
+    },
+    "facing=north,part=head,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_head",
+      "y": 180
+    },
+    "facing=south,part=foot,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_foot"
+    },
+    "facing=south,part=head,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_head"
+    },
+    "facing=west,part=foot,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_foot",
+      "y": 90
+    },
+    "facing=west,part=head,rolled=true": {
+      "model": "meo:block/thatch_bedroll_rolled_head",
+      "y": 90
+    }
+  }
+}

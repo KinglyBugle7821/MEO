@@ -11,52 +11,44 @@ import net.numerikal.meo.registry.misc.MEOAttachments;
 public class MEOStaminaGUI {
     public static boolean visible = true;
 
-    private static final Identifier ENERGY_BAR = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/energy_bar.png");
-    private static final Identifier ENERGY_BAR_EMPTY = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/energy_bar_empty.png");
+    private static final Identifier STAMINA_BAR = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/thermometer_and_stamina.png");
 
     public static HudElement hudLayer() {
         return (graphics, deltaTracker) -> {
             Minecraft client = Minecraft.getInstance();
 
             Player player = client.player;
-            if (player == null || !visible) return;
 
+            if (player == null) return;
             float stamina = player.getAttachedOrElse(MEOAttachments.STAMINA, 1F);
+
+            visible = stamina != 1;
+            if (!visible) return;
 
             int width = client.getWindow().getGuiScaledWidth();
             int height = client.getWindow().getGuiScaledHeight();
 
-            int energyBarWidth = 20;
-            int energyBarHeight = 22;
+            int staminaWidth = 80, staminaHeight = 2;
+            int staminaX = width / 2 - staminaWidth / 2;
+            int staminaY = height - 32 - staminaHeight;
 
-            int energyBarX = width / 2 - 120 - energyBarWidth;
-            int energyBarY = height - energyBarHeight;
-
-            int barWidth = 20;
-            int barHeight = 22;
-
-            int filledHeight = Math.round(stamina * barHeight);
-            int emptyHeight = barHeight - filledHeight;
-
+            int staminaVariableWidth = staminaWidth / 2 - Math.round(-(staminaWidth / 2) * stamina + (staminaWidth / 2));
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    ENERGY_BAR_EMPTY,
-                    energyBarX, energyBarY,
-                    0, 0,
-                    barWidth, barHeight,
-                    barWidth, barHeight
+                    STAMINA_BAR,
+                    staminaX + (staminaWidth - staminaVariableWidth) - staminaWidth / 2, staminaY,
+                    1, 48,
+                    staminaVariableWidth, staminaHeight - 1,
+                    139, 49
             );
-
-            if (filledHeight > 0) {
-                graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
-                        ENERGY_BAR,
-                        energyBarX, energyBarY + emptyHeight,
-                        0, emptyHeight,
-                        barWidth, filledHeight,
-                        barWidth, barHeight
-                );
-            }
+            graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    STAMINA_BAR,
+                    staminaX + staminaWidth / 2, staminaY,
+                    42, 48,
+                    staminaVariableWidth, staminaHeight - 1,
+                    139, 49
+            );
         };
     }
 }

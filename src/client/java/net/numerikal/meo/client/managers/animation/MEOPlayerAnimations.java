@@ -34,4 +34,9 @@ public class MEOPlayerAnimations {
     public static final Identifier ROPE_STILL = MEO.id("rope_still");
     public static final Identifier ROPE_STILL_TO_CLIMBING = MEO.id("rope_still_to_climbing");
     public static final Identifier ROPE_STILL_TO_DESCENDING = MEO.id("rope_still_to_descending");
+
+    public static final Identifier BANDAGE_HEAD = MEO.id("bandage_head");
+    public static final Identifier BANDAGE_BODY = MEO.id("bandage_body");
+    public static final Identifier BANDAGE_ARMS = MEO.id("bandage_arms");
+    public static final Identifier BANDAGE_LEGS = MEO.id("bandage_legs");
 }

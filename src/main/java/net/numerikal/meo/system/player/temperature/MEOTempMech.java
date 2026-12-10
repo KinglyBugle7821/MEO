@@ -84,7 +84,10 @@ public class MEOTempMech {
             exposureTemperature = waterTemp;
         }
 
-        float heatExchangeRate = 0.01f;
+        float hydration = player.getAttachedOrElse(MEOAttachments.HYDRATION, 1.0f);
+        float heatExchangeRate = exposureTemperature > playerTemperature
+                ? 0.025f + 0.015f * (1.0f - hydration)
+                : 0.011f;
 
         float heatExchange = heatExchangeRate
                 * (exposureTemperature - playerTemperature)
@@ -101,15 +104,6 @@ public class MEOTempMech {
 
         float heatExercise = 0.05f * activityFactor;
 
-        float heatShivering = 0.05f * Mth.clamp(
-                (36.0f - playerTemperature) / (36.0f - 32.0f),
-                0.0f, 1.0f
-        );
-
-        float heatSweating = -0.05f * Mth.clamp(
-                (playerTemperature - 37.5f) / (40.0f - 37.5f),
-                0.0f, 1.0f
-        );
         float heatFever = player.hasEffect(MEOEffects.FEVER) ? 0.03f : 0f;
 
         float drinkingCooling = MEOCalculations.HTCorrelation(player);
@@ -122,8 +116,6 @@ public class MEOTempMech {
                         + heatHomeostasis
                         + heatMetabolism
                         + heatExercise
-                        + heatShivering
-                        + heatSweating
                         + drinkingCooling
                         + wetnessCooling
                         + windCooling

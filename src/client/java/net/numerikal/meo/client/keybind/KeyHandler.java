@@ -104,7 +104,6 @@ public class KeyHandler {
             }
             while (switchHUDKey.consumeClick()) {
                 MEOFatigueGUI.visible = !MEOFatigueGUI.visible;
-                MEOStaminaGUI.visible = !MEOStaminaGUI.visible;
             }
             while (openMEOAttributesKey.consumeClick()) {
                 MEOAttributesGUI.visible = !MEOAttributesGUI.visible;

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "meo:thatch"
+  },
+  "pattern": [
+    "bb"
+  ],
+  "result": {
+    "id": "meo:thatch_bedroll"
+  }
+}
