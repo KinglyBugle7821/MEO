@@ -72,6 +72,16 @@ public class MEOItems {
             BandageItem::new,
             new Item.Properties()
                     .stacksTo(16));
+    public static final Item BANDAGE_WITH_HERBAL_POULTICE = register(
+            MEOItemIds.BANDAGE_WITH_HERBAL_POULTICE,
+            BandageWithHerbalPoulticeItem::new,
+            new Item.Properties()
+                    .stacksTo(16));
+    public static final Item WOODEN_SPLINT = register(
+            MEOItemIds.WOODEN_SPLINT,
+            SplintItem::new,
+            new Item.Properties()
+                    .stacksTo(1));
 
     public static final Item CLAY_LUMP = register(MEOItemIds.CLAY_LUMP, Item::new, new Item.Properties());
     public static final Item REED_BUNDLE = register(MEOItemIds.REED_BUNDLE, ReedBundleItem::new, new Item.Properties());
@@ -224,6 +234,8 @@ public class MEOItems {
 
                 output.accept(MEOBlocks.CAMPFIRE_BASE);
                 output.accept(MEOItems.BANDAGE);
+                output.accept(MEOItems.BANDAGE_WITH_HERBAL_POULTICE);
+                output.accept(MEOItems.WOODEN_SPLINT);
                 output.accept(MEOBlocks.GRASS_SHEAF);
                 output.accept(MEOItems.DRIED_GRASS_SHEAF);
 

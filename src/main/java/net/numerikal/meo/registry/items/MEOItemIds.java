@@ -16,6 +16,8 @@ public class MEOItemIds {
     public static final ResourceKey<Item> WATER_POUCH = create("water_pouch");
 
     public static final ResourceKey<Item> BANDAGE = create("bandage");
+    public static final ResourceKey<Item> BANDAGE_WITH_HERBAL_POULTICE = create("bandage_with_herbal_poultice");
+    public static final ResourceKey<Item> WOODEN_SPLINT = create("wooden_splint");
 
     public static final ResourceKey<Item> TWINE = create("twine");
 

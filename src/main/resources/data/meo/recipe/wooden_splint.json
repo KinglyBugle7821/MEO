@@ -1,0 +1,11 @@
+{
+  "type": "meo:stump",
+  "input4": "minecraft:stick",
+  "input6": "minecraft:stick",
+
+  "input5": "meo:twine",
+
+  "result": {
+    "id": "meo:wooden_splint"
+  }
+}

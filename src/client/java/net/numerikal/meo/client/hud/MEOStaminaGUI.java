@@ -30,7 +30,7 @@ public class MEOStaminaGUI {
 
             int staminaWidth = 80, staminaHeight = 2;
             int staminaX = width / 2 - staminaWidth / 2;
-            int staminaY = height - 32 - staminaHeight;
+            int staminaY = height - 42 - staminaHeight;
 
             int staminaVariableWidth = staminaWidth / 2 - Math.round(-(staminaWidth / 2) * stamina + (staminaWidth / 2));
             graphics.blit(

@@ -68,6 +68,7 @@ bbc59c0d9883299293ae800d81699b5a9c815553 assets/meo/items/acacia_stump.json
 f4ed5353cfb359f24b2d5bd44415b2ac7aff0de0 assets/meo/items/acacia_wood_chip.json
 e13d10e304c02ec9a2076a2eaa392baed80d24ff assets/meo/items/andesite_chunk.json
 ecad5ab2f05365086f8502a593bce51bac9403c2 assets/meo/items/bandage.json
+0431c50440a45a49e55ba4d8dac5a7913606edb2 assets/meo/items/bandage_with_herbal_poultice.json
 e9911d69c9dfb5b7e9cc814105db00455beb3cab assets/meo/items/basalt_chunk.json
 c021d9e329fbdf9ae06fb4db71c89e25f0df207a assets/meo/items/birch_bark.json
 5800b7102f84770ea230d5b03fb7e91d400c9b4b assets/meo/items/birch_roof_frame.json
@@ -204,6 +205,7 @@ fc9a8445f86233872f26c8fc213a014792b44f03 assets/meo/items/warped_bark.json
 d8e3804630974e761f55535ea2641f16f126b5af assets/meo/items/water_pouch.json
 751e711634368c7e8380989e0e2e0db3d83471d0 assets/meo/items/wild_carrot.json
 4a385b9f8a40533599d97fedaba84f70f69035c7 assets/meo/items/wild_potato.json
+97898d91ba5a31f60e9404ddba3c339d14fd40fe assets/meo/items/wooden_splint.json
 ebb482dd173fee3c2c7ac5bb346ea09bdae41acc assets/meo/items/wooden_stake.json
 58c6cbedc0a06407c02082d211855c360a3c89ba assets/meo/models/block/acacia_roof_frame_frame.json
 96fc74774c0ce371cc122e62b10ac86d072e613a assets/meo/models/block/acacia_roof_frame_frame_l.json
@@ -412,6 +414,7 @@ a0cf5c1d9beced8d42b3ee9194fb3a8641c75fcf assets/meo/models/block/wild_carrot_sta
 37fc988a3bfe1c74771715be2820560422c02ea5 assets/meo/models/item/acacia_wood_chip.json
 32ea0265fffbd510f45aa38c6326072de5f625fe assets/meo/models/item/andesite_chunk.json
 bc26a1df0db15dd650820e4262680abafccec046 assets/meo/models/item/bandage.json
+a96e3befa31cd7530a556b11c0da85e411e5f903 assets/meo/models/item/bandage_with_herbal_poultice.json
 999e5cc35f5ad0e889311e2b403f9effd8bbeff3 assets/meo/models/item/basalt_chunk.json
 3ad375fb2044617c050d904d21f36feb3ad31736 assets/meo/models/item/birch_bark.json
 dac33f25d8d9a2b82de9798ba41efcb75a882b70 assets/meo/models/item/birch_wood_chip.json
@@ -495,4 +498,5 @@ a3292501065229d0ec6384508c4e05151b5d7d73 assets/meo/models/item/warped_wood_chip
 b63675aa2375bebc0aff5232cdde99535f3fbd12 assets/meo/models/item/water_pouch.json
 bae08e8c939500fe4269ce34f2f7d346e50939fa assets/meo/models/item/wild_carrot.json
 69ffd1b88afaa6e836d4afaabc4d3c7bf628c67d assets/meo/models/item/wild_potato.json
+056b84aaa6642e9c7de3e4f9cc1690e2b12accea assets/meo/models/item/wooden_splint.json
 e727f1e9b5e5951131841bef12abf627b053198b assets/meo/models/item/wooden_stake.json

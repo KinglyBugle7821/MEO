@@ -1,0 +1,14 @@
+{
+  "type": "meo:stump",
+  "input8": "meo:dried_leather",
+  "input2": "meo:dried_leather",
+
+  "input4": "meo:dried_leather",
+  "input6": "meo:dried_leather",
+
+  "input5": "meo:leather_strip",
+
+  "result": {
+    "id": "meo:water_pouch"
+  }
+}

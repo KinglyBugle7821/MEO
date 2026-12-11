@@ -189,7 +189,28 @@ public class MEOAttachments {
                                     AttachmentSyncPredicate.targetOnly()
                             )
             );
-
+    public static final AttachmentType<Boolean> PLAYER_ARMS_SPLINTED =
+            AttachmentRegistry.create(
+                    MEO.id("player_arms_splinted"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
+    public static final AttachmentType<Boolean> PLAYER_LEGS_SPLINTED =
+            AttachmentRegistry.create(
+                    MEO.id("player_legs_splinted"),
+                    builder -> builder
+                            .initializer(() -> false)
+                            .persistent(Codec.BOOL)
+                            .syncWith(
+                                    ByteBufCodecs.BOOL,
+                                    AttachmentSyncPredicate.targetOnly()
+                            )
+            );
     public static final AttachmentType<Integer> INFECTION_TICK =
             AttachmentRegistry.create(
                     MEO.id("infection_tick"),

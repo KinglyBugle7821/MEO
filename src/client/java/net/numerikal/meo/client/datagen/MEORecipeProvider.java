@@ -9,6 +9,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlocks;
@@ -44,6 +45,11 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(MEOItems.DRIED_GRASS_SHEAF), has(MEOItems.DRIED_GRASS_SHEAF))
                         .save(output);
 
+                shapeless(RecipeCategory.MISC, MEOItems.TINDER_BUNDLE, 2)
+                        .requires(MEOTags.WOOD_CHIPS)
+                        .requires(MEOTags.LOG_BARKS)
+                        .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
+                        .save(output);
                 shapeless(RecipeCategory.MISC, Items.STICK, 2)
                         .requires(MEOBlocks.FALLEN_BRANCH, 1)
                         .unlockedBy(getHasName(MEOBlocks.FALLEN_BRANCH), has(MEOBlocks.FALLEN_BRANCH))
@@ -57,7 +63,16 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
                         .save(output);
 
-
+                shapeless(RecipeCategory.MISC, MEOItems.BANDAGE_WITH_HERBAL_POULTICE)
+                        .requires(MEOItems.BANDAGE)
+                        .requires(Items.DANDELION)
+                        .unlockedBy(getHasName(MEOItems.BANDAGE), has(MEOItems.BANDAGE))
+                        .save(output);
+                shapeless(RecipeCategory.MISC, MEOItems.CLAY_LUMP, 2)
+                        .requires(MEOItems.CLAY_CLUMP, 2)
+                        .requires(MEOItems.DIRT_CLUMP, 2)
+                        .unlockedBy(getHasName(MEOItems.CLAY_CLUMP), has(MEOItems.CLAY_CLUMP))
+                        .save(output);
                 shapeless(RecipeCategory.MISC, Items.CLAY_BALL, 2)
                         .requires(MEOItems.CLAY_CLUMP, 4)
                         .unlockedBy(getHasName(MEOItems.CLAY_CLUMP), has(MEOItems.CLAY_CLUMP))

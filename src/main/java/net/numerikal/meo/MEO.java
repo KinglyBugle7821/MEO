@@ -5,10 +5,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.command.MEOWindCommand;
-import net.numerikal.meo.event.MEOMiscEvent;
-import net.numerikal.meo.event.MEOSpoilageEvent;
-import net.numerikal.meo.event.MEOStoneBreakingEvent;
-import net.numerikal.meo.event.MEOWoodBreakingEvent;
+import net.numerikal.meo.event.*;
 import net.numerikal.meo.interaction.PolishingInteraction;
 import net.numerikal.meo.network.MEONetworking;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -49,6 +46,7 @@ public class MEO implements ModInitializer {
 		MEOSpoilageEvent.initialize();
 		new MEOStoneBreakingEvent();
 		new MEOWoodBreakingEvent();
+		new MEOBlockBreakingEvent();
 		new MEOMiscEvent();
 		PlayerInjury.initialize();
 

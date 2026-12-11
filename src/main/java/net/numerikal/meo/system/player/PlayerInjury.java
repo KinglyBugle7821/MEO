@@ -7,9 +7,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
+import net.numerikal.meo.data.MEODamageTypes;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;
 import net.numerikal.meo.util.MEOEffectManager;
+import net.numerikal.meo.util.MEOMiniHelper;
 
 public class PlayerInjury {
     public static void initialize() {
@@ -82,12 +84,17 @@ public class PlayerInjury {
             armsInjury = Math.max(0f, armsInjury - 0.07f);
             legsInjury = Math.max(0f, legsInjury - 0.07f);
         }
+        if ((player.isSprinting() || player.isJumping()) && legsInjury >= 0.4f) MEOMiniHelper.hurtServer(player, MEODamageTypes.BLEEDING_DAMAGE, 1);
+
         if (player.tickCount % 20 == 0){
             float playerActivityMod = player.isSprinting() ? 0f : 0.001f;
             float headBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_BANDAGED, false) ? 0.01f : 0f;
             float bodyBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_BANDAGED, false) ? 0.01f : 0f;
             float armsBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_BANDAGED, false) ? 0.01f : 0f;
             float legsBandageModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_BANDAGED, false) ? 0.01f : 0f;
+
+            float armsSplintModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_SPLINTED, false) ? 0.01f : 0f;
+            float legsSplintModifier = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_SPLINTED, false) ? 0.01f : 0f;
 
             if (headInjury > 0) headInjury =
                     Math.max(0f, headInjury  -
@@ -100,16 +107,24 @@ public class PlayerInjury {
             if (armsInjury > 0) armsInjury =
                     Math.max(0f, armsInjury -
                             playerActivityMod -
-                            armsBandageModifier);
+                            armsBandageModifier -
+                            armsSplintModifier);
             if (legsInjury > 0) legsInjury =
                     Math.max(0f, legsInjury -
                             playerActivityMod -
-                            legsBandageModifier);
+                            legsBandageModifier -
+                            legsSplintModifier);
 
             if (headInjury == 0) player.setAttached(MEOAttachments.PLAYER_HEAD_BANDAGED, false);
             if (bodyInjury == 0) player.setAttached(MEOAttachments.PLAYER_BODY_BANDAGED, false);
-            if (armsInjury == 0) player.setAttached(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
-            if (legsInjury == 0) player.setAttached(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
+            if (armsInjury == 0) {
+                player.setAttached(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
+                player.setAttached(MEOAttachments.PLAYER_ARMS_SPLINTED, false);
+            }
+            if (legsInjury == 0) {
+                player.setAttached(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
+                player.setAttached(MEOAttachments.PLAYER_LEGS_SPLINTED, false);
+            }
         }
         if (player.tickCount % 1200 == 0){
             float playerNutritionModifier = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1f) * 0.03f;

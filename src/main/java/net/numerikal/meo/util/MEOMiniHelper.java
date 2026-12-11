@@ -72,4 +72,30 @@ public class MEOMiniHelper {
             ServerPlayNetworking.send(viewer, payload);
         }
     }
+    public static void selectionSort(float[] arr){
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++) {
+
+            // Assume the current position holds
+            // the minimum element
+            int maxIdx = i;
+
+            // Iterate through the unsorted portion
+            // to find the actual minimum
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] > arr[maxIdx]) {
+
+                    // Update maxIdx if a bigger element
+                    // is found
+                    maxIdx = j;
+                }
+            }
+
+            // Move minimum element to its
+            // correct position
+            float temp = arr[i];
+            arr[i] = arr[maxIdx];
+            arr[maxIdx] = temp;
+        }
+    }
 }
