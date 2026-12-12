@@ -1,9 +1,7 @@
 package net.numerikal.meo.entity.effects;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -28,8 +26,9 @@ public class FreezingEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         if (entity.tickCount % 20 == 0) {
-            MEOMiniHelper.hurtServer(entity, DamageTypes.FREEZE, 1.0f * (amplifier + 1));
-            applySlowness(entity, 0);
+            float damage = amplifier >= 2 ? 2.0f : amplifier == 1 ? 1.0f : 0.5f;
+            MEOMiniHelper.hurtServer(entity, DamageTypes.FREEZE, damage);
+            applySlowness(entity, amplifier);
         }
 
         return super.applyEffectTick(level, entity, amplifier);
@@ -46,15 +45,13 @@ public class FreezingEffect extends MobEffect {
 
         if (attribute == null) return;
 
-        if (attribute.getModifier(FREEZING_ID) == null) {
-            attribute.addTransientModifier(
-                    new AttributeModifier(
-                            FREEZING_ID,
-                            -0.2 * (amplifier + 1),
-                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                    )
-            );
-        }
+        attribute.removeModifier(FREEZING_ID);
+        double slowdown = Math.min(0.4, 0.1 * (amplifier + 1));
+        attribute.addTransientModifier(new AttributeModifier(
+                FREEZING_ID,
+                -slowdown,
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+        ));
     }
     public static void removeSlowness(LivingEntity entity) {
         var attribute = entity.getAttribute(Attributes.MOVEMENT_SPEED);

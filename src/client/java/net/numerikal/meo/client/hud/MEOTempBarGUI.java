@@ -36,7 +36,7 @@ public class MEOTempBarGUI {
                     10, 36,
                     139, 49
             );
-            if (playerTemperature <= 34)
+            if (playerTemperature <= 34.5f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
                         THERMOMETER,
@@ -45,7 +45,7 @@ public class MEOTempBarGUI {
                         23, 30,
                         139, 49
                 );
-            else if (playerTemperature > 34 && playerTemperature <= 36)
+            else if (playerTemperature > 34.5f && playerTemperature <= 36.5f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
                         THERMOMETER,
@@ -54,7 +54,7 @@ public class MEOTempBarGUI {
                         9, 26,
                         139, 49
                 );
-            else if (playerTemperature > 36 && playerTemperature <= 38)
+            else if (playerTemperature > 36.5f && playerTemperature <= 38.0f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
                         THERMOMETER,
@@ -63,7 +63,7 @@ public class MEOTempBarGUI {
                         9, 26,
                         139, 49
                 );
-            else if (playerTemperature > 38 && playerTemperature <= 40)
+            else if (playerTemperature > 38.0f && playerTemperature < 39.5f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
                         THERMOMETER,
@@ -72,7 +72,7 @@ public class MEOTempBarGUI {
                         9, 26,
                         139, 49
                 );
-            else if (playerTemperature > 40)
+            else if (playerTemperature >= 39.5f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
                         THERMOMETER,

@@ -16,6 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -29,11 +30,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.numerikal.meo.block.CampfireBlock;
-import net.numerikal.meo.block.GrassSheafBlock;
-import net.numerikal.meo.block.ThatchBlock;
-import net.numerikal.meo.block.WildCarrotBlock;
-import net.numerikal.meo.block.WildPotatoBlock;
+import net.numerikal.meo.block.*;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
@@ -54,7 +51,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         dropSelf(MEOBlocks.DRYING_TRAY);
         add(MEOBlocks.CAMPFIRE, createCampfireDrop());
-
+        add(MEOBlocks.THATCH_BEDROLL, createSinglePropConditionTable(MEOBlocks.THATCH_BEDROLL, ThatchBedrollBlock.PART, BedPart.HEAD));
         add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
         add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
 

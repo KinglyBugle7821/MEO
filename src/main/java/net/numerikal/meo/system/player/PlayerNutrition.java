@@ -18,7 +18,7 @@ public class PlayerNutrition {
         float proteins = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1.0F);
         float fats = player.getAttachedOrElse(MEOAttachments.FAT, 1.0F);
 
-        if (player.tickCount % 20 * 30 == 0) {
+        if (player.tickCount % (20 * 30) == 0) {
             carbs -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
             proteins -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
             fats -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
@@ -27,10 +27,10 @@ public class PlayerNutrition {
             player.setAttached(MEOAttachments.PROTEIN, Math.max(proteins, 0));
             player.setAttached(MEOAttachments.FAT, Math.max(fats, 0));
         }
-        if (player.tickCount % 20 == 0 && (carbs == 0 || proteins == 0 || fats == 0)) {
-            MEOMiniHelper.hurtServer(player, MEODamageTypes.MALNUTRITION_DAMAGE, 1f);
-
-
+        if (player.tickCount % 20 == 0) {
+            if (carbs == 0 || proteins == 0 || fats == 0) {
+                MEOMiniHelper.hurtServer(player, MEODamageTypes.MALNUTRITION_DAMAGE, 1f);
+            }
             if (carbs <= 0.25f) {
                 MEOEffectManager.addEffect(player, MobEffects.HUNGER, 60, 0);
             }

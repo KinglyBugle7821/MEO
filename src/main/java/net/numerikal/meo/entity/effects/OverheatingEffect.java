@@ -1,8 +1,6 @@
 package net.numerikal.meo.entity.effects;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,10 +22,12 @@ public class OverheatingEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         if (entity.tickCount % 20 == 0) {
-            MEOMiniHelper.hurtServer(entity, MEODamageTypes.OVERHEATING_DAMAGE, 1.0f * (amplifier + 1));
+            float damage = amplifier >= 2 ? 2.0f : amplifier == 1 ? 1.0f : 0.5f;
+            MEOMiniHelper.hurtServer(entity, MEODamageTypes.OVERHEATING_DAMAGE, damage);
             if (entity instanceof Player player) {
                 float hydration = player.getAttachedOrElse(MEOAttachments.HYDRATION, 1.0f);
-                player.setAttached(MEOAttachments.HYDRATION, hydration - 0.005f);
+                float hydrationLoss = amplifier >= 2 ? 0.006f : amplifier == 1 ? 0.004f : 0.0025f;
+                player.setAttached(MEOAttachments.HYDRATION, Math.max(0.0f, hydration - hydrationLoss));
             }
         }
 

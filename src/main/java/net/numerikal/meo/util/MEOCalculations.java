@@ -31,10 +31,15 @@ public class MEOCalculations {
     }
     public static float THCorrelation (Player player) { // PlayerTemperature - PlayerHydration
         float playerTemperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 37F);
-
-        return 0.000446667f * ((float) Math.pow(playerTemperature - 37, 2))
-                + 0.000993333f * (playerTemperature - 37)
-                + 0.001f;
+        // Hydration drains slowly at rest and somewhat faster during heat stress.
+        float biomeTemperature = player.level().getBiome(player.blockPosition()).value().getBaseTemperature();
+        float extremeBiomeWeight = Math.max(
+                smoothStep(1.5f, 2.0f, biomeTemperature),
+                smoothStep(0.15f, -0.5f, biomeTemperature)
+        );
+        float heatDrain = smoothStep(37.0f, 41.0f, playerTemperature)
+                * extremeBiomeWeight * 0.003f;
+        return 0.00075f + heatDrain;
     }
 
     public static float HuNCorrelation(Player player){ // Hunger - PlayerNutrition
@@ -43,21 +48,24 @@ public class MEOCalculations {
     }
 
     public static float TNCorrelation(Player player) { //PlayerTemperature - PlayerNutrition
-        float temperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 1.0f);
-        return (7f/90000f) * ((float) Math.pow(temperature - 37, 2))
-                - (1f/3000f) * (temperature - 37)
-                + 0.001f;
+        float temperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 37.0f);
+        return 0.001f + Math.min(Math.abs(temperature - 37.0f), 8.0f) * 0.00015f;
+    }
+
+    private static float smoothStep(float edge0, float edge1, float value) {
+        float progress = Math.clamp((value - edge0) / (edge1 - edge0), 0.0f, 1.0f);
+        return progress * progress * (3.0f - 2.0f * progress);
     }
 
     public static float STCorrelation(Player player) { //Season - Temperature
         int seasonId = player.level().getAttachedOrElse(MEOAttachments.SEASON, 0);
 
-        return seasonId == 0 ? 2 : seasonId == 1 ? 7 : seasonId == 2 ? -5 : seasonId == 3 ? -15 : 0;
+        return seasonId == 0 ? 0 : seasonId == 1 ? 2 : seasonId == 2 ? -2 : seasonId == 3 ? -5 : 0;
     }
 
     public static float WTCorrelation (Player player) { //PlayerWetness - PlayerTemperature
         float wetness = player.getAttachedOrElse(MEOAttachments.WETNESS, 0.0F);
-        return -(wetness/5);
+        return -(wetness/10);
     }
 
     public static float WiTCorrelation (Player player) { //Wind - PlayerTemperature

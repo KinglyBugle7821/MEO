@@ -12,26 +12,21 @@ public class PlayerWetness {
             BlockPos pos = player.blockPosition();
 
             float wetness = player.getAttachedOrElse(MEOAttachments.WETNESS, 0F);
-            if (player.isInWater()){
+            if (player.isInWater()) {
                 wetness += 1;
-                player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0, 1));
-            } else if (player.isInShallowWater()){
+            } else if (player.isInShallowWater()) {
                 wetness += 0.5f;
-                player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0, 1));
-            }
-
-            if (level.isRainingAt(pos)){
-                wetness += 1f/30f;
-                player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0, 1));
-            } else if (level.isRainingAt(pos) && level.isThundering()){
-                wetness += 1f/15f;
-                player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0, 1));
+            } else if (level.isRainingAt(pos) && level.isThundering()) {
+                wetness += 1.0f / 15.0f;
+            } else if (level.isRainingAt(pos)) {
+                wetness += 1.0f / 30.0f;
             } else {
                 float biomeTemp = level.getBiome(pos).value().getBaseTemperature();
-
-                wetness -= (1f/80f) * biomeTemp;
-                player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0, 1));
+                float dryingRate = (1.0f / 80.0f) * Math.clamp(0.3f + biomeTemp, 0.1f, 1.5f);
+                wetness -= dryingRate;
             }
+
+            player.setAttached(MEOAttachments.WETNESS, Math.clamp(wetness, 0.0f, 1.0f));
         }
     }
 }

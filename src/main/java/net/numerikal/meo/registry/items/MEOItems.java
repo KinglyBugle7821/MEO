@@ -244,6 +244,7 @@ public class MEOItems {
                 output.accept(MEOItems.TWINE);
                 output.accept(MEOBlocks.ROPE);
                 output.accept(MEOBlocks.THATCH);
+                output.accept(MEOBlocks.THATCH_BEDROLL);
 
                 output.accept(MEOItems.CLAY_CLUMP);
                 output.accept(MEOItems.DIRT_CLUMP);

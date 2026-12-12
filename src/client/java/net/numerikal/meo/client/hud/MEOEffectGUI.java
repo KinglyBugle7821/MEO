@@ -8,6 +8,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Player;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.registry.misc.MEOAttachments;
+import net.numerikal.meo.system.player.temperature.MEOTempMech;
 
 public class MEOEffectGUI {
     private static final Identifier FREEZING_GUI = Identifier.fromNamespaceAndPath(MEO.MOD_ID,"textures/misc/freezing_outline.png");
@@ -24,17 +25,22 @@ public class MEOEffectGUI {
             if (player == null) return;
 
             float playerTemperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 37f);
-            float opacity = Math.max(Math.min(Math.max(playerTemperature-35, -1), 0), Math.min(playerTemperature, 40)-39);
-            float absoluteOpacity = Math.abs(opacity);
+            float coldIntensity = Math.clamp(
+                    (MEOTempMech.FREEZING_THRESHOLD - playerTemperature + 1.0f), 0.0f, 1.0f
+            );
+            float heatIntensity = Math.clamp(
+                    (playerTemperature - MEOTempMech.OVERHEATING_THRESHOLD + 1.0f), 0.0f, 1.0f
+            );
+            float intensity = Math.max(coldIntensity, heatIntensity);
 
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    opacity < 0 ? FREEZING_GUI : opacity > 0 ? OVERHEAT_GUI : NORMAL_GUI,
+                    coldIntensity > 0 ? FREEZING_GUI : heatIntensity > 0 ? OVERHEAT_GUI : NORMAL_GUI,
                     0, 0,
                     0, 0,
                     width, height,
                     width, height,
-                    ARGB.white(absoluteOpacity)
+                    ARGB.white(intensity)
                     );
 
         };

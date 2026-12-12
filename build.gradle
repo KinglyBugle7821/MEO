@@ -64,6 +64,14 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }
 
+tasks.register('temperatureSimulation', JavaExec) {
+	group = 'verification'
+	description = 'Runs the deterministic offline temperature regulation sampler.'
+	dependsOn testClasses
+	classpath = sourceSets.main.runtimeClasspath + sourceSets.test.output
+	mainClass = 'net.numerikal.meo.system.player.temperature.TemperatureSimulation'
+}
+
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
 	// if it is present.
