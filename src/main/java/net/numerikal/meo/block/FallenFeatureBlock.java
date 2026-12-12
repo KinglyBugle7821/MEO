@@ -33,6 +33,9 @@ public class FallenFeatureBlock extends HorizontalDirectionalBlock {
         builder.add(FACING);
     }
 
+    protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
+        return state.isFaceSturdy(level, pos, Direction.UP) && !state.is(Blocks.ICE);
+    }
     @Override
     protected BlockState updateShape(
             final BlockState state,
@@ -48,9 +51,11 @@ public class FallenFeatureBlock extends HorizontalDirectionalBlock {
                 ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
     }
+
     @Override
-    public BlockState getStateForPlacement(final BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
+        BlockPos below = pos.below();
+        return this.mayPlaceOn(level.getBlockState(below), level, below);
     }
     @Override
     protected BlockState rotate(final BlockState state, final Rotation rotation) {
@@ -62,11 +67,6 @@ public class FallenFeatureBlock extends HorizontalDirectionalBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
-    @Override
-    protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
-        BlockPos belowPos = pos.below();
-        return level.getBlockState(belowPos).isFaceSturdy(level, belowPos, Direction.UP);
-    }
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return VOXEL_SHAPE;
