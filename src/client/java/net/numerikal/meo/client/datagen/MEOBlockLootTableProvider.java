@@ -46,6 +46,14 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        dropSelf(MEOBlocks.UNFIRED_CLAY_COOKING_POT);
+        dropSelf(MEOBlocks.UNFIRED_CLAY_JUG);
+        dropSelf(MEOBlocks.UNFIRED_CLAY_BOWL);
+
+        dropSelf(MEOBlocks.DRIED_CLAY_COOKING_POT);
+        dropSelf(MEOBlocks.DRIED_CLAY_JUG);
+        dropSelf(MEOBlocks.DRIED_CLAY_BOWL);
+
         add(MEOBlocks.THATCH, createThatchDrop());
         dropSelf(MEOBlocks.ROPE);
 

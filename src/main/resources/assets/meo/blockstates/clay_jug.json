@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "meo:block/clay_jug",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "meo:block/clay_jug",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "meo:block/clay_jug",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "meo:block/clay_jug"
+    }
+  }
+}

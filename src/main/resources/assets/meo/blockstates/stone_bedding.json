@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "fuel_level=0": {
+      "model": "meo:block/stone_bedding_base"
+    },
+    "fuel_level=1": {
+      "model": "meo:block/stone_bedding_unlit_1"
+    },
+    "fuel_level=2": {
+      "model": "meo:block/stone_bedding_unlit_2"
+    },
+    "fuel_level=3": {
+      "model": "meo:block/stone_bedding_unlit_3"
+    },
+    "fuel_level=4": {
+      "model": "meo:block/stone_bedding_unlit_4"
+    },
+    "fuel_level=5": {
+      "model": "meo:block/stone_bedding_unlit_5"
+    },
+    "fuel_level=6": {
+      "model": "meo:block/stone_bedding_unlit_6"
+    },
+    "fuel_level=7": {
+      "model": "meo:block/stone_bedding_unlit_7"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/cooking_pot",
+  "textures": {
+    "texture": "minecraft:block/terracotta"
+  }
+}

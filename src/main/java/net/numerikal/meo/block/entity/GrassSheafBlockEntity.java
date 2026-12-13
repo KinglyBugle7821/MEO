@@ -18,6 +18,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.numerikal.meo.block.GrassSheafBlock;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.util.MEOMiniHelper;
 import org.jspecify.annotations.Nullable;
 
 public class GrassSheafBlockEntity extends BlockEntity {
@@ -37,7 +38,7 @@ public class GrassSheafBlockEntity extends BlockEntity {
             }
             return;
         }
-        if (isWeatherClear(level, pos)){
+        if (MEOMiniHelper.isWeatherClear(level, pos)){
             be.dryingTime--;
             if (be.dryingTime <= 0 && !state.getValue(GrassSheafBlock.IS_DRY)){
                 BlockState dryState = state.setValue(GrassSheafBlock.IS_DRY, true);
@@ -88,14 +89,8 @@ public class GrassSheafBlockEntity extends BlockEntity {
         return saveWithoutMetadata(registries);
     }
 
-    private static boolean isWeatherClear(Level level, BlockPos pos) {
-        int timeOfDay = (int) (level.getOverworldClockTime() % 24000);
-        boolean isNight = timeOfDay >= 13000 || timeOfDay < 1000;
-        return !level.isRainingAt(pos) && level.getBrightness(LightLayer.SKY, pos) >= 12 && !isNight;
-    }
-
     public static void clientTick(Level level, BlockPos pos, BlockState state, GrassSheafBlockEntity be) {
-        if (isWeatherClear(level, pos)){
+        if (MEOMiniHelper.isWeatherClear(level, pos)){
             RandomSource random = level.getRandom();
             level.addParticle(ParticleTypes.SMOKE,
                     pos.getX() + random.nextDouble(), pos.getY() + 0.5, pos.getZ() + random.nextDouble(),

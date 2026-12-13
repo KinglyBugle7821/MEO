@@ -39,4 +39,6 @@ public class MEOPlayerAnimations {
     public static final Identifier BANDAGE_BODY = MEO.id("bandage_body");
     public static final Identifier BANDAGE_ARMS = MEO.id("bandage_arms");
     public static final Identifier BANDAGE_LEGS = MEO.id("bandage_legs");
+
+    public static final Identifier CLAY_TABLE_SHAPING = MEO.id("clay_table_shaping");
 }

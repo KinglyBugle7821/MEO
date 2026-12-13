@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pottery_type=blank": {
+      "model": "meo:block/clay_table"
+    },
+    "pottery_type=clump": {
+      "model": "meo:block/clay_table_with_clump"
+    }
+  }
+}

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -97,5 +98,10 @@ public class MEOMiniHelper {
             arr[i] = arr[maxIdx];
             arr[maxIdx] = temp;
         }
+    }
+    public static boolean isWeatherClear(Level level, BlockPos pos) {
+        int timeOfDay = (int) (level.getOverworldClockTime() % 24000);
+        boolean isNight = timeOfDay >= 13000 || timeOfDay < 1000;
+        return !level.isRainingAt(pos) && level.getBrightness(LightLayer.SKY, pos) >= 12 && !isNight;
     }
 }

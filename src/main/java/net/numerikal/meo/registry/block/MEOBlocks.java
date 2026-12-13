@@ -17,6 +17,119 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block STONE_BEDDING = registerBlockItem(
+            MEOBlockItemIds.STONE_BEDDING,
+            StoneBeddingBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instabreak()
+                    .sound(SoundType.STONE)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block CLAY_BOWL = registerBlockItem(
+            MEOBlockItemIds.CLAY_BOWL,
+            BowlBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.DECORATED_POT_CRACKED)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block DRIED_CLAY_BOWL = registerBlockItem(
+            MEOBlockItemIds.DRIED_CLAY_BOWL,
+            DriedPotteryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block UNFIRED_CLAY_BOWL = registerBlockItem(
+            MEOBlockItemIds.UNFIRED_CLAY_BOWL,
+            properties -> new UnfiredPotteryBlock(properties, DRIED_CLAY_BOWL),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+                    .randomTicks()
+    );
+    public static final Block CLAY_JUG = registerBlockItem(
+            MEOBlockItemIds.CLAY_JUG,
+            JugBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.DECORATED_POT_CRACKED)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block DRIED_CLAY_JUG = registerBlockItem(
+            MEOBlockItemIds.DRIED_CLAY_JUG,
+            DriedPotteryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block UNFIRED_CLAY_JUG = registerBlockItem(
+            MEOBlockItemIds.UNFIRED_CLAY_JUG,
+            properties -> new UnfiredPotteryBlock(properties, DRIED_CLAY_JUG),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+                    .randomTicks()
+    );
+    public static final Block CLAY_COOKING_POT = registerBlockItem(
+            MEOBlockItemIds.CLAY_COOKING_POT,
+            CookingPotBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.DECORATED_POT_CRACKED)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block DRIED_CLAY_COOKING_POT = registerBlockItem(
+            MEOBlockItemIds.DRIED_CLAY_COOKING_POT,
+            DriedPotteryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block UNFIRED_CLAY_COOKING_POT = registerBlockItem(
+            MEOBlockItemIds.UNFIRED_CLAY_COOKING_POT,
+            properties -> new UnfiredPotteryBlock(properties, DRIED_CLAY_COOKING_POT),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+                    .randomTicks()
+    );
+    public static final Block CLAY_TABLE_BASE = registerBlockItem(
+            MEOBlockItemIds.CLAY_TABLE_BASE,
+            ClayTableBaseBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_RED)
+                    .instabreak()
+                    .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block CLAY_TABLE = registerBlock(
+            MEOBlockIds.CLAY_TABLE,
+            ClayTableBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_RED)
+                    .strength(3.0f, 2f)
+                    .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
     public static final Block THATCH_BEDROLL = registerBlockItem(
             MEOBlockItemIds.THATCH_BEDROLL,
             ThatchBedrollBlock::new,

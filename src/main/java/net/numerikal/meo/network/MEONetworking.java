@@ -5,7 +5,10 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
 import net.numerikal.meo.interaction.InteractionConditions;
 import net.numerikal.meo.registry.items.MEOItems;
@@ -57,6 +60,10 @@ public class MEONetworking {
                 FireStartingPayload.TYPE,
                 FireStartingPayload.CODEC
         );
+        PayloadTypeRegistry.serverboundPlay().register(
+                PlaceBlockPayload.TYPE,
+                PlaceBlockPayload.CODEC
+        );
 
         ServerPlayNetworking.registerGlobalReceiver(
                 KnappingDataPayload.TYPE,
@@ -90,6 +97,25 @@ public class MEONetworking {
                             stump.setChanged();
                         }
                     }
+                })
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                PlaceBlockPayload.TYPE,
+                (payload, context) -> context.server().execute(() -> {
+                    ServerPlayer player = context.player();
+                    boolean canPlace = player.isAlive()
+                            && player.isWithinBlockInteractionRange(payload.pos(), 1.0)
+                            && payload.state().getBlock().builtInRegistryHolder().key().identifier().getNamespace().equals(MEO.MOD_ID);
+                    if (!canPlace) {
+                        // Revert the client's prediction.
+                        player.connection.send(new ClientboundBlockUpdatePacket(
+                                payload.pos(),
+                                player.level().getBlockState(payload.pos())
+                        ));
+                        return;
+                    }
+                    player.level().setBlock(payload.pos(), payload.state(), Block.UPDATE_ALL);
                 })
         );
 

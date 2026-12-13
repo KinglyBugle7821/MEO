@@ -31,6 +31,8 @@ public class MEOBlockEntities {
                     MEOBlocks.CRIMSON_STUMP,
                     MEOBlocks.WARPED_STUMP
                     );
+    public static final BlockEntityType<StoneBeddingBlockEntity> STONE_BEDDING_BLOCK_ENTITY =
+            register("stone_bedding", StoneBeddingBlockEntity::new, MEOBlocks.STONE_BEDDING);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,

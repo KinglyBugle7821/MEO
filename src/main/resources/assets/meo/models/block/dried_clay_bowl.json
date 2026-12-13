@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/bowl",
+  "textures": {
+    "texture": "minecraft:block/white_terracotta"
+  }
+}
