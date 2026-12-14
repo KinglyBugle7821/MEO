@@ -1,11 +1,14 @@
 {
   "type": "meo:stump",
-  "input7": "meo:flint_pick_head",
-  "input8": "meo:twine",
-
-  "input2": "minecraft:stick",
-  "input5": "minecraft:stick",
-
+  "pattern": [
+    "ht",
+    " s"
+  ],
+  "key": {
+    "h": "meo:flint_pick_head",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
   "result": {
     "id": "meo:flint_pick"
   }

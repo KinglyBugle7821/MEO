@@ -18,20 +18,9 @@ public class PlayerFatigue {
         }
 
         if (fatigue >= 0.95f) {
-            MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 40, 1);
-            MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 40, 1);
-            MEOEffectManager.addEffect(player, MobEffects.WEAKNESS, 40, 1);
-        } else if (fatigue >= 0.85f) {
             MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 40, 0);
-            MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 40, 1);
+            MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 40, 0);
             MEOEffectManager.addEffect(player, MobEffects.WEAKNESS, 40, 0);
-
-        } else if (fatigue >= 0.70f) {
-            MEOEffectManager.addEffect(player, MobEffects.SLOWNESS, 40, 0);
-            MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 40, 0);
-
-        } else if (fatigue >= 0.50f) {
-            MEOEffectManager.addEffect(player, MobEffects.MINING_FATIGUE, 40, 0);
         }
         MEOAttachments.keepAttachmentInbound(player, MEOAttachments.FATIGUE, 0f, 0f, 1f);
 

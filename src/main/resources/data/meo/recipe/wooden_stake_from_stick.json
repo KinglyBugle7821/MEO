@@ -1,7 +1,11 @@
 {
   "type": "meo:stump",
-  "input5": "minecraft:stick",
-
+  "pattern": [
+    "s"
+  ],
+  "key": {
+    "s": "minecraft:stick"
+  },
   "result": {
     "id": "meo:wooden_stake"
   }

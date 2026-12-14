@@ -33,6 +33,8 @@ public class MEOBlockEntities {
                     );
     public static final BlockEntityType<StoneBeddingBlockEntity> STONE_BEDDING_BLOCK_ENTITY =
             register("stone_bedding", StoneBeddingBlockEntity::new, MEOBlocks.STONE_BEDDING);
+    public static final BlockEntityType<CookingPotBlockEntity> COOKING_POT_BLOCK_ENTITY =
+            register("cooking_pot", CookingPotBlockEntity::new, MEOBlocks.CLAY_COOKING_POT);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,

@@ -6,127 +6,115 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeBookCategory;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 import net.numerikal.meo.recipes.inputs.StumpRecipeInput;
 import net.numerikal.meo.registry.misc.MEORecipes;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 
 public class StumpRecipe implements Recipe<StumpRecipeInput> {
+    private final ShapedRecipePattern pattern;
     private final ItemStackTemplate result;
-    private final Optional<Ingredient> input1;
-    private final Optional<Ingredient> input2;
-    private final Optional<Ingredient> input3;
-    private final Optional<Ingredient> input4;
-    private final Optional<Ingredient> input5;
-    private final Optional<Ingredient> input6;
-    private final Optional<Ingredient> input7;
-    private final Optional<Ingredient> input8;
-    private final Optional<Ingredient> input9;
 
-    public StumpRecipe(ItemStackTemplate result,
-                       Optional<Ingredient> input1, Optional<Ingredient> input2, Optional<Ingredient> input3,
-                       Optional<Ingredient> input4, Optional<Ingredient> input5, Optional<Ingredient> input6,
-                       Optional<Ingredient> input7, Optional<Ingredient> input8, Optional<Ingredient> input9) {
+    public StumpRecipe(ShapedRecipePattern pattern, ItemStackTemplate result) {
+        this.pattern = pattern;
         this.result = result;
-        this.input1 = input1;
-        this.input2 = input2;
-        this.input3 = input3;
-        this.input4 = input4;
-        this.input5 = input5;
-        this.input6 = input6;
-        this.input7 = input7;
-        this.input8 = input8;
-        this.input9 = input9;
-
     }
 
-    public Optional<Ingredient> getInput1() {
-        return input1;
-    }
-    public Optional<Ingredient> getInput2() {
-        return input2;
-    }
-    public Optional<Ingredient> getInput3() {
-        return input3;
-    }
-    public Optional<Ingredient> getInput4() {
-        return input4;
-    }
-    public Optional<Ingredient> getInput5() {
-        return input5;
-    }
-    public Optional<Ingredient> getInput6() {
-        return input6;
-    }
-    public Optional<Ingredient> getInput7() {
-        return input7;
-    }
-    public Optional<Ingredient> getInput8() {
-        return input8;
-    }
-    public Optional<Ingredient> getInput9() {
-        return input9;
+    public ShapedRecipePattern getPattern() {
+        return pattern;
     }
 
-    public ItemStackTemplate getResult(){
-        return this.result;
+    public ItemStackTemplate getResult() {
+        return result;
     }
 
     @Override
     public boolean matches(StumpRecipeInput input, Level level) {
-        return matches(this.input1, input.input1()) && matches(this.input2, input.input2()) && matches(this.input3, input.input3()) &&
-                matches(this.input4, input.input4()) && matches(this.input5, input.input5()) && matches(this.input6, input.input6()) &&
-                matches(this.input7, input.input7()) && matches(this.input8, input.input8()) && matches(this.input9, input.input9());
-    }
-
-    private static boolean matches(Optional<Ingredient> ingredient, ItemStack stack) {
-        return Ingredient.testOptionalIngredient(ingredient, stack);
+        // The stump stores its slots relative to the player: input1..3 are the
+        // near row and input7..9 are the far row. Feed the grid top-to-bottom
+        // so pattern row 0 lines up with the far row the player sees.
+        CraftingInput craftingInput = CraftingInput.of(3, 3, List.of(
+                input.input7(), input.input8(), input.input9(),
+                input.input4(), input.input5(), input.input6(),
+                input.input1(), input.input2(), input.input3()
+        ));
+        return this.pattern.matches(craftingInput);
     }
 
     @Override
     public ItemStack assemble(StumpRecipeInput input) {
         return this.result.create();
     }
+
+    private Optional<Ingredient> ingredientAt(int row, int column) {
+        if (row < 0 || row >= this.pattern.height() || column < 0 || column >= this.pattern.width()) {
+            return Optional.empty();
+        }
+        return this.pattern.ingredients().get(row * this.pattern.width() + column);
+    }
+
+    public Optional<Ingredient> getInput1() {
+        return ingredientAt(2, 0);
+    }
+
+    public Optional<Ingredient> getInput2() {
+        return ingredientAt(2, 1);
+    }
+
+    public Optional<Ingredient> getInput3() {
+        return ingredientAt(2, 2);
+    }
+
+    public Optional<Ingredient> getInput4() {
+        return ingredientAt(1, 0);
+    }
+
+    public Optional<Ingredient> getInput5() {
+        return ingredientAt(1, 1);
+    }
+
+    public Optional<Ingredient> getInput6() {
+        return ingredientAt(1, 2);
+    }
+
+    public Optional<Ingredient> getInput7() {
+        return ingredientAt(0, 0);
+    }
+
+    public Optional<Ingredient> getInput8() {
+        return ingredientAt(0, 1);
+    }
+
+    public Optional<Ingredient> getInput9() {
+        return ingredientAt(0, 2);
+    }
+
     public static final MapCodec<StumpRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(StumpRecipe::getResult),
-                    Ingredient.CODEC.optionalFieldOf("input1").forGetter(StumpRecipe::getInput1),
-                    Ingredient.CODEC.optionalFieldOf("input2").forGetter(StumpRecipe::getInput2),
-                    Ingredient.CODEC.optionalFieldOf("input3").forGetter(StumpRecipe::getInput3),
-                    Ingredient.CODEC.optionalFieldOf("input4").forGetter(StumpRecipe::getInput4),
-                    Ingredient.CODEC.optionalFieldOf("input5").forGetter(StumpRecipe::getInput5),
-                    Ingredient.CODEC.optionalFieldOf("input6").forGetter(StumpRecipe::getInput6),
-                    Ingredient.CODEC.optionalFieldOf("input7").forGetter(StumpRecipe::getInput7),
-                    Ingredient.CODEC.optionalFieldOf("input8").forGetter(StumpRecipe::getInput8),
-                    Ingredient.CODEC.optionalFieldOf("input9").forGetter(StumpRecipe::getInput9)
+                    ShapedRecipePattern.MAP_CODEC.forGetter(StumpRecipe::getPattern),
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(StumpRecipe::getResult)
             ).apply(instance, StumpRecipe::new)
     );
+
     public static final StreamCodec<RegistryFriendlyByteBuf, StumpRecipe> STREAM_CODEC = StreamCodec.composite(
+            ShapedRecipePattern.STREAM_CODEC,
+            StumpRecipe::getPattern,
             ItemStackTemplate.STREAM_CODEC,
             StumpRecipe::getResult,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput1,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput2,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput3,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput4,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput5,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput6,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput7,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput8,
-            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC,
-            StumpRecipe::getInput9,
             StumpRecipe::new
     );
+
     @Override
     public boolean showNotification() {
         return true;

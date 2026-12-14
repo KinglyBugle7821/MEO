@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "water=false": {
       "model": "meo:block/clay_cooking_pot"
+    },
+    "water=true": {
+      "model": "meo:block/clay_cooking_pot_water"
     }
   }
 }

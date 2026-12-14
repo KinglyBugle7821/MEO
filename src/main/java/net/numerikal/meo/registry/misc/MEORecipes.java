@@ -63,5 +63,15 @@ public class MEORecipes {
             new RecipeType<PotteryFiringRecipe>() { }
     );
 
+    public static final RecipeSerializer<CookingPotRecipe> COOKING_POT_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MEO.id("cooking_pot"),
+            new RecipeSerializer<>(CookingPotRecipe.CODEC, CookingPotRecipe.STREAM_CODEC)
+    );
+    public static final RecipeType<CookingPotRecipe> COOKING_POT_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MEO.id("cooking_pot"),
+            new RecipeType<CookingPotRecipe>() { }
+    );
     public static void initialize(){}
 }

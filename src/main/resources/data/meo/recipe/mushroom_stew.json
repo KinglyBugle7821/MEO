@@ -1,0 +1,13 @@
+{
+  "type": "meo:cooking_pot",
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:bowl"
+  ],
+  "water": true,
+  "cooking_time": 600,
+  "result": {
+    "id": "minecraft:mushroom_stew"
+  }
+}

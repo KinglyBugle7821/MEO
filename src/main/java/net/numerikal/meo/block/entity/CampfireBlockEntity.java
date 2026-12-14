@@ -29,7 +29,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
     public static final int CONTAINER_SIZE = 3;
 
     public static final int START_FIRE_TIME = (int) (20 * 60 * 1.5);
-    public static final int ADD_FIRE_TIME = 20 * 20;
+    public static final int ADD_FIRE_TIME = 20 * 30;
     public static final int MAX_FIRE_TIME = 20 * 60 * 7;
     private static final int SMALL_FIRE_TIME = (int) (20 * 60 * 2.33);
     private static final int MEDIUM_FIRE_TIME = 20 * 60 * 14 / 3;

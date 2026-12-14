@@ -1,11 +1,14 @@
 {
   "type": "meo:stump",
-  "input8": "meo:dried_grass_sheaf",
-  "input4": "meo:dried_grass_sheaf",
-  "input6": "meo:dried_grass_sheaf",
-  "input2": "meo:dried_grass_sheaf",
-  "input5": "meo:twine",
-
+  "pattern": [
+    " g ",
+    "gtg",
+    " g "
+  ],
+  "key": {
+    "g": "meo:dried_grass_sheaf",
+    "t": "meo:twine"
+  },
   "result": {
     "id": "meo:bandage"
   }

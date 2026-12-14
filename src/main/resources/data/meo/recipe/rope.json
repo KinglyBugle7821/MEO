@@ -1,10 +1,13 @@
 {
   "type": "meo:stump",
-  "input8": "meo:twine",
-  "input4": "meo:twine",
-  "input6": "meo:twine",
-  "input2": "meo:twine",
-
+  "pattern": [
+    " t ",
+    "t t",
+    " t "
+  ],
+  "key": {
+    "t": "meo:twine"
+  },
   "result": {
     "id": "meo:rope"
   }
