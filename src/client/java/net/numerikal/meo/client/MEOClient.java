@@ -52,6 +52,10 @@ public class MEOClient implements ClientModInitializer {
 				MEOBlockEntities.COOKING_POT_BLOCK_ENTITY,
 				CookingPotBlockEntityRenderer::new
 		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.JUG_BLOCK_ENTITY,
+				JugBlockEntityRenderer::new
+		);
 
 		HudElementRegistry.attachElementAfter(
 				VanillaHudElements.MISC_OVERLAYS,
