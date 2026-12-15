@@ -4,18 +4,37 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.numerikal.meo.block.entity.BowlBlockEntity;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.util.MEOPotteryHandler;
+import net.numerikal.meo.util.MEOWaterItemHandler;
+import org.jspecify.annotations.Nullable;
 
-public class BowlBlock extends HorizontalDirectionalBlock {
+public class BowlBlock extends BaseEntityBlock {
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
+    public static final BooleanProperty LID = MEOBlockStateProperties.LID;
+
     protected static final VoxelShape SHAPE = Shapes.or(
             Block.box(3, 0, 3, 13, 1, 13),
             Block.box(2, 0, 2, 13, 4, 3),
@@ -26,16 +45,39 @@ public class BowlBlock extends HorizontalDirectionalBlock {
 
     public BowlBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        registerDefaultState(defaultBlockState()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(LID, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, LID);
     }
 
     @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!(level.getBlockEntity(pos) instanceof BowlBlockEntity be)) return InteractionResult.PASS;
+        if (MEOPotteryHandler.canPlaceLid(stack, state))
+            MEOPotteryHandler.placeLid(stack, state, level, pos, player);
+        if (state.getValue(LID)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
+//            MEOWaterItemHandler.playerPickUpWaterFromPottery(state, stack, level, pos, 25);
+//            MEOWaterItemHandler.playerPourWaterToPottery(state, stack, level, pos, 25);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (MEOPotteryHandler.canTakeLid(state))
+            MEOPotteryHandler.takeLid(state, level, pos, player);
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(BowlBlock::new);
     }
     @Override
@@ -51,7 +93,7 @@ public class BowlBlock extends HorizontalDirectionalBlock {
         return this.getBlockSupportShape(state, level, pos);
     }
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-        return state.isFaceSturdy(level, pos, Direction.UP) && !state.is(Blocks.ICE);
+        return state.isFaceSturdy(level, pos, Direction.UP);
     }
     @Override
     protected BlockState updateShape(
@@ -91,5 +133,10 @@ public class BowlBlock extends HorizontalDirectionalBlock {
         return state.rotate(
                 mirror.getRotation(state.getValue(FACING))
         );
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
+        return new BowlBlockEntity(worldPosition, blockState);
     }
 }

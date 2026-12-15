@@ -17,6 +17,7 @@ import net.numerikal.meo.client.network.ClientBlockSync;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.interaction.InteractionConditions;
 import net.numerikal.meo.registry.block.MEOBlocks;
+import org.jspecify.annotations.Nullable;
 
 public class ClientClayShapingInteraction extends ClientInteraction {
     public static final Identifier ID = MEO.id("clay_shaping");
@@ -64,12 +65,16 @@ public class ClientClayShapingInteraction extends ClientInteraction {
 
         BlockState potteryState = client.level.getBlockState(potteryPos);
         BlockState tableState = InteractionConditions.getFrontBlockState(client.level, player);
-        if (tableState.getValue(ClayTableBlock.POTTERY_TYPE) == PotteryTypes.CLUMP){
+        if (tableState.getValue(ClayTableBlock.POTTERY_TYPE) == PotteryTypes.CLUMP) {
             ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_COOKING_POT);
             ClientBlockSync.placeBlockAndSync(tablePos, tableState.setValue(ClayTableBlock.POTTERY_TYPE, PotteryTypes.BLANK));
         } else {
-            if (potteryState.is(MEOBlocks.UNFIRED_CLAY_COOKING_POT)) ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_JUG);
-            else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_JUG)) ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_BOWL);
+            if (potteryState.is(MEOBlocks.UNFIRED_CLAY_COOKING_POT))
+                ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_JUG);
+            else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_JUG))
+                ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_BOWL);
+            else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_BOWL))
+                ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_POTTERY_LID);
             else ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_COOKING_POT);
         }
     }

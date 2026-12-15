@@ -22,11 +22,13 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
         builder(DRIED_POTTERY)
                 .add(MEOBlockItemIds.DRIED_CLAY_COOKING_POT)
                 .add(MEOBlockItemIds.DRIED_CLAY_JUG)
-                .add(MEOBlockItemIds.DRIED_CLAY_BOWL);
+                .add(MEOBlockItemIds.DRIED_CLAY_BOWL)
+                .add(MEOBlockItemIds.DRIED_CLAY_POTTERY_LID);
         builder(UNFIRED_POTTERY)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_COOKING_POT)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_JUG)
-                .add(MEOBlockItemIds.UNFIRED_CLAY_BOWL);
+                .add(MEOBlockItemIds.UNFIRED_CLAY_BOWL)
+                .add(MEOBlockItemIds.UNFIRED_CLAY_POTTERY_LID);
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
                 .add(BlockItemIds.POTENT_SULFUR)

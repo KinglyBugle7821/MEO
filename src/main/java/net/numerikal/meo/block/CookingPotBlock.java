@@ -29,15 +29,18 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.CookingPotBlockEntity;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
-import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.util.MEOPotteryHandler;
+import net.numerikal.meo.util.MEOWaterItemHandler;
 import org.jspecify.annotations.Nullable;
 
 public class CookingPotBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final BooleanProperty WATER = BooleanProperty.create("water");
+    public static final BooleanProperty LID = MEOBlockStateProperties.LID;
+
     protected static final VoxelShape SHAPE = Shapes.or(
             Block.box(2, 0, 2, 14, 1, 14),
             Block.box(2, 1, 3, 3, 11, 14),
@@ -47,12 +50,14 @@ public class CookingPotBlock extends BaseEntityBlock {
     );
     public CookingPotBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(WATER, false));
+        registerDefaultState(defaultBlockState()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(LID, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATER);
+        builder.add(FACING, LID);
     }
 
     @Override
@@ -93,23 +98,27 @@ public class CookingPotBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!(level.getBlockEntity(pos) instanceof CookingPotBlockEntity be)) {
-            return InteractionResult.PASS;
-        }
+        if (!(level.getBlockEntity(pos) instanceof CookingPotBlockEntity be)) return InteractionResult.PASS;
 
-        if (stack.is(MEOItems.WATER_POUCH)) {
-            float waterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
-            if (waterAmount < 50f || state.getValue(WATER)) {
-                return InteractionResult.PASS;
-            }
-            if (!level.isClientSide()) {
-                level.setBlock(pos, state.setValue(WATER, true), Block.UPDATE_ALL);
-                stack.set(MEOComponents.WATER_AMOUNT, waterAmount - 50f);
-            }
+        if (MEOPotteryHandler.canPlaceLid(stack, state))
+            return MEOPotteryHandler.placeLid(stack, state, level, pos, player);
+
+        if (state.getValue(LID)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
+
+
+
+
+
+
+
+
+
+
             return InteractionResult.SUCCESS;
         }
 
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() && !state.getValue(LID)) {
             return pickUpItem(level, pos, player);
         }
 
@@ -118,7 +127,7 @@ public class CookingPotBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide()) {
+        if (!level.isClientSide() && !state.getValue(LID)) {
             be.setItem(slot, stack.copyWithCount(1));
             stack.consume(1, player);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
@@ -128,14 +137,15 @@ public class CookingPotBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        return pickUpItem(level, pos, player);
+        if (MEOPotteryHandler.canTakeLid(state))
+            MEOPotteryHandler.takeLid(state, level, pos, player);
+        return !state.getValue(LID) ? pickUpItem(level, pos, player) : InteractionResult.PASS;
     }
 
     private InteractionResult pickUpItem(Level level, BlockPos pos, Player player) {
         if (!(level.getBlockEntity(pos) instanceof CookingPotBlockEntity be)) {
             return InteractionResult.PASS;
         }
-
         for (int i = be.getContainerSize() - 1; i >= 0; i--) {
             ItemStack stored = be.getItem(i);
             if (stored.isEmpty()) {
@@ -200,9 +210,7 @@ public class CookingPotBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
-        if (level.isClientSide()) {
-            return createTickerHelper(type, MEOBlockEntities.COOKING_POT_BLOCK_ENTITY, CookingPotBlockEntity::clientTick);
-        }
+        if (level.isClientSide()) return createTickerHelper(type, MEOBlockEntities.COOKING_POT_BLOCK_ENTITY, CookingPotBlockEntity::clientTick);
         return createTickerHelper(type, MEOBlockEntities.COOKING_POT_BLOCK_ENTITY, CookingPotBlockEntity::serverTick);
     }
 }

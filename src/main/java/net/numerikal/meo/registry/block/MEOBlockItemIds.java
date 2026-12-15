@@ -8,6 +8,9 @@ import net.numerikal.meo.MEO;
 public class MEOBlockItemIds {
     public static final BlockItemId STONE_BEDDING = create("stone_bedding");
 
+    public static final BlockItemId CLAY_POTTERY_LID = create("clay_pottery_lid");
+    public static final BlockItemId DRIED_CLAY_POTTERY_LID = create("dried_clay_pottery_lid");
+    public static final BlockItemId UNFIRED_CLAY_POTTERY_LID = create("unfired_clay_pottery_lid");
     public static final BlockItemId CLAY_BOWL = create("clay_bowl");
     public static final BlockItemId DRIED_CLAY_BOWL = create("dried_clay_bowl");
     public static final BlockItemId UNFIRED_CLAY_BOWL = create("unfired_clay_bowl");

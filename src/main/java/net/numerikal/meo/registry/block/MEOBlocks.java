@@ -26,7 +26,34 @@ public class MEOBlocks {
                     .sound(SoundType.STONE)
                     .pushReaction(PushReaction.DESTROY)
     );
-
+    public static final Block CLAY_POTTERY_LID = registerBlockItem(
+            MEOBlockItemIds.CLAY_POTTERY_LID,
+            PotteryLidBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.DECORATED_POT_CRACKED)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block DRIED_CLAY_POTTERY_LID = registerBlockItem(
+            MEOBlockItemIds.DRIED_CLAY_POTTERY_LID,
+            DriedPotteryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block UNFIRED_CLAY_POTTERY_LID = registerBlockItem(
+            MEOBlockItemIds.UNFIRED_CLAY_POTTERY_LID,
+            properties -> new UnfiredPotteryBlock(properties, DRIED_CLAY_POTTERY_LID),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+                    .randomTicks()
+    );
     public static final Block CLAY_BOWL = registerBlockItem(
             MEOBlockItemIds.CLAY_BOWL,
             BowlBlock::new,

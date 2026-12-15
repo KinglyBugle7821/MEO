@@ -25,7 +25,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOWaterItemHandler;
 import net.numerikal.meo.util.WaterQuality;
@@ -40,13 +42,9 @@ public class WaterPouchItem extends Item {
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
         if (!stack.has(MEOComponents.WATER_AMOUNT)) return;
 
-        if (stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f) <= 0
-                && stack.getOrDefault(
-                MEOComponents.WATER_QUALITY,
-                WaterQuality.UNKNOWN
-        ) != WaterQuality.UNKNOWN) {
-            stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
+        if (stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f) == 0) {
             stack.set(MEOComponents.IS_BOILED, false);
+            stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
         }
     }
 

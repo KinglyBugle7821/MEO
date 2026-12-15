@@ -41,6 +41,4 @@ replay_*.log
 
 # tools
 
-src/test/
-tools/
 docs/

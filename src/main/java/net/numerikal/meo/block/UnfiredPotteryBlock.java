@@ -65,6 +65,7 @@ public class UnfiredPotteryBlock extends HorizontalDirectionalBlock {
         if (state.is(MEOBlocks.UNFIRED_CLAY_COOKING_POT)) return CookingPotBlock.SHAPE;
         else if (state.is(MEOBlocks.UNFIRED_CLAY_JUG)) return JugBlock.SHAPE;
         else if (state.is(MEOBlocks.UNFIRED_CLAY_BOWL)) return BowlBlock.SHAPE;
+        else if (state.is(MEOBlocks.UNFIRED_CLAY_POTTERY_LID)) return PotteryLidBlock.SHAPE;
         else return DEFAULT_SHAPE;
     }
     @Override

@@ -215,6 +215,8 @@ public class MEOItems {
             .title(Component.translatable("creativeTab.meoCreativeTab"))
             .displayItems((params, output) -> {
                 output.accept(MEOBlocks.CLAY_TABLE_BASE);
+
+
                 output.accept(MEOBlocks.DRIED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.UNFIRED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.CLAY_COOKING_POT);
@@ -224,6 +226,9 @@ public class MEOItems {
                 output.accept(MEOBlocks.DRIED_CLAY_BOWL);
                 output.accept(MEOBlocks.UNFIRED_CLAY_BOWL);
                 output.accept(MEOBlocks.CLAY_BOWL);
+                output.accept(MEOBlocks.DRIED_CLAY_POTTERY_LID);
+                output.accept(MEOBlocks.UNFIRED_CLAY_POTTERY_LID);
+                output.accept(MEOBlocks.CLAY_POTTERY_LID);
 
                 output.accept(MEOBlocks.STONE_BEDDING);
 

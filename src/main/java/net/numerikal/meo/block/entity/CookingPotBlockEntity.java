@@ -21,6 +21,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.numerikal.meo.block.CampfireBlock;
 import net.numerikal.meo.block.CookingPotBlock;
 import net.numerikal.meo.block.property.FireSize;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.recipes.CookingPotRecipe;
 import net.numerikal.meo.recipes.inputs.CookingPotRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -157,7 +158,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         if (level.isClientSide() || level.getServer() == null) return;
 
         boolean canCook = be.canCook(level, pos);
-        boolean hasWater = state.getValue(CookingPotBlock.WATER);
+        boolean hasWater = true; //TODO change whatever this is
         CookingPotRecipeInput input = be.createInput(hasWater);
 
         boolean dirty = false;
@@ -186,8 +187,8 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
                 dirty = true;
                 sync = true;
             }
-
-            be.cookingTime--;
+            if (state.getValue(MEOBlockStateProperties.LID)) be.cookingTime -= 2;
+            else be.cookingTime--;
             dirty = true;
 
             if (be.cookingTime <= 0) {
@@ -304,9 +305,9 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
             return;
         }
         BlockState state = this.getBlockState();
-        if (state.getValue(CookingPotBlock.WATER)) {
-            level.setBlock(pos, state.setValue(CookingPotBlock.WATER, false), Block.UPDATE_ALL);
-        }
+//        if (state.getValue(MEOBlockStateProperties.WATER)) {
+//            level.setBlock(pos, state.setValue(MEOBlockStateProperties.WATER, false), Block.UPDATE_ALL);
+//        }
     }
 
     /**
