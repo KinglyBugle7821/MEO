@@ -34,7 +34,7 @@ import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOPotteryHandler;
-import net.numerikal.meo.util.MEOWaterItemHandler;
+import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
 public class CookingPotBlock extends BaseEntityBlock {
@@ -105,17 +105,49 @@ public class CookingPotBlock extends BaseEntityBlock {
 
         if (state.getValue(LID)) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
+            float stackWaterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
+            boolean stackWaterBoiled = stack.getOrDefault(MEOComponents.IS_BOILED, false);
+            WaterQuality stackWaterQuality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
 
+            //Water taking logic
+            if (stackWaterAmount == 0 || be.waterAmount == CookingPotBlockEntity.MAX_WATER_AMOUNT){
+                int stateNewWaterAmount = (int) Math.max(be.waterAmount - 100, 0f);
+                int takenWaterAmount = Math.clamp(be.waterAmount - stateNewWaterAmount, 0, 100 - (int) stackWaterAmount);
 
+                be.waterAmount -= takenWaterAmount;
+                be.setChanged();
+                stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount + takenWaterAmount);
+                stack.set(MEOComponents.IS_BOILED, be.boiled);
+                stack.set(MEOComponents.WATER_QUALITY, be.waterQuality);
+                return InteractionResult.SUCCESS;
+            }
+            //Water pouring logic
+            if (be.waterAmount < CookingPotBlockEntity.MAX_WATER_AMOUNT) {
+                int stateNewWaterAmount = (int) Math.min(be.waterAmount + stackWaterAmount, CookingPotBlockEntity.MAX_WATER_AMOUNT);
+                int addedWaterAmount = -(be.waterAmount) + stateNewWaterAmount;
 
+                be.boiled = (be.boiled || be.waterAmount == 0)
+                        && stackWaterBoiled;
+                be.waterAmount += addedWaterAmount;
+                be.setChanged();
 
+                if (be.waterQuality == WaterQuality.TOXIC || stackWaterQuality == WaterQuality.TOXIC)
+                    be.waterQuality = WaterQuality.TOXIC;
+                else if (be.waterQuality == WaterQuality.DIRTY || stackWaterQuality == WaterQuality.DIRTY)
+                    be.waterQuality = WaterQuality.DIRTY;
+                else if (be.waterQuality == WaterQuality.MURKY || stackWaterQuality == WaterQuality.MURKY)
+                    be.waterQuality = WaterQuality.MURKY;
+                else if (be.waterQuality == WaterQuality.SALTY || stackWaterQuality == WaterQuality.SALTY)
+                    be.waterQuality = WaterQuality.SALTY;
+                else if (be.waterQuality == WaterQuality.SAFE || stackWaterQuality == WaterQuality.SAFE)
+                    be.waterQuality = WaterQuality.SAFE;
+                else if (be.waterQuality == WaterQuality.UNKNOWN || stackWaterQuality == WaterQuality.UNKNOWN)
+                    be.waterQuality = WaterQuality.UNKNOWN;
+                stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount - addedWaterAmount);
 
-
-
-
-
-
-            return InteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
         }
 
         if (stack.isEmpty() && !state.getValue(LID)) {
@@ -127,14 +159,17 @@ public class CookingPotBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
 
-        if (!level.isClientSide() && !state.getValue(LID)) {
-            be.setItem(slot, stack.copyWithCount(1));
-            stack.consume(1, player);
-            level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
+        if (!state.getValue(LID)) {
+            return putItem(be, stack, level, pos, slot, player);
         }
         return InteractionResult.SUCCESS;
     }
-
+    private InteractionResult putItem(CookingPotBlockEntity be, ItemStack stack, Level level, BlockPos pos, int slot, Player player){
+        be.setItem(slot, stack.copyWithCount(1));
+        stack.consume(1, player);
+        level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
+        return InteractionResult.SUCCESS;
+    }
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (MEOPotteryHandler.canTakeLid(state))

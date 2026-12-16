@@ -1,16 +1,9 @@
 {
   "variants": {
-    "water=false,lid=false": {
+    "lid=false": {
       "model": "meo:block/clay_cooking_pot"
     },
-    "water=true,lid=false": {
-      "model": "meo:block/clay_cooking_pot_water"
-    },
-
-    "water=false,lid=true": {
-      "model": "meo:block/clay_cooking_pot_lid"
-    },
-    "water=true,lid=true": {
+    "lid=true": {
       "model": "meo:block/clay_cooking_pot_lid"
     }
   }

@@ -1,13 +1,18 @@
 package net.numerikal.meo.block;
 
 import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -15,6 +20,8 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -26,9 +33,13 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.BowlBlockEntity;
 import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.network.payload.PlayerAnimationPayload;
+import net.numerikal.meo.recipes.inputs.BowlMixingRecipeInput;
 import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.registry.misc.MEORecipes;
+import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.util.MEOPotteryHandler;
-import net.numerikal.meo.util.MEOWaterItemHandler;
+import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
 public class BowlBlock extends BaseEntityBlock {
@@ -58,22 +69,158 @@ public class BowlBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!(level.getBlockEntity(pos) instanceof BowlBlockEntity be)) return InteractionResult.PASS;
+
         if (MEOPotteryHandler.canPlaceLid(stack, state))
             MEOPotteryHandler.placeLid(stack, state, level, pos, player);
-        if (state.getValue(LID)) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        if (state.getValue(LID))
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
-//            MEOWaterItemHandler.playerPickUpWaterFromPottery(state, stack, level, pos, 25);
-//            MEOWaterItemHandler.playerPourWaterToPottery(state, stack, level, pos, 25);
+            float stackWaterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
+            boolean stackWaterBoiled = stack.getOrDefault(MEOComponents.IS_BOILED, false);
+            WaterQuality stackWaterQuality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
+
+            //Water taking logic
+            if (stackWaterAmount == 0 || be.waterAmount == BowlBlockEntity.MAX_WATER_AMOUNT){
+                int stateNewWaterAmount = (int) Math.max(be.waterAmount - 100, 0f);
+                int takenWaterAmount = Math.clamp(be.waterAmount - stateNewWaterAmount, 0, 100 - (int) stackWaterAmount);
+
+                be.waterAmount -= takenWaterAmount;
+                be.setChanged();
+                stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount + takenWaterAmount);
+                stack.set(MEOComponents.IS_BOILED, be.boiled);
+                stack.set(MEOComponents.WATER_QUALITY, be.waterQuality);
+                return InteractionResult.SUCCESS;
+            }
+            //Water pouring logic
+            if (be.waterAmount < BowlBlockEntity.MAX_WATER_AMOUNT) {
+                int stateNewWaterAmount = (int) Math.min(be.waterAmount + stackWaterAmount, BowlBlockEntity.MAX_WATER_AMOUNT);
+                int addedWaterAmount = -(be.waterAmount) + stateNewWaterAmount;
+
+                be.boiled = (be.boiled || be.waterAmount == 0)
+                        && stackWaterBoiled;
+                be.waterAmount += addedWaterAmount;
+                be.setChanged();
+
+                if (be.waterQuality == WaterQuality.TOXIC || stackWaterQuality == WaterQuality.TOXIC)
+                    be.waterQuality = WaterQuality.TOXIC;
+                else if (be.waterQuality == WaterQuality.DIRTY || stackWaterQuality == WaterQuality.DIRTY)
+                    be.waterQuality = WaterQuality.DIRTY;
+                else if (be.waterQuality == WaterQuality.MURKY || stackWaterQuality == WaterQuality.MURKY)
+                    be.waterQuality = WaterQuality.MURKY;
+                else if (be.waterQuality == WaterQuality.SALTY || stackWaterQuality == WaterQuality.SALTY)
+                    be.waterQuality = WaterQuality.SALTY;
+                else if (be.waterQuality == WaterQuality.SAFE || stackWaterQuality == WaterQuality.SAFE)
+                    be.waterQuality = WaterQuality.SAFE;
+                else if (be.waterQuality == WaterQuality.UNKNOWN || stackWaterQuality == WaterQuality.UNKNOWN)
+                    be.waterQuality = WaterQuality.UNKNOWN;
+                stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount - addedWaterAmount);
+
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
+        }
+
+        if (be.isMixing) return InteractionResult.PASS;
+
+        if (stack.is(Items.STICK)){
+            return craft(level, pos, player, be, stack);
+        }
+        if (stack.isEmpty() && !state.getValue(LID)) {
+            return pickUpItem(level, pos, player);
+        }
+
+        int slot = be.firstEmptySlot();
+        if (slot < 0) {
+            return InteractionResult.PASS;
+        }
+
+        if (!state.getValue(LID)) {
+            return putItem(be, stack, level, pos, slot, player);
+        }
+        return InteractionResult.PASS;
+    }
+
+    private InteractionResult craft(Level level, BlockPos pos, Player player, BowlBlockEntity be, ItemStack stack) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (level.getServer() == null) return InteractionResult.PASS;
+        ItemStack[] beStack = {
+                be.getItem(0), be.getItem(1), be.getItem(2),
+        };
+        BowlMixingRecipeInput input = new BowlMixingRecipeInput(
+                beStack[0], beStack[1], beStack[2], be.waterAmount > 0
+        );
+        var recipe = level.getServer().getRecipeManager()
+                .getRecipeFor(MEORecipes.BOWL_MIXING_RECIPE_TYPE, input, level);
+        if (recipe.isEmpty())
+            return InteractionResult.PASS;
+
+        ItemStack result = recipe.get().value().assemble(input);
+        if (stack.is(Items.STICK)){
+            if (be.isMixing) return InteractionResult.SUCCESS;
+            be.beginMixing((ServerPlayer) player, result);
+            ServerPlayNetworking.send((ServerPlayer) player,
+                    new PlayerAnimationPayload(player.getId(), 20));
+
+            be.setChanged();
+            return InteractionResult.SUCCESS;
+        } else {
+            return InteractionResult.PASS;
+        }
+    }
+
+
+    private InteractionResult putItem(BowlBlockEntity be, ItemStack stack, Level level, BlockPos pos, int slot, Player player){
+        be.setItem(slot, stack.copyWithCount(1));
+        stack.consume(1, player);
+        level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
+        return InteractionResult.SUCCESS;
+    }
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!(level.getBlockEntity(pos) instanceof BowlBlockEntity be)) return InteractionResult.PASS;
+
+        if (be.isMixing) return InteractionResult.PASS;
+
+        if (MEOPotteryHandler.canTakeLid(state))
+            MEOPotteryHandler.takeLid(state, level, pos, player);
+        return !state.getValue(LID) ? pickUpItem(level, pos, player) : InteractionResult.PASS;
+    }
+
+    private InteractionResult pickUpItem(Level level, BlockPos pos, Player player) {
+        if (!(level.getBlockEntity(pos) instanceof BowlBlockEntity be)) {
+            return InteractionResult.PASS;
+        }
+        for (int i = be.getContainerSize() - 1; i >= 0; i--) {
+            ItemStack stored = be.getItem(i);
+            if (stored.isEmpty()) {
+                continue;
+            }
+
+            if (!level.isClientSide()) {
+                ItemStack pickedUp = stored.copy();
+                if (!player.getInventory().add(pickedUp)) {
+                    player.drop(pickedUp, false);
+                }
+                be.setItem(i, ItemStack.EMPTY);
+                level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1f, 1f);
+            }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (MEOPotteryHandler.canTakeLid(state))
-            MEOPotteryHandler.takeLid(state, level, pos, player);
-        return InteractionResult.SUCCESS;
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide() && !player.isCreative()
+                && level.getBlockEntity(pos) instanceof BowlBlockEntity be) {
+            for (int i = 0; i < be.getContainerSize(); i++) {
+                ItemStack stored = be.getItem(i);
+                if (!stored.isEmpty()) {
+                    Block.popResource(level, pos, stored);
+                }
+            }
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -138,5 +285,11 @@ public class BowlBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
         return new BowlBlockEntity(worldPosition, blockState);
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (level.isClientSide()) return null;
+        return createTickerHelper(type, MEOBlockEntities.BOWL_BLOCK_ENTITY, BowlBlockEntity::tick);
     }
 }

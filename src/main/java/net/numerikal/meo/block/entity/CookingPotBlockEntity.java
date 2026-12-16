@@ -28,12 +28,17 @@ import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEORecipes;
 import net.numerikal.meo.util.ImplementedContainer;
+import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
 public class CookingPotBlockEntity extends BlockEntity implements ImplementedContainer {
     public static final int CONTAINER_SIZE = 6;
+    public static final int MAX_WATER_AMOUNT = 100;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
+    public int waterAmount = 0;
+    public boolean boiled = false;
+    public WaterQuality waterQuality = WaterQuality.UNKNOWN;
 
     /** Remaining ticks for a composite meal. Only used while {@link #isCooking} is true. */
     private int cookingTime = 0;
@@ -81,6 +86,9 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         for (int i = 0; i < CONTAINER_SIZE; i++) {
             this.slotCookingTimes[i] = Math.max(0, input.getIntOr("slotCookingTime" + i, 0));
         }
+        waterAmount = input.getIntOr("water_amount", 0);
+        boiled = input.getBooleanOr("boiled", false);
+        waterQuality = WaterQuality.valueOf(input.getStringOr("water_quality", WaterQuality.UNKNOWN.name()));
     }
 
     @Override
@@ -91,6 +99,10 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         for (int i = 0; i < CONTAINER_SIZE; i++) {
             output.putInt("slotCookingTime" + i, this.slotCookingTimes[i]);
         }
+        output.putInt("water_amount", waterAmount);
+        output.putBoolean("boiled", boiled);
+        output.putString("water_quality", waterQuality.name());
+
         super.saveAdditional(output);
     }
 
@@ -158,7 +170,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         if (level.isClientSide() || level.getServer() == null) return;
 
         boolean canCook = be.canCook(level, pos);
-        boolean hasWater = true; //TODO change whatever this is
+        boolean hasWater = be.waterAmount == CookingPotBlockEntity.MAX_WATER_AMOUNT;
         CookingPotRecipeInput input = be.createInput(hasWater);
 
         boolean dirty = false;
@@ -305,9 +317,8 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
             return;
         }
         BlockState state = this.getBlockState();
-//        if (state.getValue(MEOBlockStateProperties.WATER)) {
-//            level.setBlock(pos, state.setValue(MEOBlockStateProperties.WATER, false), Block.UPDATE_ALL);
-//        }
+        if (this.waterAmount > 0)
+            this.waterAmount = 0;
     }
 
     /**
