@@ -69,6 +69,12 @@ public class ClientEasyNetworking {
                         case 16 -> MEOPlayerAnimations.BANDAGE_BODY;
                         case 17 -> MEOPlayerAnimations.BANDAGE_ARMS;
                         case 18 -> MEOPlayerAnimations.BANDAGE_LEGS;
+
+                        case 19 -> MEOPlayerAnimations.CLAY_TABLE_SHAPING;
+
+                        case 20 -> MEOPlayerAnimations.BOWL_MIXING_START;
+                        case 21 -> MEOPlayerAnimations.BOWL_MIXING;
+                        case 22 -> MEOPlayerAnimations.BOWL_MIXING_END;
                         default -> null;
                     };
 

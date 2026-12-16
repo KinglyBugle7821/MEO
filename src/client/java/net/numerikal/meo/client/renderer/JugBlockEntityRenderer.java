@@ -22,8 +22,8 @@ public class JugBlockEntityRenderer implements BlockEntityRenderer<JugBlockEntit
             Identifier.fromNamespaceAndPath("minecraft", "textures/atlas/blocks.png"),
             Identifier.withDefaultNamespace( "block/water_still")
     );
-    private static final float MIN_X = 4.25f / 16, MAX_X = 11.75f / 16;
-    private static final float MIN_Z = 4.25f / 16, MAX_Z = 11.75f / 16;
+    private static final float MIN_X = 4f / 16, MAX_X = 12f / 16;
+    private static final float MIN_Z = 4f / 16, MAX_Z = 12f / 16;
     private static final float BOTTOM = 1.0f / 16, MAX_HEIGHT = 10.5f / 16;
 
     public JugBlockEntityRenderer(BlockEntityRendererProvider.Context context) {}

@@ -73,5 +73,16 @@ public class MEORecipes {
             MEO.id("cooking_pot"),
             new RecipeType<CookingPotRecipe>() { }
     );
+
+    public static final RecipeSerializer<BowlMixingRecipe> BOWL_MIXING_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MEO.id("bowl_mixing"),
+            new RecipeSerializer<>(BowlMixingRecipe.CODEC, BowlMixingRecipe.STREAM_CODEC)
+    );
+    public static final RecipeType<BowlMixingRecipe> BOWL_MIXING_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MEO.id("bowl_mixing"),
+            new RecipeType<BowlMixingRecipe>() { }
+    );
     public static void initialize(){}
 }

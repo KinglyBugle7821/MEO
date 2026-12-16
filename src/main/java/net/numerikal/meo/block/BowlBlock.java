@@ -71,7 +71,7 @@ public class BowlBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof BowlBlockEntity be)) return InteractionResult.PASS;
 
         if (MEOPotteryHandler.canPlaceLid(stack, state))
-            MEOPotteryHandler.placeLid(stack, state, level, pos, player);
+            return MEOPotteryHandler.placeLid(stack, state, level, pos, player);
         if (state.getValue(LID))
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {

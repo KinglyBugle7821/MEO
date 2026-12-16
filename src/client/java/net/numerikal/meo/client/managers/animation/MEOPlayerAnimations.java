@@ -41,4 +41,8 @@ public class MEOPlayerAnimations {
     public static final Identifier BANDAGE_LEGS = MEO.id("bandage_legs");
 
     public static final Identifier CLAY_TABLE_SHAPING = MEO.id("clay_table_shaping");
+
+    public static final Identifier BOWL_MIXING_START = MEO.id("bowl_mixing_start");
+    public static final Identifier BOWL_MIXING = MEO.id("bowl_mixing");
+    public static final Identifier BOWL_MIXING_END = MEO.id("bowl_mixing_stop");
 }

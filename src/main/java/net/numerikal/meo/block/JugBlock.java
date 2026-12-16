@@ -80,9 +80,9 @@ public class JugBlock extends BaseEntityBlock {
             WaterQuality stackWaterQuality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
 
             //Water taking logic
-            if (stackWaterAmount == 0){
+            if (stackWaterAmount == 0 || be.waterAmount == JugBlockEntity.MAX_WATER_AMOUNT){
                 int stateNewWaterAmount = (int) Math.max(be.waterAmount - 100, 0f);
-                int takenWaterAmount = be.waterAmount - stateNewWaterAmount;
+                int takenWaterAmount =  Math.clamp(be.waterAmount - stateNewWaterAmount, 0, 100 - (int) stackWaterAmount);
 
                 be.waterAmount -= takenWaterAmount;
                 be.setChanged();

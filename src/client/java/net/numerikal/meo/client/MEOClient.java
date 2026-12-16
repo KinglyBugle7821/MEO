@@ -56,6 +56,10 @@ public class MEOClient implements ClientModInitializer {
 				MEOBlockEntities.JUG_BLOCK_ENTITY,
 				JugBlockEntityRenderer::new
 		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.BOWL_BLOCK_ENTITY,
+				BowlBlockEntityRenderer::new
+		);
 
 		HudElementRegistry.attachElementAfter(
 				VanillaHudElements.MISC_OVERLAYS,
