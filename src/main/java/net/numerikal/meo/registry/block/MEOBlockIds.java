@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockIds {
+    public static ResourceKey<Block> CLAY_TABLE = create("clay_table");
     public static ResourceKey<Block> CAMPFIRE = create("campfire");
 
     private static ResourceKey<Block> create(String name) {

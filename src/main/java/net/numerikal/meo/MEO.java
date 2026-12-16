@@ -27,11 +27,17 @@ import org.slf4j.LoggerFactory;
 
 public class MEO implements ModInitializer {
 	public static final String MOD_ID = "meo";
-
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
+
+		/*
+		TODO:
+		 1. Add coughing as a side effect of prolonged exposure to cold
+		 2. Prolonged coughing can leaf to fever
+		 3. Fever can be cured with a cure
+		 */
 		MEOComponents.initialize();
 		MEOEffects.initialize();
 		MEOBlockEntities.initialize();

@@ -1,0 +1,11 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 400,
+  "ingredients": [
+    "minecraft:beef"
+  ],
+  "result": {
+    "id": "minecraft:cooked_beef"
+  },
+  "water": true
+}

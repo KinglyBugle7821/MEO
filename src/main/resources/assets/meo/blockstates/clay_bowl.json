@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "water=false,lid=false": {
+      "model": "meo:block/clay_bowl"
+    },
+    "water=false,lid=true": {
+      "model": "meo:block/clay_bowl_lid"
+    },
+
+    "water=true,lid=false": {
+      "model": "meo:block/clay_bowl_water"
+    },
+    "water=true,lid=true": {
+      "model": "meo:block/clay_bowl_lid"
+    }
+  }
+}

@@ -6,6 +6,22 @@ import net.minecraft.world.item.BlockItem;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId STONE_BEDDING = create("stone_bedding");
+
+    public static final BlockItemId CLAY_POTTERY_LID = create("clay_pottery_lid");
+    public static final BlockItemId DRIED_CLAY_POTTERY_LID = create("dried_clay_pottery_lid");
+    public static final BlockItemId UNFIRED_CLAY_POTTERY_LID = create("unfired_clay_pottery_lid");
+    public static final BlockItemId CLAY_BOWL = create("clay_bowl");
+    public static final BlockItemId DRIED_CLAY_BOWL = create("dried_clay_bowl");
+    public static final BlockItemId UNFIRED_CLAY_BOWL = create("unfired_clay_bowl");
+    public static final BlockItemId CLAY_JUG = create("clay_jug");
+    public static final BlockItemId DRIED_CLAY_JUG = create("dried_clay_jug");
+    public static final BlockItemId UNFIRED_CLAY_JUG = create("unfired_clay_jug");
+    public static final BlockItemId CLAY_COOKING_POT = create("clay_cooking_pot");
+    public static final BlockItemId DRIED_CLAY_COOKING_POT = create("dried_clay_cooking_pot");
+    public static final BlockItemId UNFIRED_CLAY_COOKING_POT = create("unfired_clay_cooking_pot");
+    public static final BlockItemId CLAY_TABLE_BASE = create("clay_table_base");
+
     public static final BlockItemId THATCH_BEDROLL = create("thatch_bedroll");
 
     public static final BlockItemId ROPE = create("rope");

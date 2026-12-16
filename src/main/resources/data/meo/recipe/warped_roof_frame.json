@@ -1,15 +1,16 @@
 {
   "type": "meo:stump",
-  "input7": "minecraft:stick",
-
-  "input4": "meo:twine",
-  "input5": "meo:wooden_stake",
-
-  "input1": "meo:warped_wood_chip",
-  "input2": "meo:twine",
-  "input3": "minecraft:stick",
-
-
+  "pattern": [
+    "s  ",
+    "tk ",
+    "cts"
+  ],
+  "key": {
+    "c": "meo:warped_wood_chip",
+    "k": "meo:wooden_stake",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
   "result": {
     "id": "meo:warped_roof_frame"
   }

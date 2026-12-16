@@ -20,6 +20,11 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        builder(MEOTags.DRIED_POTTERY_ITEM)
+                .add(MEOBlockItemIds.DRIED_CLAY_COOKING_POT.item())
+                .add(MEOBlockItemIds.DRIED_CLAY_JUG.item())
+                .add(MEOBlockItemIds.DRIED_CLAY_BOWL.item())
+                .add(MEOBlockItemIds.DRIED_CLAY_POTTERY_LID.item());
         builder(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD)
                 .add(MEOItemIds.LEATHER_STRIP)
                 .add(MEOItemIds.WATER_POUCH);

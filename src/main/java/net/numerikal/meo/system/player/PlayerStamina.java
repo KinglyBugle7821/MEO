@@ -18,7 +18,7 @@ public class PlayerStamina {
             float staminaDecrease = MEOCalculations.NSCorrelation(player) + MEOCalculations.HSCorrelation(player);
             stamina -= staminaDecrease;
             float fatigue = player.getAttachedOrElse(MEOAttachments.FATIGUE, 0f);
-            player.setAttached(MEOAttachments.FATIGUE, Math.min(fatigue + 0.002f, 1));
+            player.setAttached(MEOAttachments.FATIGUE, Math.min(fatigue + 0.0002f, 1));
         }
         else {
             if (player.hasEffect(MEOEffects.FEVER)) stamina += 0.025f;

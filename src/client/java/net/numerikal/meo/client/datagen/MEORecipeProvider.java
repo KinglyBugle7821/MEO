@@ -7,14 +7,22 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.block.Blocks;
+import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.recipes.CookingPotRecipe;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class MEORecipeProvider extends FabricRecipeProvider {
@@ -29,6 +37,11 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
+                shaped(RecipeCategory.MISC, MEOBlocks.STONE_BEDDING, 1)
+                        .pattern("bb")
+                        .define('b', MEOItems.ROCK)
+                        .unlockedBy(getHasName(MEOItems.ROCK), has(MEOItems.ROCK))
+                        .save(output);
                 shaped(RecipeCategory.MISC, MEOBlocks.THATCH_BEDROLL, 1)
                         .pattern("bb")
                         .define('b', MEOBlocks.THATCH)
@@ -97,6 +110,18 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .requires(MEOItems.RED_SAND_CLUMP, 4)
                         .unlockedBy(getHasName(MEOItems.RED_SAND_CLUMP), has(MEOItems.RED_SAND_CLUMP))
                         .save(output);
+
+                // A single-ingredient cooking pot recipe. Recipes like this act as
+                // the per-slot fallback when no composite meal matches.
+                ResourceKey<Recipe<?>> boiledBeefId = ResourceKey.create(Registries.RECIPE, MEO.id("boiled_beef"));
+                CookingPotRecipe boiledBeef = new CookingPotRecipe(
+                        List.of(Ingredient.of(Items.BEEF)),
+                        new ItemStackTemplate(Items.COOKED_BEEF),
+                        Optional.of(true),
+                        20 * 20,
+                        Optional.empty()
+                );
+                output.accept(boiledBeefId, boiledBeef, null);
             }
         };
     }

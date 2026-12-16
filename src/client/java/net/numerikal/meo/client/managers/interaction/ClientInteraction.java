@@ -17,6 +17,10 @@ import java.util.Objects;
  *     <li>A custom start animation ({@link #getStartAnimation()})</li>
  * </ul>
  *
+ * <p>For a short, client-only interaction, use {@link #builder(Identifier)} and register the result in
+ * {@code ClientInteractionRegistry}. Extend this class only when the interaction needs its own state,
+ * a HUD, movement control, or server communication.
+ *
  * <p>Interactions can operate in three modes:
  * <ol>
  *     <li><b>One-shot</b> ({@code isContinuous() == false, durationTicks <= 0}): plays the start animation and runs {@link #onStart} immediately.</li>

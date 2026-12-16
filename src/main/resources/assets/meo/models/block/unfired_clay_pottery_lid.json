@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/pottery_lid",
+  "textures": {
+    "texture": "minecraft:block/clay"
+  }
+}

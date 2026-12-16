@@ -14,9 +14,7 @@ import net.numerikal.meo.client.managers.interaction.ClientInteractionRegistry;
 import net.numerikal.meo.client.keybind.KeyHandler;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.network.ClientEasyNetworking;
-import net.numerikal.meo.client.renderer.CampfireBlockEntityRenderer;
-import net.numerikal.meo.client.renderer.DryingTrayBlockEntityRenderer;
-import net.numerikal.meo.client.renderer.StumpBlockEntityRenderer;
+import net.numerikal.meo.client.renderer.*;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 
 public class MEOClient implements ClientModInitializer {
@@ -45,6 +43,18 @@ public class MEOClient implements ClientModInitializer {
 		BlockEntityRenderers.register(
 				MEOBlockEntities.STUMP_BLOCK_ENTITY,
 				StumpBlockEntityRenderer::new
+		);
+        BlockEntityRenderers.register(
+				MEOBlockEntities.STONE_BEDDING_BLOCK_ENTITY,
+				StoneBeddingBlockEntityRenderer::new
+		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.COOKING_POT_BLOCK_ENTITY,
+				CookingPotBlockEntityRenderer::new
+		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.JUG_BLOCK_ENTITY,
+				JugBlockEntityRenderer::new
 		);
 
 		HudElementRegistry.attachElementAfter(

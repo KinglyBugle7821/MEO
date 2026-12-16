@@ -2,11 +2,14 @@ package net.numerikal.meo.data;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.tags.TagLoader;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.numerikal.meo.MEO;
 
 public class MEOTags {
+    public static final TagKey<Item> DRIED_POTTERY_ITEM = TagKey.create(Registries.ITEM, MEO.id("dried_pottery_item"));
+
     public static final TagKey<Item> FOODS_THAT_SPOIL = TagKey.create(Registries.ITEM, MEO.id("foods_that_spoil"));
 
     public static final TagKey<Item> STUMP_CRAFTING_REQUIRES_SWORD = TagKey.create(Registries.ITEM, MEO.id("stump_craftin_requires_sword"));
@@ -37,6 +40,9 @@ public class MEOTags {
     public static final TagKey<Item> TUNIC = TagKey.create(Registries.ITEM, MEO.id("tunic"));
     public static final TagKey<Item> PANTS = TagKey.create(Registries.ITEM, MEO.id("pants"));
     public static final TagKey<Item> BOOTS = TagKey.create(Registries.ITEM, MEO.id("boots"));
+
+    public static final TagKey<Block> UNFIRED_POTTERY = TagKey.create(Registries.BLOCK, MEO.id("unfired_pottery"));
+    public static final TagKey<Block> DRIED_POTTERY = TagKey.create(Registries.BLOCK, MEO.id("dried_pottery"));
 
     public static final TagKey<Block> FERTILE_SOILS = TagKey.create(Registries.BLOCK, MEO.id("fertile_soils"));
 

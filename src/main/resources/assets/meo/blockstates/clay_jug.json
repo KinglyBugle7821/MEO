@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "facing=north,lid=false": {
+      "model": "meo:block/clay_jug",
+      "y": 180
+    },
+    "facing=east,lid=false": {
+      "model": "meo:block/clay_jug",
+      "y": 270
+    },
+    "facing=south,lid=false": {
+      "model": "meo:block/clay_jug"
+    },
+    "facing=west,lid=false": {
+      "model": "meo:block/clay_jug",
+      "y": 90
+    },
+
+    "facing=north,lid=true": {
+      "model": "meo:block/clay_jug_lid",
+      "y": 180
+    },
+    "facing=east,lid=true": {
+      "model": "meo:block/clay_jug_lid",
+      "y": 270
+    },
+    "facing=south,lid=true": {
+      "model": "meo:block/clay_jug_lid"
+    },
+    "facing=west,lid=true": {
+      "model": "meo:block/clay_jug_lid",
+      "y": 90
+    }
+  }
+}

@@ -11,10 +11,12 @@ af405794192e0a1b317f4f78fc821e237bf5f126 data/meo/advancement/recipes/misc/grave
 2d2a584c2b4cd9cd55127f121f1a94a6e9d8f488 data/meo/advancement/recipes/misc/red_sand.json
 8402c03256bf7e19913ba1e996c52f2abb3dd31f data/meo/advancement/recipes/misc/sand.json
 ea43e388b60ab71e3f1814d8887f16a80027fc48 data/meo/advancement/recipes/misc/stick.json
+e64bfca2e8e11d94238837ab74a6a609f4087b74 data/meo/advancement/recipes/misc/stone_bedding.json
 01671cfb33171c2f8152e680469ecdbd9d411996 data/meo/advancement/recipes/misc/thatch.json
 809442eafc42e159c478eefd25e60272b26827fb data/meo/advancement/recipes/misc/thatch_bedroll.json
 25babd2bda941555044bd8ca5db07f3ac47fff09 data/meo/advancement/recipes/misc/tinder_bundle.json
 cad3149a84d68d70fc5921293107b81ec6a74c0f data/meo/recipe/bandage_with_herbal_poultice.json
+01567c5de8ea18656aa82e3be0e8ffc671c66d9e data/meo/recipe/boiled_beef.json
 2210705c99b1741e2abb2dc56532baeb871df69f data/meo/recipe/campfire_base.json
 d33a2bb9e1efae60d7ae530a3e8b2a26f381c0b4 data/meo/recipe/clay_ball.json
 e4777e8d33483083cdc645d766dc7582a96c0188 data/meo/recipe/clay_lump.json
@@ -26,6 +28,7 @@ e4777e8d33483083cdc645d766dc7582a96c0188 data/meo/recipe/clay_lump.json
 91e193e639ac4dcce7c56f85e4c5e6367721804e data/meo/recipe/red_sand.json
 f0d5bb077afc94b590d6e433c3c15b70b43a46af data/meo/recipe/sand.json
 73df923a896741f2f536dc121890670a2acfd015 data/meo/recipe/stick.json
+7a4d0f24919b9f4e6a5b829675d4b890d5491789 data/meo/recipe/stone_bedding.json
 bcf0371fdf3d9e2af67975e036675eaae5db3f6d data/meo/recipe/thatch.json
 ef109bc785419c3ffed5853a1b1faa495a54364b data/meo/recipe/thatch_bedroll.json
 4bc2878175209c6dbadc545d950237698e81683a data/meo/recipe/tinder_bundle.json

@@ -31,7 +31,14 @@ public class MEOBlockEntities {
                     MEOBlocks.CRIMSON_STUMP,
                     MEOBlocks.WARPED_STUMP
                     );
-
+    public static final BlockEntityType<StoneBeddingBlockEntity> STONE_BEDDING_BLOCK_ENTITY =
+            register("stone_bedding", StoneBeddingBlockEntity::new, MEOBlocks.STONE_BEDDING);
+    public static final BlockEntityType<CookingPotBlockEntity> COOKING_POT_BLOCK_ENTITY =
+            register("cooking_pot", CookingPotBlockEntity::new, MEOBlocks.CLAY_COOKING_POT);
+    public static final BlockEntityType<JugBlockEntity> JUG_BLOCK_ENTITY =
+            register("jug", JugBlockEntity::new, MEOBlocks.CLAY_JUG);
+    public static final BlockEntityType<BowlBlockEntity> BOWL_BLOCK_ENTITY =
+            register("bowl", BowlBlockEntity::new, MEOBlocks.CLAY_BOWL);
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,
             FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,
