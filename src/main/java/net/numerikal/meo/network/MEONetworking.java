@@ -48,6 +48,10 @@ public class MEONetworking {
                 PlayerAnimationPayload.TYPE,
                 PlayerAnimationPayload.CODEC
         );
+        PayloadTypeRegistry.clientboundPlay().register(
+                CoughShakePayload.TYPE,
+                CoughShakePayload.CODEC
+        );
         PayloadTypeRegistry.serverboundPlay().register(
                 PolishingDataPayload.TYPE,
                 PolishingDataPayload.CODEC

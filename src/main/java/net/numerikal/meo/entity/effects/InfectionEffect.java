@@ -19,7 +19,8 @@ public class InfectionEffect extends MobEffect {
     }
     @Override
     public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
-        if (entity.tickCount % (20 * 15) == 0) MEOMiniHelper.hurtServer(entity, MEODamageTypes.INFECTION_DAMAGE, 1.0f * (amplifier + 1));
+        if (entity.tickCount % (20 * 15) == 0)
+            MEOMiniHelper.hurtServer(entity, MEODamageTypes.INFECTION_DAMAGE, 1.0f * (amplifier + 1));
         return super.applyEffectTick(level, entity, amplifier);
     }
 }

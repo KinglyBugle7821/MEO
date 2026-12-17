@@ -22,12 +22,6 @@ public class MEOComponents {
             DataComponentType.<Integer>builder().persistent(Codec.intRange(0, 20 * 10)).networkSynchronized(ByteBufCodecs.INT).build()
     );
 
-    public static final DataComponentType<Float> WATER_AMOUNT = Registry.register(
-            BuiltInRegistries.DATA_COMPONENT_TYPE,
-            MEO.id("water_amount"),
-            DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, 100.0f)).networkSynchronized(ByteBufCodecs.FLOAT).build()
-    );
-
     public static final DataComponentType<Float> SPOIL_TIME= Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MEO.id("spoil_time"),
@@ -38,12 +32,21 @@ public class MEOComponents {
             MEO.id("is_spoiled"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
     );
+    public static final DataComponentType<Float> WATER_AMOUNT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("water_amount"),
+            DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, 100.0f)).networkSynchronized(ByteBufCodecs.FLOAT).build()
+    );
     public static final DataComponentType<Boolean> IS_BOILED = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MEO.id("is_boiled"),
             DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
     );
-
+    public static final DataComponentType<Boolean> IS_SALTY = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("is_salty"),
+            DataComponentType.<Boolean>builder().persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build()
+    );
     public static final DataComponentType<WaterQuality> WATER_QUALITY =
             Registry.register(
                     BuiltInRegistries.DATA_COMPONENT_TYPE,

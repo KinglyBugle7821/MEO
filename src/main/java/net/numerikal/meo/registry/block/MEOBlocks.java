@@ -17,6 +17,17 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block SALT_CRUST = registerBlockItem(
+            MEOBlockItemIds.SALT_CRUST,
+            SaltCrustBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instabreak()
+                    .sound(SoundType.SAND)
+                    .pushReaction(PushReaction.DESTROY)
+                    .noCollision()
+    );
+
     public static final Block STONE_BEDDING = registerBlockItem(
             MEOBlockItemIds.STONE_BEDDING,
             StoneBeddingBlock::new,

@@ -1,0 +1,15 @@
+{
+  "coughing": {
+    "subtitle": "sound.meo.coughing",
+    "sounds": [
+      "meo:coughing1",
+      "meo:coughing2",
+      "meo:coughing3",
+      "meo:coughing4",
+      "meo:coughing5",
+      "meo:coughing6",
+      "meo:coughing7",
+      "meo:coughing8"
+    ]
+  }
+}

@@ -22,6 +22,17 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item ROUGH_SALT = register(
+            MEOItemIds.ROUGH_SALT,
+            Item::new,
+            new Item.Properties()
+    );
+    public static final Item TABLE_SALT = register(
+            MEOItemIds.TABLE_SALT,
+            Item::new,
+            new Item.Properties()
+    );
+
     public static final Item TINDER_BUNDLE = register(
             MEOItemIds.TINDER_BUNDLE,
             TinderBundleItem::new,
@@ -216,7 +227,6 @@ public class MEOItems {
             .displayItems((params, output) -> {
                 output.accept(MEOBlocks.CLAY_TABLE_BASE);
 
-
                 output.accept(MEOBlocks.DRIED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.UNFIRED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.CLAY_COOKING_POT);
@@ -231,6 +241,10 @@ public class MEOItems {
                 output.accept(MEOBlocks.CLAY_POTTERY_LID);
 
                 output.accept(MEOBlocks.STONE_BEDDING);
+
+                output.accept(MEOBlocks.SALT_CRUST);
+                output.accept(MEOItems.TABLE_SALT);
+                output.accept(MEOItems.ROUGH_SALT);
 
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);

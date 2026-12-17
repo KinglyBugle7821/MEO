@@ -8,9 +8,14 @@ import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.managers.animation.PlayerAnimationManager;
 import net.numerikal.meo.network.payload.*;
+import net.numerikal.meo.client.renderer.CoughCameraShake;
 
 public class ClientEasyNetworking {
     public ClientEasyNetworking(){
+        ClientPlayNetworking.registerGlobalReceiver(
+                CoughShakePayload.TYPE,
+                (payload, context) -> context.client().execute(CoughCameraShake::start)
+        );
         ClientPlayNetworking.registerGlobalReceiver(
                 WindDataPayload.TYPE,
                 (payload, context) -> context.client().execute(() ->

@@ -2,18 +2,18 @@
   "variants": {
     "facing=north": {
       "model": "meo:block/dried_clay_jug",
-      "y": 90
+      "y": 180
     },
     "facing=east": {
       "model": "meo:block/dried_clay_jug",
-      "y": 180
-    },
-    "facing=south": {
-      "model": "meo:block/dried_clay_jug",
       "y": 270
     },
-    "facing=west": {
+    "facing=south": {
       "model": "meo:block/dried_clay_jug"
+    },
+    "facing=west": {
+      "model": "meo:block/dried_clay_jug",
+      "y": 90
     }
   }
 }

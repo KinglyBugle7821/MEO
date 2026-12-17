@@ -40,6 +40,7 @@ public class BowlBlockEntity extends BlockEntity implements ImplementedContainer
 
     public int waterAmount = 0;
     public boolean boiled = false;
+    public boolean salty = false;
     public WaterQuality waterQuality = WaterQuality.UNKNOWN;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
@@ -115,6 +116,7 @@ public class BowlBlockEntity extends BlockEntity implements ImplementedContainer
 
         waterAmount = input.getIntOr("water_amount", 0);
         boiled = input.getBooleanOr("boiled", false);
+        salty = input.getBooleanOr("salty", false);
         waterQuality = WaterQuality.valueOf(input.getStringOr("water_quality", WaterQuality.UNKNOWN.name()));
     }
 
@@ -123,6 +125,7 @@ public class BowlBlockEntity extends BlockEntity implements ImplementedContainer
         ContainerHelper.saveAllItems(output, this.items);
         output.putInt("water_amount", waterAmount);
         output.putBoolean("boiled", boiled);
+        output.putBoolean("salty", salty);
         output.putString("water_quality", waterQuality.name());
 
         super.saveAdditional(output);

@@ -46,13 +46,14 @@ public class MEOEffectManager {
     public static void addWaterQualityDebuff(ItemStack waterStack, Player player){
         WaterQuality waterQuality = waterStack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
         boolean isBoiled = waterStack.getOrDefault(MEOComponents.IS_BOILED, false);
-
+        boolean isSalty = waterStack.getOrDefault(MEOComponents.IS_SALTY, false);
+        if (isSalty)
+            addEffectWithProbability(player, MEOEffects.DEHYDRATION, 20 * 10, 0, 0.7f);
         float boiledModifier = isBoiled ? 0.05f : 1f;
         switch (waterQuality) {
             case MURKY -> addEffectWithProbability(player, MEOEffects.INFECTION, 20 * 60 * 2, 0, 0.2f * boiledModifier);
             case DIRTY -> addEffectWithProbability(player, MEOEffects.INFECTION, 20 * 60 * 2, 0, 0.45f * boiledModifier);
             case TOXIC -> addEffectWithProbability(player, MobEffects.POISON, 20 * 15, 0,0.8f);
-            case SALTY -> addEffectWithProbability(player, MEOEffects.DEHYDRATION, 20 * 10, 0, 0.7f);
             default -> {}
         }
     }

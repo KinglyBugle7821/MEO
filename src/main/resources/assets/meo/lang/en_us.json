@@ -1,4 +1,8 @@
 {
+  "item.meo.rough_salt": "Rough Salt",
+  "item.meo.table_salt": "Table Salt",
+
+  "block.meo.salt_crust": "Salt Crust",
   "block.meo.stone_bedding": "Stone Bedding",
 
   "block.meo.clay_pottery_lid": "Clay Pottery Lid",
@@ -224,10 +228,13 @@
   "block.meo.warped_wall_frame": "Warped Wall Frame",
   "block.meo.crimson_wall_frame": "Crimson Wall Frame",
 
-  "attribute.numericalk.meo.player_temperature_attribute": "Player Temperature Attribute",
   "effect.meo.freezing": "Freezing",
   "effect.meo.overheating": "Overheating",
   "effect.meo.bleeding": "Bleeding",
+  "effect.meo.coughing": "Coughing",
+  "effect.meo.dehydration": "Dehydration",
+  "effect.meo.fever": "Fever",
+  "effect.meo.infection": "Infection",
 
   "key.category.meo.meo_category": "MEO Category",
   "key.meo.open_injury": "Open Injury",
@@ -241,6 +248,8 @@
   "death.attack.malnutrition": "%1$s lacked nutrition",
   "death.attack.dehydration": "%1$s lacked water",
   "death.attack.infection": "%1$s died of infection",
+
+  "sound.meo.coughing": "Player Coughing",
 
   "menu.meo.knapping": "Knapping",
   "menu.meo.grilling": "Grilling",

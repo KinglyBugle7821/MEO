@@ -165,16 +165,17 @@ public class MEOWaterItemHandler {
     public static void playerDrink(ItemStack waterStack, Player player){
         float hydration = player.getAttachedOrElse(MEOAttachments.HYDRATION, 1f);
         float waterAmount = waterStack.getOrDefault(MEOComponents.WATER_AMOUNT, 0.0f);
+        boolean isSalty = waterStack.getOrDefault(MEOComponents.IS_SALTY, false);
         WaterQuality waterQuality = waterStack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
-
         float hydrationGain = Math.min(1.0f - hydration, waterAmount / 100.0f);
 
+        if (isSalty)
+            hydrationGain *= 0.3f;
         hydration +=
                 waterQuality == WaterQuality.SAFE ? hydrationGain :
                         waterQuality == WaterQuality.MURKY ? hydrationGain * 0.85f :
                                 waterQuality == WaterQuality.DIRTY ? hydrationGain * 0.7f :
-                                        waterQuality == WaterQuality.TOXIC ? hydrationGain * 0.5f :
-                                                waterQuality == WaterQuality.SALTY ? hydrationGain * 0.3f : 0.75f;
+                                        waterQuality == WaterQuality.TOXIC ? hydrationGain * 0.5f : 0.75f;
         waterAmount -= hydrationGain * 100.0f;
 
         hydration = Math.clamp(hydration, 0.0f, 1.0f);

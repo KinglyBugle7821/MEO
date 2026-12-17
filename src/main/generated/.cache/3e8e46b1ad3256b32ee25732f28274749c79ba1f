@@ -173,6 +173,7 @@ ed318953dec044fd13ff2613f9d4cef1b9b1d6dc assets/meo/items/pale_oak_stump.json
 e5eaaca5680d7036a11a2e1271622ac53b05e537 assets/meo/items/reed.json
 0a511b0aa3ea59c316f7fb487b45011b7e2b35df assets/meo/items/reed_bundle.json
 f54ebe7b82bb0fc5c13006132dcc18335098df49 assets/meo/items/rock.json
+18b572b07af93ebcc5a89acabd00753e51f2a1c6 assets/meo/items/rough_salt.json
 6f24d1780334845b81af4afbb3f45add82b9d1d4 assets/meo/items/sand_clump.json
 855ae7fb989213e8286e8aac9ed67e97a2eb5a29 assets/meo/items/sandstone_chunk.json
 8b09fc3a7be784900ad951973331a0c06ba26fd2 assets/meo/items/soul_clump.json
@@ -193,6 +194,7 @@ c583caca503613976df09b1d33f264aad83ac33f assets/meo/items/steel_shovel.json
 bde47fcec0968bdf87b697a9c3bb80b96a173c9f assets/meo/items/steel_spear.json
 07c5bb3526abaea36cbac004ae97a2100f46f275 assets/meo/items/steel_sword.json
 08635a5fb43995fc169f47b18abadc6c718b7e16 assets/meo/items/sulfur_chunk.json
+d4c151f3651e5d72e519cc93d3971c5e46f7c364 assets/meo/items/table_salt.json
 e2f1d7eef03a1a23e413cfff68571fb18c8798c0 assets/meo/items/tall_reed.json
 0ff3ee23435b6c2e90e084c8aea52684356a0888 assets/meo/items/tinder_bundle.json
 5bc3b5271b8c096ab52a870412b97b2ecbbaa75a assets/meo/items/tuff_chunk.json
@@ -471,6 +473,7 @@ d09c19e966f184c7468644090045f806aaf9f200 assets/meo/models/item/oak_wood_chip.js
 de934950943dc0963bd5d54341d6456b6ba6fc7a assets/meo/models/item/reed.json
 ae343953e6aabb04c707fd7461324611c1fb3662 assets/meo/models/item/reed_bundle.json
 8ac4af21bfbf4127fd9ab7adb217859dc97cc5a1 assets/meo/models/item/rock.json
+0af8ac037b415e25b1e5b338b9267cb832e12409 assets/meo/models/item/rough_salt.json
 e96b2011d5e05fef75589b6eca475e42f06d90e9 assets/meo/models/item/sand_clump.json
 fce6a6c5282407edf97c981808c7c4afe2d76c35 assets/meo/models/item/sandstone_chunk.json
 a86241f227878ff5ba14ca54f918a57983196b1c assets/meo/models/item/soul_clump.json
@@ -489,6 +492,7 @@ fc33a8d258516791c13e3ec3d661f95e39fc7b97 assets/meo/models/item/steel_boots.json
 6656ae5bab27e638eef461ce1d9359ec60c8f831 assets/meo/models/item/steel_spear_in_hand.json
 20617353d64194255c05b751e3b7a7b6183ae4a0 assets/meo/models/item/steel_sword.json
 5f363c385d4c98c8d6e5d28e9128deea6ee939e9 assets/meo/models/item/sulfur_chunk.json
+cdf04255220492075d70b95bccebee70971075fe assets/meo/models/item/table_salt.json
 83b48a4aae75c16a184b37b9557403e98a33259a assets/meo/models/item/tall_reed.json
 4962a1e23b80188d7b789a818cda971f89ec614d assets/meo/models/item/tinder_bundle.json
 b2f44871c6b5b216ef290ee3dc36c72a85071700 assets/meo/models/item/tuff_chunk.json

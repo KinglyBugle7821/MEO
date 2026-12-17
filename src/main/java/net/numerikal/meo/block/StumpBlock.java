@@ -63,7 +63,8 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
                     return InteractionResult.PASS;
                 } else {
                     int slot = hitSlot.getAsInt();
-                    if (be.getItem(slot).isEmpty()) addItem(level, pos, player, be, stack, slot);
+                    if (be.getItem(slot).isEmpty() || be.getItem(slot).is(stack.getItem()))
+                        addItem(level, pos, player, be, stack, slot);
                     return InteractionResult.SUCCESS;
                 }
             }
@@ -167,7 +168,17 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
     private void addItem(Level level, BlockPos pos, Player player, StumpBlockEntity be, ItemStack stack, int slot) {
         player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         SoundEvent soundEvent = SoundEvents.ITEM_FRAME_ADD_ITEM;
-        be.setItem(slot, stack.consumeAndReturn(1, player));
+        ItemStack slotStack = be.getItem(slot);
+        if (slotStack.isEmpty()) {
+            be.setItem(slot, stack.consumeAndReturn(1, player));
+        } else if (slotStack.is(stack.getItem()) && slotStack.getCount() < slotStack.getMaxStackSize()) {
+            slotStack.grow(1);
+            if (!player.isCreative())
+                stack.shrink(1);
+            be.setChanged();
+        } else {
+            return;
+        }
         level.playSound(null, pos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
     private void removeItem(Level level, BlockPos pos, Player player, StumpBlockEntity be, int slot){

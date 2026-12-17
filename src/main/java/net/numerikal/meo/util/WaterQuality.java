@@ -5,6 +5,5 @@ public enum WaterQuality {
     MURKY,
     DIRTY,
     TOXIC,
-    SALTY,
     UNKNOWN
 }

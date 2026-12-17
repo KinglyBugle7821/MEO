@@ -11,10 +11,7 @@ import net.numerikal.meo.network.MEONetworking;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
-import net.numerikal.meo.registry.misc.MEOAttachments;
-import net.numerikal.meo.registry.misc.MEOComponents;
-import net.numerikal.meo.registry.misc.MEOEffects;
-import net.numerikal.meo.registry.misc.MEORecipes;
+import net.numerikal.meo.registry.misc.*;
 import net.numerikal.meo.system.player.*;
 import net.numerikal.meo.system.player.temperature.PlayerTemperature;
 import net.numerikal.meo.system.world.WorldSeasons;
@@ -31,7 +28,6 @@ public class MEO implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-
 		MEOComponents.initialize();
 		MEOEffects.initialize();
 		MEOBlockEntities.initialize();
@@ -51,6 +47,7 @@ public class MEO implements ModInitializer {
 		PlayerInjury.initialize();
 
 		MEOWindCommand.register();
+		MEOSounds.initialize();
 
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (WorldSeasons.serverTick(level)) {

@@ -1,6 +1,7 @@
 package net.numerikal.meo.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -15,6 +16,7 @@ import net.numerikal.meo.client.keybind.KeyHandler;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.network.ClientEasyNetworking;
 import net.numerikal.meo.client.renderer.*;
+import net.numerikal.meo.client.renderer.CoughCameraShake;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 
 public class MEOClient implements ClientModInitializer {
@@ -29,6 +31,7 @@ public class MEOClient implements ClientModInitializer {
 
 		ClientInteractionRegistry.register();
 		KeyHandler.register();
+		ClientTickEvents.END_CLIENT_TICK.register(client -> CoughCameraShake.tick());
 		PlayerAnimationRegistry.register();
 		new MEOTooltipEvent();
 

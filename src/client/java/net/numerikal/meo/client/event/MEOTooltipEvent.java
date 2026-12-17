@@ -22,6 +22,7 @@ public class MEOTooltipEvent {
             Float spoilTime = stack.get(MEOComponents.SPOIL_TIME);
             Boolean isSpoiled = stack.get(MEOComponents.IS_SPOILED);
             Boolean isBoiled = stack.get(MEOComponents.IS_BOILED);
+            Boolean isSalty = stack.get(MEOComponents.IS_SALTY);
 
             Boolean isLit = stack.get(MEOComponents.LIT);
             Integer fireTime = stack.get(MEOComponents.FIRE_TIME);
@@ -31,19 +32,20 @@ public class MEOTooltipEvent {
                 tooltip.add(Component.translatable("item.meo.tinder_bundle.fire_time", Math.round(fireTime / 20d)).withStyle(ChatFormatting.GRAY));
             }
 
-            if (waterAmount != null && waterQuality != null && isBoiled != null) {
+            if (waterAmount != null && waterQuality != null && isBoiled != null && isSalty != null) {
                 String waterQualityText =
                         waterQuality == WaterQuality.SAFE ? "Safe" :
                                 waterQuality == WaterQuality.MURKY ? "Murky" :
                                         waterQuality == WaterQuality.DIRTY ? "Dirty" :
                                                 waterQuality == WaterQuality.TOXIC ? "Toxic" :
-                                                        waterQuality == WaterQuality.SALTY ? "Salty" :
-                                                                waterQuality == WaterQuality.UNKNOWN ? "-" : "Unknown";
+                                                        waterQuality == WaterQuality.UNKNOWN ? "-" : "Unknown";
                 String isBoiledText = isBoiled ? "Boiled" : "Not Boiled";
+                String isSaltyText = isSalty ? "Salty" : "Not Salty";
 
                 tooltip.add(Component.translatable("item.meo.water_pouch.amount_info", Math.ceil(waterAmount)).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.translatable("item.meo.water_pouch.quality_info", waterQualityText).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.literal(isBoiledText).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.literal(isSaltyText).withStyle(ChatFormatting.GRAY));
             }
             if (spoilTime != null && isSpoiled != null){
                 int days = (int) Math.floor(spoilTime/4);

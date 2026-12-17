@@ -107,6 +107,7 @@ public class CookingPotBlock extends BaseEntityBlock {
         if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
             float stackWaterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
             boolean stackWaterBoiled = stack.getOrDefault(MEOComponents.IS_BOILED, false);
+            boolean stackWaterSalty = stack.getOrDefault(MEOComponents.IS_SALTY, false);
             WaterQuality stackWaterQuality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
 
             //Water taking logic
@@ -118,6 +119,7 @@ public class CookingPotBlock extends BaseEntityBlock {
                 be.setChanged();
                 stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount + takenWaterAmount);
                 stack.set(MEOComponents.IS_BOILED, be.boiled);
+                stack.set(MEOComponents.IS_SALTY, be.salty);
                 stack.set(MEOComponents.WATER_QUALITY, be.waterQuality);
                 return InteractionResult.SUCCESS;
             }
@@ -128,6 +130,8 @@ public class CookingPotBlock extends BaseEntityBlock {
 
                 be.boiled = (be.boiled || be.waterAmount == 0)
                         && stackWaterBoiled;
+                be.salty = (be.salty || be.waterAmount == 0)
+                        && stackWaterSalty;
                 be.waterAmount += addedWaterAmount;
                 be.setChanged();
 
@@ -137,8 +141,6 @@ public class CookingPotBlock extends BaseEntityBlock {
                     be.waterQuality = WaterQuality.DIRTY;
                 else if (be.waterQuality == WaterQuality.MURKY || stackWaterQuality == WaterQuality.MURKY)
                     be.waterQuality = WaterQuality.MURKY;
-                else if (be.waterQuality == WaterQuality.SALTY || stackWaterQuality == WaterQuality.SALTY)
-                    be.waterQuality = WaterQuality.SALTY;
                 else if (be.waterQuality == WaterQuality.SAFE || stackWaterQuality == WaterQuality.SAFE)
                     be.waterQuality = WaterQuality.SAFE;
                 else if (be.waterQuality == WaterQuality.UNKNOWN || stackWaterQuality == WaterQuality.UNKNOWN)

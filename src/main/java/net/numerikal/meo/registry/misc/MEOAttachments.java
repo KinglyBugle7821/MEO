@@ -234,6 +234,14 @@ public class MEOAttachments {
                             )
             );
 
+    public static final AttachmentType<Integer> COLD_EXPOSURE_TICK =
+            AttachmentRegistry.create(
+                    MEO.id("cold_exposure_tick"),
+                    builder -> builder
+                            .initializer(() -> 0)
+                            .persistent(Codec.INT)
+            );
+
     public static final AttachmentType<Float> WETNESS =
             AttachmentRegistry.create(
                     MEO.id("wetness"),

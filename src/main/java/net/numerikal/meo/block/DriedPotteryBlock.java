@@ -40,10 +40,21 @@ public class DriedPotteryBlock extends HorizontalDirectionalBlock {
     }
     @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
-        if (state.is(MEOBlocks.DRIED_CLAY_COOKING_POT)) return CookingPotBlock.SHAPE;
-        else if (state.is(MEOBlocks.DRIED_CLAY_JUG)) return JugBlock.SHAPE;
-        else if (state.is(MEOBlocks.DRIED_CLAY_BOWL)) return BowlBlock.SHAPE;
+        if (state.is(MEOBlocks.DRIED_CLAY_COOKING_POT)) return turkishKebab(state, CookingPotBlock.SHAPE);
+        else if (state.is(MEOBlocks.DRIED_CLAY_JUG)) return turkishKebab(state, JugBlock.SHAPE);
+        else if (state.is(MEOBlocks.DRIED_CLAY_BOWL)) return turkishKebab(state, BowlBlock.SHAPE);
+        else if (state.is(MEOBlocks.DRIED_CLAY_POTTERY_LID)) return turkishKebab(state, PotteryLidBlock.SHAPE);
         else return DEFAULT_SHAPE;
+    }
+    public VoxelShape turkishKebab(BlockState state, VoxelShape SHAPE){
+        Direction direction = state.getValue(FACING);
+
+        return switch (direction){
+            case EAST -> Shapes.rotate(SHAPE, Rotation.COUNTERCLOCKWISE_90.rotation());
+            case NORTH -> Shapes.rotate(SHAPE, Rotation.CLOCKWISE_180.rotation());
+            case WEST -> Shapes.rotate(SHAPE, Rotation.CLOCKWISE_90.rotation());
+            default -> SHAPE;
+        };
     }
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

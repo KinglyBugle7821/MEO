@@ -5,8 +5,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
@@ -19,7 +23,7 @@ import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.util.MEOMiniHelper;
 
 public class UnfiredPotteryBlock extends HorizontalDirectionalBlock {
-    private int dryingTime = 4;
+    private int dryingTime = 3;
     private static final VoxelShape DEFAULT_SHAPE = Shapes.or(
             Block.box(2, 0, 2, 14, 1, 14),
             Block.box(2, 1, 3, 3, 11, 14),
@@ -45,7 +49,7 @@ public class UnfiredPotteryBlock extends HorizontalDirectionalBlock {
             dryingTime--;
             if (dryingTime <= 0) {
                 level.setBlock(pos, driedBlock.defaultBlockState().setValue(FACING, state.getValue(FACING)), Block.UPDATE_ALL);
-                dryingTime = 4;
+                dryingTime = 3;
             }
         }
     }
@@ -61,12 +65,30 @@ public class UnfiredPotteryBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    public void stepOn(Level level, BlockPos pos, BlockState onState, Entity entity) {
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        ItemEntity clayItemEntity =
+                new ItemEntity(level, pos.getX(), pos.getY(), pos.getZ(), Items.CLAY_BALL.getDefaultInstance());
+        level.addFreshEntity(clayItemEntity);
+    }
+
+    @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
-        if (state.is(MEOBlocks.UNFIRED_CLAY_COOKING_POT)) return CookingPotBlock.SHAPE;
-        else if (state.is(MEOBlocks.UNFIRED_CLAY_JUG)) return JugBlock.SHAPE;
-        else if (state.is(MEOBlocks.UNFIRED_CLAY_BOWL)) return BowlBlock.SHAPE;
-        else if (state.is(MEOBlocks.UNFIRED_CLAY_POTTERY_LID)) return PotteryLidBlock.SHAPE;
+        if (state.is(MEOBlocks.UNFIRED_CLAY_COOKING_POT)) return turkishKebab(state, CookingPotBlock.SHAPE);
+        else if (state.is(MEOBlocks.UNFIRED_CLAY_JUG)) return turkishKebab(state, JugBlock.SHAPE);
+        else if (state.is(MEOBlocks.UNFIRED_CLAY_BOWL)) return turkishKebab(state, BowlBlock.SHAPE);
+        else if (state.is(MEOBlocks.UNFIRED_CLAY_POTTERY_LID)) return turkishKebab(state, PotteryLidBlock.SHAPE);
         else return DEFAULT_SHAPE;
+    }
+    public VoxelShape turkishKebab(BlockState state, VoxelShape SHAPE){
+        Direction direction = state.getValue(FACING);
+
+        return switch (direction){
+            case EAST -> Shapes.rotate(SHAPE, Rotation.COUNTERCLOCKWISE_90.rotation());
+            case NORTH -> Shapes.rotate(SHAPE, Rotation.CLOCKWISE_180.rotation());
+            case WEST -> Shapes.rotate(SHAPE, Rotation.CLOCKWISE_90.rotation());
+            default -> SHAPE;
+        };
     }
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

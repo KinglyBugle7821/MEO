@@ -38,6 +38,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     public int waterAmount = 0;
     public boolean boiled = false;
+    public boolean salty = false;
     public WaterQuality waterQuality = WaterQuality.UNKNOWN;
 
     /** Remaining ticks for a composite meal. Only used while {@link #isCooking} is true. */
@@ -88,6 +89,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         }
         waterAmount = input.getIntOr("water_amount", 0);
         boiled = input.getBooleanOr("boiled", false);
+        salty = input.getBooleanOr("salty", false);
         waterQuality = WaterQuality.valueOf(input.getStringOr("water_quality", WaterQuality.UNKNOWN.name()));
     }
 
@@ -101,6 +103,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         }
         output.putInt("water_amount", waterAmount);
         output.putBoolean("boiled", boiled);
+        output.putBoolean("salty", salty);
         output.putString("water_quality", waterQuality.name());
 
         super.saveAdditional(output);
@@ -409,7 +412,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         int count = 1 + level.getRandom().nextInt(2);
 
         for (int i = 0; i < count; i++) {
-            level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y, z, 0.0, 0.02, 0.0);
+            level.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, x, y, z, 0.0, 0.08, 0.0);
         }
     }
 }

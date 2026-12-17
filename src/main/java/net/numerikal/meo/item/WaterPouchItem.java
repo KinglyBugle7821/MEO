@@ -44,6 +44,7 @@ public class WaterPouchItem extends Item {
 
         if (stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f) == 0) {
             stack.set(MEOComponents.IS_BOILED, false);
+            stack.set(MEOComponents.IS_SALTY, false);
             stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
         }
     }
@@ -83,20 +84,19 @@ public class WaterPouchItem extends Item {
                                 toxic ? WaterQuality.TOXIC :
                                         dirty ? WaterQuality.DIRTY :
                                                 murky ? WaterQuality.MURKY :
-                                                        salty ? WaterQuality.SALTY :
-                                                                WaterQuality.SAFE);
+                                                        WaterQuality.SAFE);
                         case MURKY -> stack.set(MEOComponents.WATER_QUALITY,
                                 toxic ? WaterQuality.TOXIC :
                                         dirty ? WaterQuality.DIRTY : WaterQuality.MURKY);
                         case DIRTY -> stack.set(MEOComponents.WATER_QUALITY,
                                 toxic ? WaterQuality.TOXIC : WaterQuality.DIRTY);
                         case TOXIC -> stack.set(MEOComponents.WATER_QUALITY, WaterQuality.TOXIC);
-                        case SALTY -> stack.set(MEOComponents.WATER_QUALITY,
-                                toxic ? WaterQuality.TOXIC :
-                                        dirty ? WaterQuality.DIRTY :
-                                                murky ? WaterQuality.MURKY : WaterQuality.SALTY);
                         case null -> stack.set(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
                     }
+                    if (salty)
+                        stack.set(MEOComponents.IS_SALTY, true);
+                    else
+                        stack.set(MEOComponents.IS_SALTY, false);
                     stack.set(MEOComponents.WATER_AMOUNT, 100.0f);
 
                     level.playSound(

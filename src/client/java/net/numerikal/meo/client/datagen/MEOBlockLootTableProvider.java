@@ -46,6 +46,10 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        add(MEOBlocks.SALT_CRUST, createClumpDrop(MEOBlocks.SALT_CRUST, MEOItems.ROUGH_SALT, 1, 3));
+
+        dropSelf(MEOBlocks.STONE_BEDDING);
+
         dropSelf(MEOBlocks.UNFIRED_CLAY_COOKING_POT);
         dropSelf(MEOBlocks.UNFIRED_CLAY_JUG);
         dropSelf(MEOBlocks.UNFIRED_CLAY_BOWL);
@@ -379,6 +383,43 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                                                 ItemPredicate.Builder.item()
                                                         .of(itemLookup, toolTag)
                                         ))
+                                        .apply(SetItemCountFunction.setCount(
+                                                UniformGenerator.between(min, max)
+                                        ))
+                                        .apply(ApplyExplosionDecay.explosionDecay())
+                        ))
+                );
+    }
+    private LootTable.Builder createClumpDrop(Block silkTouchBlock, Item dropItem, float min, float max) {
+        HolderGetter<Enchantment> enchantmentLookup =
+                registries.lookupOrThrow(Registries.ENCHANTMENT);
+
+        DataComponentMatchers silkTouchMatcher = DataComponentMatchers.Builder.components()
+                .partial(
+                        DataComponentPredicates.ENCHANTMENTS,
+                        EnchantmentsPredicate.enchantments(
+                                List.of(
+                                        new EnchantmentPredicate(
+                                                enchantmentLookup.getOrThrow(Enchantments.SILK_TOUCH),
+                                                MinMaxBounds.Ints.atLeast(1)
+                                        )
+                                )
+                        )
+                )
+                .build();
+
+        return LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(AlternativesEntry.alternatives(
+
+                                LootItem.lootTableItem(silkTouchBlock)
+                                        .when(MatchTool.toolMatches(
+                                                ItemPredicate.Builder.item()
+                                                        .withComponents(silkTouchMatcher)
+                                        )),
+
+                                LootItem.lootTableItem(dropItem)
                                         .apply(SetItemCountFunction.setCount(
                                                 UniformGenerator.between(min, max)
                                         ))
