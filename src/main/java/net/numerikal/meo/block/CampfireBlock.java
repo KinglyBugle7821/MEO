@@ -46,6 +46,7 @@ import org.jspecify.annotations.Nullable;
 public class CampfireBlock extends BaseEntityBlock {
     public static final EnumProperty<FireSize> FIRE_SIZE = EnumProperty.create("fire_size", FireSize.class);
     public static final BooleanProperty CAN_GRILL = BooleanProperty.create("can_grill");
+    public static final BooleanProperty CAN_SMOKE = BooleanProperty.create("can_smoke");
     public static final BooleanProperty BURNT = BooleanProperty.create("burnt");
 
     public static final VoxelShape SHAPE_0 = Block.box(3, 0, 3, 13, 12, 13);
@@ -55,17 +56,27 @@ public class CampfireBlock extends BaseEntityBlock {
             Block.box(7, 0, 15, 9, 16, 16),
             Block.box(3, 0, 3, 13, 12, 13)
     );
+    public static final VoxelShape SHAPE_2 = Shapes.or(
+            Block.box(14, 0, 0, 16, 16, 2),
+            Block.box(0, 0, 0, 2, 16, 2),
+            Block.box(14, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 2, 16, 16),
+            Block.box(0, 15, 0, 16, 16, 16),
+            Block.box(3, 0, 3, 13, 12, 13)
+    );
+
     public CampfireBlock(Properties properties) {
         super(properties);
 
         registerDefaultState(defaultBlockState()
                 .setValue(CAN_GRILL, false)
+                .setValue(CAN_SMOKE, false)
                 .setValue(BURNT, false)
                 .setValue(FIRE_SIZE, FireSize.NONE));
     }
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CAN_GRILL, BURNT, FIRE_SIZE);
+        builder.add(CAN_GRILL, BURNT, FIRE_SIZE, CAN_SMOKE);
     }
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
         return state.isFaceSturdy(level, pos, Direction.UP);
@@ -96,7 +107,15 @@ public class CampfireBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof CampfireBlockEntity be)) {
             return InteractionResult.PASS;
         }
-        if (stack.is(Items.STICK) && !state.getValue(CAN_GRILL)){
+        if (stack.is(MEOItems.WOODEN_MESH) && !state.getValue(CAN_SMOKE) && state.getValue(CAN_GRILL)){
+            if (!level.isClientSide()) {
+                level.setBlock(pos, state.setValue(CAN_SMOKE, true).setValue(CAN_GRILL, false), Block.UPDATE_ALL);
+                stack.consume(1, player);
+                level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
+            }
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(Items.STICK) && !state.getValue(CAN_GRILL) && !state.getValue(CAN_SMOKE)){
             if (!level.isClientSide()) {
                 level.setBlock(pos, state.setValue(CAN_GRILL, true), Block.UPDATE_ALL);
                 stack.consume(1, player);
@@ -119,7 +138,7 @@ public class CampfireBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if ((stack.is(MEOTags.Items.RAW_FOOD) || stack.is(MEOItems.WATER_POUCH)) && state.getValue(CAN_GRILL)){
+        if (((stack.is(MEOTags.Items.RAW_FOOD) || stack.is(MEOTags.Items.DRIED_FOOD)) || stack.is(MEOItems.WATER_POUCH)) && (state.getValue(CAN_GRILL) || state.getValue(CAN_SMOKE))){
             for (int i = 0; i < be.getContainerSize(); i++) {
                 if (be.getItem(i).isEmpty()){
                     if (!level.isClientSide()) {
@@ -220,6 +239,7 @@ public class CampfireBlock extends BaseEntityBlock {
     @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         if (state.getValue(CAN_GRILL)) return SHAPE_1;
+        else if (state.getValue(CAN_SMOKE)) return SHAPE_2;
         else return SHAPE_0;
     }
 

@@ -1,4 +1,22 @@
 {
+  "item.meo.wooden_mesh": "Wooden Mesh",
+
+  "item.meo.smoked_beef": "Smoked Beef",
+  "item.meo.smoked_porkchop": "Smoked Porkchop",
+  "item.meo.smoked_chicken": "Smoked Chicken",
+  "item.meo.smoked_cod": "Smoked Cod",
+  "item.meo.smoked_salmon": "Smoked Salmon",
+  "item.meo.smoked_mutton": "Smoked Mutton",
+  "item.meo.smoked_rabbit": "Smoked Rabbit",
+
+  "item.meo.dried_beef": "Dried Beef",
+  "item.meo.dried_porkchop": "Dried Porkchop",
+  "item.meo.dried_chicken": "Dried Chicken",
+  "item.meo.dried_cod": "Dried Cod",
+  "item.meo.dried_salmon": "Dried Salmon",
+  "item.meo.dried_mutton": "Dried Mutton",
+  "item.meo.dried_rabbit": "Dried Rabbit",
+
   "item.meo.tallow": "Tallow",
   "item.meo.ash": "Ash",
 

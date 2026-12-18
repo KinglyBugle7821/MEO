@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
+import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.FoodNutrition;
@@ -41,14 +42,19 @@ public class EatingMixin {
 
         setNutrition(Items.RABBIT_STEW, FoodNutrition.RABBIT_STEW, player, stack);
         setNutrition(Items.BEEF, FoodNutrition.BEEF, player, stack);
+        setNutrition(MEOItems.DRIED_BEEF, FoodNutrition.DRIED_BEEF, player, stack);
         setNutrition(Items.COOKED_BEEF, FoodNutrition.COOKED_BEEF, player, stack);
         setNutrition(Items.CHICKEN, FoodNutrition.CHICKEN, player, stack);
+        setNutrition(MEOItems.DRIED_CHICKEN, FoodNutrition.DRIED_CHICKEN, player, stack);
         setNutrition(Items.COOKED_CHICKEN, FoodNutrition.COOKED_CHICKEN, player, stack);
         setNutrition(Items.RABBIT, FoodNutrition.RABBIT, player, stack);
+        setNutrition(MEOItems.DRIED_RABBIT, FoodNutrition.DRIED_RABBIT, player, stack);
         setNutrition(Items.COOKED_RABBIT, FoodNutrition.COOKED_RABBIT, player, stack);
         setNutrition(Items.COD, FoodNutrition.COD, player, stack);
+        setNutrition(MEOItems.DRIED_COD, FoodNutrition.DRIED_COD, player, stack);
         setNutrition(Items.COOKED_COD, FoodNutrition.COOKED_COD, player, stack);
         setNutrition(Items.SALMON, FoodNutrition.SALMON, player, stack);
+        setNutrition(MEOItems.DRIED_SALMON, FoodNutrition.DRIED_SALMON, player, stack);
         setNutrition(Items.COOKED_SALMON, FoodNutrition.COOKED_SALMON, player, stack);
         setNutrition(Items.TROPICAL_FISH, FoodNutrition.TROPICAL_FISH, player, stack);
 
@@ -65,8 +71,10 @@ public class EatingMixin {
         setNutrition(Items.BEETROOT_SOUP, FoodNutrition.BEETROOT_SOUP, player, stack);
 
         setNutrition(Items.PORKCHOP, FoodNutrition.PORKCHOP, player, stack);
+        setNutrition(MEOItems.DRIED_PORKCHOP, FoodNutrition.DRIED_PORKCHOP, player, stack);
         setNutrition(Items.COOKED_PORKCHOP, FoodNutrition.COOKED_PORKCHOP, player, stack);
         setNutrition(Items.MUTTON, FoodNutrition.MUTTON, player, stack);
+        setNutrition(MEOItems.DRIED_MUTTON, FoodNutrition.DRIED_MUTTON, player, stack);
         setNutrition(Items.COOKED_MUTTON, FoodNutrition.COOKED_MUTTON, player, stack);
     }
     @Unique

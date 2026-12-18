@@ -24,6 +24,7 @@ public class MEOTags {
         public static final TagKey<Item> WOOD_CHIPS = TagKey.create(Registries.ITEM, MEO.id("wood_chips"));
 
         public static final TagKey<Item> RAW_FOOD = TagKey.create(Registries.ITEM, MEO.id("raw_food"));
+        public static final TagKey<Item> DRIED_FOOD = TagKey.create(Registries.ITEM, MEO.id("dried_food"));
 
         public static final TagKey<Item> REPAIRS_FLINT_TOOL = TagKey.create(Registries.ITEM, MEO.id("repairs_flint_tool"));
         public static final TagKey<Item> STEEL_MATERIAL = TagKey.create(Registries.ITEM, MEO.id("repairs_steel_tool"));

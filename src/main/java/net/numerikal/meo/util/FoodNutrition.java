@@ -12,14 +12,19 @@ public enum FoodNutrition {
     RABBIT_STEW(0.7F, 0.7F, 0.6F),
 
     BEEF(0.0F, 0.65F, 0.35F),
+    DRIED_BEEF(0.0F, 0.65F, 0.35F),
     COOKED_BEEF(0.0F, 0.60F, 0.40F),
     CHICKEN(0.0F, 0.75F, 0.25F),
+    DRIED_CHICKEN(0.0F, 0.75F, 0.25F),
     COOKED_CHICKEN(0.0F, 0.75F, 0.25F),
     RABBIT(0.0F, 0.85F, 0.15F),
+    DRIED_RABBIT(0.0F, 0.85F, 0.15F),
     COOKED_RABBIT(0.0F, 0.85F, 0.15F),
     COD(0.0F, 0.85F, 0.15F),
+    DRIED_COD(0.0F, 0.85F, 0.15F),
     COOKED_COD(0.0F, 0.9F, 0.1F),
     SALMON(0.0F, 0.55F, 0.45F),
+    DRIED_SALMON(0.0F, 0.55F, 0.45F),
     COOKED_SALMON(0.0F, 0.55F, 0.45F),
     TROPICAL_FISH(0.0F, 0.85F, 0.15F),
 
@@ -36,8 +41,10 @@ public enum FoodNutrition {
     BEETROOT_SOUP(0.85F, 0.1F, 0.05F),
 
     PORKCHOP(0.0F, 0.45F, 0.55F),
+    DRIED_PORKCHOP(0.0F, 0.45F, 0.55F),
     COOKED_PORKCHOP(0.0F, 0.4F, 0.6F),
     MUTTON(0.0F, 0.45F, 0.55F),
+    DRIED_MUTTON(0.0F, 0.45F, 0.55F),
     COOKED_MUTTON(0.0F, 0.4F, 0.6F);
 
     private final float carbohydrates;

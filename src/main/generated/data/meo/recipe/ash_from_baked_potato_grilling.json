@@ -1,0 +1,7 @@
+{
+  "type": "meo:grilling",
+  "input": "minecraft:baked_potato",
+  "result": {
+    "id": "meo:ash"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "meo:grilling",
+  "input": "minecraft:cooked_rabbit",
+  "result": {
+    "id": "meo:ash"
+  }
+}

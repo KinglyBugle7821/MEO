@@ -84,5 +84,16 @@ public class MEORecipes {
             MEO.id("bowl_mixing"),
             new RecipeType<BowlMixingRecipe>() { }
     );
+
+    public static final RecipeSerializer<SmokingRecipe> SMOKING_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MEO.id("smoking"),
+            new RecipeSerializer<>(SmokingRecipe.CODEC, SmokingRecipe.STREAM_CODEC)
+    );
+    public static final RecipeType<SmokingRecipe> SMOKING_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MEO.id("smoking"),
+            new RecipeType<SmokingRecipe>() { }
+    );
     public static void initialize(){}
 }

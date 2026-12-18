@@ -9,6 +9,7 @@ import net.minecraft.tags.ItemTags;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.registry.items.MEOItemIds;
+import net.numerikal.meo.registry.items.MEOItems;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -71,23 +72,44 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ItemIds.SALMON)
                 .add(BlockItemIds.KELP.item())
                 .add(BlockItemIds.POTATO_CROP.item());
-
+        builder(MEOTags.Items.DRIED_FOOD)
+                .add(MEOItemIds.DRIED_BEEF)
+                .add(MEOItemIds.DRIED_PORKCHOP)
+                .add(MEOItemIds.DRIED_RABBIT)
+                .add(MEOItemIds.DRIED_CHICKEN)
+                .add(MEOItemIds.DRIED_COD)
+                .add(MEOItemIds.DRIED_MUTTON)
+                .add(MEOItemIds.DRIED_SALMON);
         builder(MEOTags.Items.FOODS_THAT_SPOIL)
                 .add(BlockItemIds.CAKE.item())
                 .add(ItemIds.SUSPICIOUS_STEW)
                 .add(ItemIds.RABBIT_STEW)
                 .add(ItemIds.COOKED_PORKCHOP)
+                .add(MEOItemIds.DRIED_PORKCHOP)
+                .add(MEOItemIds.SMOKED_PORKCHOP)
                 .add(ItemIds.PUMPKIN_PIE)
                 .add(ItemIds.COOKED_BEEF)
+                .add(MEOItemIds.DRIED_BEEF)
+                .add(MEOItemIds.SMOKED_BEEF)
                 .add(ItemIds.BEETROOT_SOUP)
                 .add(ItemIds.COOKED_CHICKEN)
+                .add(MEOItemIds.DRIED_CHICKEN)
+                .add(MEOItemIds.SMOKED_CHICKEN)
                 .add(ItemIds.COOKED_MUTTON)
+                .add(MEOItemIds.DRIED_MUTTON)
+                .add(MEOItemIds.SMOKED_MUTTON)
                 .add(ItemIds.COOKED_SALMON)
+                .add(MEOItemIds.DRIED_SALMON)
+                .add(MEOItemIds.SMOKED_SALMON)
                 .add(ItemIds.MUSHROOM_STEW)
                 .add(ItemIds.BAKED_POTATO)
                 .add(ItemIds.BREAD)
                 .add(ItemIds.COOKED_COD)
+                .add(MEOItemIds.DRIED_COD)
+                .add(MEOItemIds.SMOKED_COD)
                 .add(ItemIds.COOKED_RABBIT)
+                .add(MEOItemIds.DRIED_RABBIT)
+                .add(MEOItemIds.SMOKED_RABBIT)
                 .add(ItemIds.APPLE)
                 .add(ItemIds.CHORUS_FRUIT)
                 .add(BlockItemIds.CARROT_CROP.item())

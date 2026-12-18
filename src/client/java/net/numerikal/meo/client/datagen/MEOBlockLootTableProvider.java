@@ -217,7 +217,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                                 .setRolls(ConstantValue.exactly(1))
                                 .add(
                                         AlternativesEntry.alternatives(
-                                                LootItem.lootTableItem(Items.CHARCOAL)
+                                                LootItem.lootTableItem(MEOItems.ASH)
                                                         .when(
                                                                 LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.CAMPFIRE)
                                                                         .setProperties(

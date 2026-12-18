@@ -1,55 +1,84 @@
 {
-  "variants": {
-    "fire_size=none,can_grill=false,burnt=false": {
-      "model": "meo:block/campfire_unlit_0"
+  "multipart": [
+    {
+      "when": {
+        "burnt": false
+      },
+      "apply": {
+        "model": "meo:block/campfire"
+      }
     },
-    "fire_size=small,can_grill=false,burnt=false": {
-      "model": "meo:block/campfire_small_0"
+    {
+      "when": {
+        "can_grill": true,
+        "can_smoke": false,
+        "burnt": false
+      },
+      "apply": {
+        "model": "meo:block/campfire_grilling_support"
+      }
     },
-    "fire_size=medium,can_grill=false,burnt=false": {
-      "model": "meo:block/campfire_medium_0"
+    {
+      "when": {
+        "can_grill": false,
+        "can_smoke": true,
+        "burnt": false
+      },
+      "apply": {
+        "model": "meo:block/campfire_smoking_support"
+      }
     },
-    "fire_size=big,can_grill=false,burnt=false": {
-      "model": "meo:block/campfire_big_0"
+    {
+      "when": {
+        "burnt": true
+      },
+      "apply": {
+        "model": "meo:block/campfire_burnt"
+      }
     },
-
-    "fire_size=none,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_unlit_1"
+    {
+      "when": {
+        "can_grill": true,
+        "can_smoke": false,
+        "burnt": true
+      },
+      "apply": {
+        "model": "meo:block/campfire_grilling_support_burnt"
+      }
     },
-    "fire_size=small,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_small_1"
+    {
+      "when": {
+        "can_grill": false,
+        "can_smoke": true,
+        "burnt": true
+      },
+      "apply": {
+        "model": "meo:block/campfire_smoking_support_burnt"
+      }
     },
-    "fire_size=medium,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_medium_1"
+    {
+      "when": {
+        "fire_size": "small"
+      },
+      "apply": {
+        "model": "meo:block/campfire_fire_small"
+      }
     },
-    "fire_size=big,can_grill=true,burnt=false": {
-      "model": "meo:block/campfire_big_1"
+    {
+      "when": {
+        "fire_size": "medium"
+      },
+      "apply": {
+        "model": "meo:block/campfire_fire_medium"
+      }
     },
-
-    "fire_size=none,can_grill=false,burnt=true": {
-      "model": "meo:block/campfire_burnt_0"
-    },
-    "fire_size=small,can_grill=false,burnt=true": {
-      "model": "meo:block/campfire_burnt_0"
-    },
-    "fire_size=medium,can_grill=false,burnt=true": {
-      "model": "meo:block/campfire_burnt_0"
-    },
-    "fire_size=big,can_grill=false,burnt=true": {
-      "model": "meo:block/campfire_burnt_0"
-    },
-
-    "fire_size=none,can_grill=true,burnt=true": {
-      "model": "meo:block/campfire_burnt_1"
-    },
-    "fire_size=small,can_grill=true,burnt=true": {
-      "model": "meo:block/campfire_burnt_1"
-    },
-    "fire_size=medium,can_grill=true,burnt=true": {
-      "model": "meo:block/campfire_burnt_1"
-    },
-    "fire_size=big,can_grill=true,burnt=true": {
-      "model": "meo:block/campfire_burnt_1"
+    {
+      "when": {
+        "fire_size": "big"
+      },
+      "apply": {
+        "model": "meo:block/campfire_fire_big"
+      }
     }
-  }
+  ]
 }

@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.numerikal.meo.block.CampfireBlock;
 import net.numerikal.meo.block.property.FireSize;
 import net.numerikal.meo.recipes.inputs.GrillingRecipeInput;
+import net.numerikal.meo.recipes.inputs.SmokingRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.registry.misc.MEORecipes;
@@ -36,6 +37,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(CONTAINER_SIZE, ItemStack.EMPTY);
     private final int[] grillingTimes = new int[CONTAINER_SIZE];
+    private final int[] smokingTimes = new int[CONTAINER_SIZE];
     private final int[] boilingTimes = new int[CONTAINER_SIZE];
     private final boolean[] isCooking = new boolean[CONTAINER_SIZE];
     private final boolean[] isBoiling = new boolean[CONTAINER_SIZE];
@@ -82,6 +84,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
             isCooking[i] = input.getBooleanOr("isCooking" + i, false);
             isBoiling[i] = input.getBooleanOr("isBoiling" + i, false);
             grillingTimes[i] = input.getIntOr("grillingTime" + i, 0);
+            smokingTimes[i] = input.getIntOr("smokingTime" + i, 0);
             boilingTimes[i] = input.getIntOr("boilingTime" + i, 0);
         }
     }
@@ -95,6 +98,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
             output.putBoolean("isCooking" + i, isCooking[i]);
             output.putBoolean("isBoiling" + i, isBoiling[i]);
             output.putInt("grillingTime" + i, grillingTimes[i]);
+            output.putInt("smokingTime" + i, smokingTimes[i]);
             output.putInt("boilingTime" + i, boilingTimes[i]);
         }
 
@@ -104,11 +108,13 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
     /* Resets both processing modes for one slot. Returns whether anything changed. */
     private boolean resetProcessing(int slot) {
         boolean changed = grillingTimes[slot] != 0
+                || smokingTimes[slot] != 0
                 || boilingTimes[slot] != 0
                 || isCooking[slot]
                 || isBoiling[slot];
 
         grillingTimes[slot] = 0;
+        smokingTimes[slot] = 0;
         boilingTimes[slot] = 0;
         isCooking[slot] = false;
         isBoiling[slot] = false;
@@ -183,7 +189,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 be.fireTime--;
                 dirty = true;
 
-                if (be.fireTime == 0){
+                if (be.fireTime == 0) {
                     state = state.setValue(CampfireBlock.BURNT, true)
                             .setValue(CampfireBlock.FIRE_SIZE, FireSize.NONE);
                     level.setBlock(pos, state, Block.UPDATE_ALL);
@@ -200,7 +206,7 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
         }
 
         boolean canProcessItems = state.getValue(CampfireBlock.FIRE_SIZE) != FireSize.NONE
-                && state.getValue(CampfireBlock.CAN_GRILL)
+                && (state.getValue(CampfireBlock.CAN_GRILL) || state.getValue(CampfireBlock.CAN_SMOKE))
                 && !state.getValue(CampfireBlock.BURNT);
 
         for (int i = 0; i < be.getContainerSize(); i++) {
@@ -220,12 +226,14 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
             boolean canBoil = hasBoiledComponent && !isAlreadyBoiled;
 
             int grillingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
+            int smokingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
             int boilingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
 
             if (canBoil) {
-                if (be.isCooking[i] || be.grillingTimes[i] != 0) {
+                if (be.isCooking[i] || (be.grillingTimes[i] != 0 || be.smokingTimes[i] != 0)) {
                     be.isCooking[i] = false;
                     be.grillingTimes[i] = 0;
+                    be.smokingTimes[i] = 0;
                     cookingStateChanged = true;
                     dirty = true;
                 }
@@ -267,54 +275,92 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                 dirty = true;
             }
 
-            var recipe = level.getServer().getRecipeManager().getRecipeFor(
+            var smokingRecipe = level.getServer().getRecipeManager().getRecipeFor(
+                    MEORecipes.SMOKING_RECIPE_TYPE,
+                    new SmokingRecipeInput(stack),
+                    level
+            );
+            var grillingRecipe = level.getServer().getRecipeManager().getRecipeFor(
                     MEORecipes.GRILLING_RECIPE_TYPE,
                     new GrillingRecipeInput(stack),
                     level
             );
-
-            if (recipe.isEmpty()) {
-                if (be.grillingTimes[i] != 0) {
-                    be.grillingTimes[i] = 0;
-                    dirty = true;
+            if (state.getValue(CampfireBlock.CAN_SMOKE)) {
+                if (smokingRecipe.isEmpty()) {
+                    if (be.smokingTimes[i] != 0) {
+                        be.smokingTimes[i] = 0;
+                        dirty = true;
+                    }
+                    if (be.isCooking[i]) {
+                        be.isCooking[i] = false;
+                        cookingStateChanged = true;
+                    }
+                    continue;
                 }
-                if (be.isCooking[i]) {
-                    be.isCooking[i] = false;
+
+                if (!be.isCooking[i]) {
+                    be.isCooking[i] = true;
                     cookingStateChanged = true;
                 }
-                continue;
-            }
 
-            if (!be.isCooking[i]) {
-                be.isCooking[i] = true;
-                cookingStateChanged = true;
-            }
+                be.smokingTimes[i]++;
+                dirty = true;
 
-            be.grillingTimes[i]++;
-            dirty = true;
-
-            if (be.grillingTimes[i] >= grillingTime) {
-                ItemStack result = recipe.get().value().assemble(new GrillingRecipeInput(stack));
-
-                if (stack.getCount() > 1) {
-                    stack.shrink(1);
-                    be.setItem(i, stack);
-                    Block.popResource(level, pos, result);
-                } else {
-                    be.setItem(i, result);
+                if (be.smokingTimes[i] >= smokingTime) {
+                    ItemStack result = smokingRecipe.get().value().assemble(new SmokingRecipeInput(stack));
+                    if (stack.getCount() > 1) {
+                        stack.shrink(1);
+                        be.setItem(i, stack);
+                        Block.popResource(level, pos, result);
+                    } else {
+                        be.setItem(i, result);
+                    }
+                    be.smokingTimes[i] = 0;
+                    be.isCooking[i] = false;
+                    cookingStateChanged = true;
+                    dirty = true;
+                }
+            } else {
+                if (grillingRecipe.isEmpty()) {
+                    if (be.grillingTimes[i] != 0) {
+                        be.grillingTimes[i] = 0;
+                        dirty = true;
+                    }
+                    if (be.isCooking[i]) {
+                        be.isCooking[i] = false;
+                        cookingStateChanged = true;
+                    }
+                    continue;
                 }
 
-                be.grillingTimes[i] = 0;
-                be.isCooking[i] = false;
-                cookingStateChanged = true;
-                dirty = true;
-            }
-        }
+                if (!be.isCooking[i]) {
+                    be.isCooking[i] = true;
+                    cookingStateChanged = true;
+                }
 
-        if (cookingStateChanged || shouldSync) {
-            be.setChanged();
-        } else if (dirty) {
-            be.markDirtyOnly();
+                be.grillingTimes[i]++;
+                dirty = true;
+
+                if (be.grillingTimes[i] >= grillingTime) {
+                    ItemStack result = grillingRecipe.get().value().assemble(new GrillingRecipeInput(stack));
+                    if (stack.getCount() > 1) {
+                        stack.shrink(1);
+                        be.setItem(i, stack);
+                        Block.popResource(level, pos, result);
+                    } else {
+                        be.setItem(i, result);
+                    }
+                    be.grillingTimes[i] = 0;
+                    be.isCooking[i] = false;
+                    cookingStateChanged = true;
+                    dirty = true;
+                }
+            }
+            if (cookingStateChanged || shouldSync) {
+                be.setChanged();
+            } else if (dirty) {
+                be.markDirtyOnly();
+            }
         }
     }
 
@@ -324,7 +370,8 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
             be.fireTime--;
         }
 
-        if (state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.NONE || !state.getValue(CampfireBlock.CAN_GRILL)) return;
+        if (state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.NONE
+                || (!state.getValue(CampfireBlock.CAN_GRILL) && !state.getValue(CampfireBlock.CAN_SMOKE))) return;
 
         for (int i = 0; i < be.getContainerSize(); i++) {
             ItemStack stack = be.getItem(i);

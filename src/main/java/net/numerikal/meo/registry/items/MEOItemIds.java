@@ -6,6 +6,24 @@ import net.minecraft.world.item.Item;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> WOODEN_MESH = create("wooden_mesh");
+
+    public static final ResourceKey<Item> DRIED_BEEF = create("dried_beef");
+    public static final ResourceKey<Item> DRIED_PORKCHOP = create("dried_porkchop");
+    public static final ResourceKey<Item> DRIED_CHICKEN = create("dried_chicken");
+    public static final ResourceKey<Item> DRIED_COD = create("dried_cod");
+    public static final ResourceKey<Item> DRIED_SALMON = create("dried_salmon");
+    public static final ResourceKey<Item> DRIED_MUTTON = create("dried_mutton");
+    public static final ResourceKey<Item> DRIED_RABBIT = create("dried_rabbit");
+
+    public static final ResourceKey<Item> SMOKED_BEEF = create("smoked_beef");
+    public static final ResourceKey<Item> SMOKED_PORKCHOP = create("smoked_porkchop");
+    public static final ResourceKey<Item> SMOKED_CHICKEN = create("smoked_chicken");
+    public static final ResourceKey<Item> SMOKED_COD = create("smoked_cod");
+    public static final ResourceKey<Item> SMOKED_SALMON = create("smoked_salmon");
+    public static final ResourceKey<Item> SMOKED_MUTTON = create("smoked_mutton");
+    public static final ResourceKey<Item> SMOKED_RABBIT = create("smoked_rabbit");
+
     public static final ResourceKey<Item> ASH = create("ash");
     public static final ResourceKey<Item> TALLOW = create("tallow");
 

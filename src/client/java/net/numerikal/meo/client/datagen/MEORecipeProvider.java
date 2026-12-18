@@ -19,9 +19,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOTags;
-import net.numerikal.meo.recipes.GrillingRecipe;
-import net.numerikal.meo.recipes.PotteryFiringRecipe;
-import net.numerikal.meo.recipes.StumpRecipe;
+import net.numerikal.meo.recipes.*;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.util.MEOClassifiers;
@@ -177,10 +175,17 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 for (MEOClassifiers.CookableFood cookableFood : MEOClassifiers.CookableFood.values()){
                     ResourceKey<Recipe<?>> foodGrillingId = ResourceKey.create(Registries.RECIPE, MEO.id(cookableFood.getCookedFoodIdentifier() + "_from_" + cookableFood.getRawFoodIdentifier() + "_grilling"));
                     GrillingRecipe food = new GrillingRecipe(
-                            new ItemStackTemplate(cookedFoodFor(cookableFood)),
-                            Ingredient.of(rawFoodFor(cookableFood))
+                            new ItemStackTemplate(cookedCookingFoodFor(cookableFood)),
+                            Ingredient.of(rawCookingFoodFor(cookableFood))
                     );
                     output.accept(foodGrillingId, food, null);
+
+                    ResourceKey<Recipe<?>> foodBurningId = ResourceKey.create(Registries.RECIPE, MEO.id("ash_from_" + cookableFood.getCookedFoodIdentifier() + "_grilling"));
+                    GrillingRecipe ash = new GrillingRecipe(
+                            new ItemStackTemplate(MEOItems.ASH),
+                            Ingredient.of(cookedCookingFoodFor(cookableFood))
+                    );
+                    output.accept(foodBurningId, ash, null);
                 }
 
                 //Flint headed tools except spear
@@ -241,6 +246,38 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     );
                     output.accept(potteryId, pottery, null);
                 }
+
+                for (MEOClassifiers.DriableFood driableFood : MEOClassifiers.DriableFood.values()){
+                    ResourceKey<Recipe<?>> driedFoodId = ResourceKey.create(Registries.RECIPE, MEO.id("dried_" + driableFood.getIdentifier() + "_from_" + driableFood.getIdentifier() + "_drying"));
+                    DryingRecipe driedFood = new DryingRecipe(
+                            new ItemStackTemplate(driedDryingFoodFor(driableFood)),
+                            Ingredient.of(rawDryingFoodFor(driableFood))
+                    );
+                    output.accept(driedFoodId, driedFood, null);
+                }
+
+                //Wooden Mesh
+                key.put('s', Ingredient.of(Items.STICK));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+                ResourceKey<Recipe<?>> woodenMeshId = ResourceKey.create(Registries.RECIPE, MEO.id("wooden_mesh"));
+                StumpRecipe woodenMesh = new StumpRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                "tst",
+                                "sts",
+                                "tst"
+                        ), new ItemStackTemplate((MEOItems.WOODEN_MESH))
+                );
+                output.accept(woodenMeshId, woodenMesh, null);
+                key.clear();
+                for (MEOClassifiers.DriableFood smokableFood : MEOClassifiers.DriableFood.values()) {
+                    ResourceKey<Recipe<?>> smokedFoodId = ResourceKey.create(Registries.RECIPE, MEO.id("smoked_" + smokableFood.getIdentifier() + "_from_dried" + smokableFood.getIdentifier() + "_smoking"));
+                    SmokingRecipe smokedFood = new SmokingRecipe(
+                            new ItemStackTemplate(smokedFoodFor(smokableFood)),
+                            Ingredient.of(driedDryingFoodFor(smokableFood))
+                    );
+                    output.accept(smokedFoodId, smokedFood, null);
+                }
             }
         };
     }
@@ -286,7 +323,40 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case FLINT_KNIFE -> MEOItems.FLINT_KNIFE;
         };
     }
-    private Item cookedFoodFor(MEOClassifiers.CookableFood cookableFood) {
+    private Item smokedFoodFor(MEOClassifiers.DriableFood driableFood) {
+        return switch (driableFood) {
+            case BEEF -> MEOItems.SMOKED_BEEF;
+            case PORKCHOP -> MEOItems.SMOKED_PORKCHOP;
+            case CHICKEN -> MEOItems.SMOKED_CHICKEN;
+            case COD -> MEOItems.SMOKED_COD;
+            case SALMON -> MEOItems.SMOKED_SALMON;
+            case MUTTON -> MEOItems.SMOKED_MUTTON;
+            case RABBIT -> MEOItems.SMOKED_RABBIT;
+        };
+    }
+    private Item driedDryingFoodFor(MEOClassifiers.DriableFood driableFood) {
+        return switch (driableFood) {
+            case COD -> MEOItems.DRIED_COD;
+            case SALMON -> MEOItems.DRIED_SALMON;
+            case CHICKEN -> MEOItems.DRIED_CHICKEN;
+            case BEEF -> MEOItems.DRIED_BEEF;
+            case PORKCHOP -> MEOItems.DRIED_PORKCHOP;
+            case MUTTON -> MEOItems.DRIED_MUTTON;
+            case RABBIT -> MEOItems.DRIED_RABBIT;
+        };
+    }
+    private Item rawDryingFoodFor(MEOClassifiers.DriableFood driableFood) {
+        return switch (driableFood) {
+            case COD -> Items.COD;
+            case SALMON -> Items.SALMON;
+            case CHICKEN -> Items.CHICKEN;
+            case BEEF -> Items.BEEF;
+            case PORKCHOP -> Items.PORKCHOP;
+            case MUTTON -> Items.MUTTON;
+            case RABBIT -> Items.RABBIT;
+        };
+    }
+    private Item cookedCookingFoodFor(MEOClassifiers.CookableFood cookableFood) {
         return switch (cookableFood){
             case COD -> Items.COOKED_COD;
             case SALMON -> Items.COOKED_SALMON;
@@ -299,7 +369,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case KELP -> Items.DRIED_KELP;
         };
     }
-    private Item rawFoodFor(MEOClassifiers.CookableFood cookableFood){
+    private Item rawCookingFoodFor(MEOClassifiers.CookableFood cookableFood){
         return switch (cookableFood){
             case COD -> Items.COD;
             case SALMON -> Items.SALMON;

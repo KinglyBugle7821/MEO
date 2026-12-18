@@ -26,6 +26,25 @@ public class MEOClassifiers {
             return identifier;
         }
     }
+    public enum DriableFood {
+        BEEF("beef"),
+        PORKCHOP("porkchop"),
+        CHICKEN("chicken"),
+        COD("cod"),
+        SALMON("salmon"),
+        MUTTON("mutton"),
+        RABBIT("rabbit");
+
+        private final String identifier;
+
+        DriableFood(String identifier) {
+            this.identifier = identifier;
+        }
+
+        public String getIdentifier() {
+            return identifier;
+        }
+    }
     public enum CookableFood {
         COD("cod", "cooked_cod"),
         SALMON("salmon", "cooked_salmon"),

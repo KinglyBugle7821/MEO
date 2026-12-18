@@ -37,6 +37,7 @@ public class MEO implements ModInitializer {
 		MEOAttachments.initialize();
 		MEOFeature.initialize();
 		new MEOBiomeModifications();
+		MEOEntityDropEvent.initialize();
 
 		MEONetworking.initialize();
 		MEOSpoilageEvent.initialize();

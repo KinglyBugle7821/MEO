@@ -1,0 +1,15 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    "tst",
+    "sts",
+    "tst"
+  ],
+  "result": {
+    "id": "meo:wooden_mesh"
+  }
+}

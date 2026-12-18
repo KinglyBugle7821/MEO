@@ -1,0 +1,7 @@
+{
+  "type": "meo:drying",
+  "input": "minecraft:salmon",
+  "result": {
+    "id": "meo:dried_salmon"
+  }
+}
