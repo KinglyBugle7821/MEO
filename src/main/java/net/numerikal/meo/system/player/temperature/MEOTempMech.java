@@ -87,10 +87,10 @@ public final class MEOTempMech {
     }
 
     private static float getClothingInsulation(Player player) {
-        boolean cap = player.getItemBySlot(EquipmentSlot.HEAD).is(MEOTags.CAP);
-        boolean tunic = player.getItemBySlot(EquipmentSlot.CHEST).is(MEOTags.TUNIC);
-        boolean pants = player.getItemBySlot(EquipmentSlot.LEGS).is(MEOTags.PANTS);
-        boolean boots = player.getItemBySlot(EquipmentSlot.FEET).is(MEOTags.BOOTS);
+        boolean cap = player.getItemBySlot(EquipmentSlot.HEAD).is(MEOTags.Items.CAP);
+        boolean tunic = player.getItemBySlot(EquipmentSlot.CHEST).is(MEOTags.Items.TUNIC);
+        boolean pants = player.getItemBySlot(EquipmentSlot.LEGS).is(MEOTags.Items.PANTS);
+        boolean boots = player.getItemBySlot(EquipmentSlot.FEET).is(MEOTags.Items.BOOTS);
         return 1.0f - (1.0f - (cap ? 0.05f : 0.0f))
                 * (1.0f - (tunic ? 0.20f : 0.0f))
                 * (1.0f - (pants ? 0.15f : 0.0f))

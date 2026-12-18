@@ -27,6 +27,11 @@ public class MEOComponents {
             MEO.id("spoil_time"),
             DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, Float.MAX_VALUE)).networkSynchronized(ByteBufCodecs.FLOAT).build()
     );
+    public static final DataComponentType<Float> CONTAINER_SPOIL_TIME = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            MEO.id("container_spoil_time"),
+            DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, Float.MAX_VALUE)).networkSynchronized(ByteBufCodecs.FLOAT).build()
+    );
     public static final DataComponentType<Boolean> IS_SPOILED= Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MEO.id("is_spoiled"),

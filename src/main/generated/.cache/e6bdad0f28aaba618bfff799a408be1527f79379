@@ -6,7 +6,7 @@ e58f201917ec180b9568e369479a34a3f2677f50 data/meo/tags/item/cap.json
 91c9a2c4d5fa7b0aceb11f1f412308f687c9ca5c data/meo/tags/item/copper_level_pickaxe.json
 3eaaa23eb4f4f8e706f98e3a06d464b6076e7436 data/meo/tags/item/diamond_level_axe.json
 289a85b587648e87391cfd5246f0d4b7a6670c72 data/meo/tags/item/diamond_level_pickaxe.json
-a2b85baa848fb6a4e7f1a7728744aba782d12331 data/meo/tags/item/dried_pottery_item.json
+a2b85baa848fb6a4e7f1a7728744aba782d12331 data/meo/tags/item/dried_pottery.json
 a83542c047b9e78c0f9dc53fef3a88ce231325f7 data/meo/tags/item/foods_that_spoil.json
 ab2da1a92f65e3431c440aba7b1caee3eb04646d data/meo/tags/item/iron_level_axe.json
 261f9d864664fad7411fbff760626143f458750e data/meo/tags/item/iron_level_pickaxe.json
@@ -15,6 +15,7 @@ f34fd81a621e13bb0798c1c7abbc03776289b67c data/meo/tags/item/pants.json
 66d1e0cbc5df66ef4746d26174c80654dd8c756c data/meo/tags/item/raw_food.json
 4333e5b0d3c082c5e91baec1955d1a9d418dc318 data/meo/tags/item/repairs_flint_tool.json
 3dbe01c2d23154bb4902de80fc96505962e474bf data/meo/tags/item/repairs_steel_tool.json
+2c2e909a946a5393604d1504914356cb190fb228 data/meo/tags/item/salts.json
 7844b804055017c3f6e9aae12f0c484da32f0fad data/meo/tags/item/stump_craftin_requires_axe.json
 904720ef7f0a6930de32bd10fbda854705e68e95 data/meo/tags/item/stump_craftin_requires_sword.json
 43bff3384448edd293013a35d17fccbe9fa1c477 data/meo/tags/item/tunic.json

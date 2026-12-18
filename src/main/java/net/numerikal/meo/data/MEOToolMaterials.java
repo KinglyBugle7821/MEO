@@ -10,7 +10,7 @@ public class MEOToolMaterials {
             1.0F,
             0.0F,
             15,
-            MEOTags.REPAIRS_FLINT_TOOL
+            MEOTags.Items.REPAIRS_FLINT_TOOL
     );
     public static final ToolMaterial REINFORCED_FLINT_TOOL_MATERIAL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_WOODEN_TOOL,
@@ -18,7 +18,7 @@ public class MEOToolMaterials {
             2.0F,
             0.0F,
             15,
-            MEOTags.REPAIRS_FLINT_TOOL
+            MEOTags.Items.REPAIRS_FLINT_TOOL
     );
 
     public static final ToolMaterial STEEL_TOOL_MATERIAL = new ToolMaterial(
@@ -27,6 +27,6 @@ public class MEOToolMaterials {
             7.0F,
             3.0F,
             10,
-            MEOTags.STEEL_MATERIAL
+            MEOTags.Items.STEEL_MATERIAL
     );
 }

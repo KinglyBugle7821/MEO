@@ -119,7 +119,7 @@ public class CampfireBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        if ((stack.is(MEOTags.RAW_FOOD) || stack.is(MEOItems.WATER_POUCH)) && state.getValue(CAN_GRILL)){
+        if ((stack.is(MEOTags.Items.RAW_FOOD) || stack.is(MEOItems.WATER_POUCH)) && state.getValue(CAN_GRILL)){
             for (int i = 0; i < be.getContainerSize(); i++) {
                 if (be.getItem(i).isEmpty()){
                     if (!level.isClientSide()) {
@@ -180,7 +180,7 @@ public class CampfireBlock extends BaseEntityBlock {
         } else return false;
     }
     private boolean canAddFireTime(ItemStack stack, BlockState state, CampfireBlockEntity be) {
-        return ((state.getValue(FIRE_SIZE) != FireSize.NONE) && stack.is(MEOTags.CAMPFIRE_FUELS) && !state.getValue(BURNT)) &&
+        return ((state.getValue(FIRE_SIZE) != FireSize.NONE) && stack.is(MEOTags.Items.CAMPFIRE_FUELS) && !state.getValue(BURNT)) &&
                 !(be.getFireTime() > CampfireBlockEntity.MAX_FIRE_TIME);
     }
 

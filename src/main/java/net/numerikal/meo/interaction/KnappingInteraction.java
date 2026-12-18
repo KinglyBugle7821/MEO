@@ -34,7 +34,7 @@ public class KnappingInteraction {
     }
 
     public static boolean isFacingStone(Level level, Player player) {
-        return InteractionConditions.isFacingBlockTag(level, player, MEOTags.STONE_BLOCKS);
+        return InteractionConditions.isFacingBlockTag(level, player, MEOTags.Blocks.STONE_BLOCKS);
     }
 
     public void processServerStrike(ServerPlayer player, KnappingDataPayload payload) {

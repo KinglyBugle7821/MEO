@@ -39,15 +39,17 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
     private final List<Ingredient> ingredients;
     private final ItemStackTemplate result;
     private final Optional<Boolean> water;
+    private final Optional<Boolean> salt;
     private final int cookingTime;
     private final Optional<ItemStackTemplate> containerRemainder;
 
     public CookingPotRecipe(List<Ingredient> ingredients, ItemStackTemplate result,
-                            Optional<Boolean> water, int cookingTime,
-                            Optional<ItemStackTemplate> containerRemainder) {
+                            Optional<Boolean> water, Optional<Boolean> salt,
+                            int cookingTime, Optional<ItemStackTemplate> containerRemainder) {
         this.ingredients = List.copyOf(ingredients);
         this.result = result;
         this.water = water;
+        this.salt = salt;
         this.cookingTime = Math.max(1, cookingTime);
         this.containerRemainder = containerRemainder;
     }
@@ -63,6 +65,9 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
     public Optional<Boolean> getWater() {
         return this.water;
     }
+    public Optional<Boolean> getSalt() {
+        return this.salt;
+    }
 
     public int getCookingTime() {
         return this.cookingTime;
@@ -75,6 +80,9 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
     public boolean matchesWater(boolean hasWater) {
         return this.water.isEmpty() || this.water.get() == hasWater;
     }
+    public boolean matchesSalt(boolean hasSalt) {
+        return this.salt.isEmpty() || this.salt.get() == hasSalt;
+    }
 
     /**
      * Matches the recipe against the pot and returns the slot used by each
@@ -85,6 +93,9 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
      */
     public @Nullable int[] matchSlots(CookingPotRecipeInput input) {
         if (!matchesWater(input.hasWater())) {
+            return null;
+        }
+        if (!matchesSalt(input.hasSalt())) {
             return null;
         }
 
@@ -143,6 +154,7 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
                     Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(CookingPotRecipe::getIngredients),
                     ItemStackTemplate.CODEC.fieldOf("result").forGetter(CookingPotRecipe::getResult),
                     Codec.BOOL.optionalFieldOf("water").forGetter(CookingPotRecipe::getWater),
+                    Codec.BOOL.optionalFieldOf("salt").forGetter(CookingPotRecipe::getSalt),
                     Codec.INT.optionalFieldOf("cooking_time", DEFAULT_COOKING_TIME).forGetter(CookingPotRecipe::getCookingTime),
                     ItemStackTemplate.CODEC.optionalFieldOf("container_remainder").forGetter(CookingPotRecipe::getContainerRemainder)
             ).apply(instance, CookingPotRecipe::new)
@@ -155,6 +167,8 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
             CookingPotRecipe::getResult,
             ByteBufCodecs.optional(ByteBufCodecs.BOOL),
             CookingPotRecipe::getWater,
+            ByteBufCodecs.optional(ByteBufCodecs.BOOL),
+            CookingPotRecipe::getSalt,
             ByteBufCodecs.VAR_INT,
             CookingPotRecipe::getCookingTime,
             ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC),

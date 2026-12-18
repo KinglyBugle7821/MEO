@@ -31,7 +31,7 @@ public class ClientFireStartingInteraction extends ClientInteraction {
     @Override
     public boolean canStart(Minecraft client, LocalPlayer player) {
         return client.level != null
-                && InteractionConditions.isLookingAtBlockTag(client.level, player, 4.5, MEOTags.STUMPS)
+                && InteractionConditions.isLookingAtBlockTag(client.level, player, 4.5, MEOTags.Blocks.STUMPS)
                 && player.getMainHandItem().is(Items.STICK)
                 && client.level.getBlockEntity(InteractionConditions.getFrontBlockPos(player)) instanceof StumpBlockEntity stump
                 && stump.getItem(4).is(MEOItems.TINDER_BUNDLE);

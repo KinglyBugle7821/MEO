@@ -1,0 +1,17 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "c": "meo:warped_wood_chip",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    " s ",
+    "sts",
+    "cs "
+  ],
+  "result": {
+    "count": 3,
+    "id": "meo:warped_wall_frame"
+  }
+}

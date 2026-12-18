@@ -1,0 +1,7 @@
+{
+  "type": "meo:pottery_firing",
+  "input": "meo:dried_clay_pottery_lid",
+  "result": {
+    "id": "meo:clay_pottery_lid"
+  }
+}

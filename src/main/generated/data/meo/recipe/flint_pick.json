@@ -1,0 +1,15 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "h": "meo:flint_pick_head",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    "ht",
+    " s "
+  ],
+  "result": {
+    "id": "meo:flint_pick"
+  }
+}

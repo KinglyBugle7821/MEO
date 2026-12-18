@@ -20,18 +20,21 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        builder(MEOTags.DRIED_POTTERY_ITEM)
+        builder(MEOTags.Items.SALTS)
+                .add(MEOItemIds.ROUGH_SALT)
+                .add(MEOItemIds.TABLE_SALT);
+        builder(MEOTags.Items.DRIED_POTTERY)
                 .add(MEOBlockItemIds.DRIED_CLAY_COOKING_POT.item())
                 .add(MEOBlockItemIds.DRIED_CLAY_JUG.item())
                 .add(MEOBlockItemIds.DRIED_CLAY_BOWL.item())
                 .add(MEOBlockItemIds.DRIED_CLAY_POTTERY_LID.item());
-        builder(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD)
+        builder(MEOTags.Items.STUMP_CRAFTING_REQUIRES_SWORD)
                 .add(MEOItemIds.LEATHER_STRIP)
                 .add(MEOItemIds.WATER_POUCH);
-        builder(MEOTags.STUMP_CRAFTING_REQUIRES_AXE)
+        builder(MEOTags.Items.STUMP_CRAFTING_REQUIRES_AXE)
                 .add(MEOItemIds.WOODEN_STAKE)
                 .add(MEOItemIds.WOODEN_SPLINT);
-        builder(MEOTags.LOG_BARKS)
+        builder(MEOTags.Items.LOG_BARKS)
                 .add(MEOItemIds.OAK_BARK)
                 .add(MEOItemIds.SPRUCE_BARK)
                 .add(MEOItemIds.BIRCH_BARK)
@@ -43,7 +46,7 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.PALE_OAK_BARK)
                 .add(MEOItemIds.CRIMSON_BARK)
                 .add(MEOItemIds.WARPED_BARK);
-        builder(MEOTags.WOOD_CHIPS)
+        builder(MEOTags.Items.WOOD_CHIPS)
                 .add(MEOItemIds.OAK_WOOD_CHIP)
                 .add(MEOItemIds.SPRUCE_WOOD_CHIP)
                 .add(MEOItemIds.BIRCH_WOOD_CHIP)
@@ -55,10 +58,10 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.PALE_OAK_WOOD_CHIP)
                 .add(MEOItemIds.CRIMSON_WOOD_CHIP)
                 .add(MEOItemIds.WARPED_WOOD_CHIP);
-        builder(MEOTags.CAMPFIRE_FUELS)
-                .addTag(MEOTags.LOG_BARKS)
-                .addTag(MEOTags.WOOD_CHIPS);
-        builder(MEOTags.RAW_FOOD)
+        builder(MEOTags.Items.CAMPFIRE_FUELS)
+                .addTag(MEOTags.Items.LOG_BARKS)
+                .addTag(MEOTags.Items.WOOD_CHIPS);
+        builder(MEOTags.Items.RAW_FOOD)
                 .add(ItemIds.BEEF)
                 .add(ItemIds.PORKCHOP)
                 .add(ItemIds.RABBIT)
@@ -69,7 +72,7 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(BlockItemIds.KELP.item())
                 .add(BlockItemIds.POTATO_CROP.item());
 
-        builder(MEOTags.FOODS_THAT_SPOIL)
+        builder(MEOTags.Items.FOODS_THAT_SPOIL)
                 .add(BlockItemIds.CAKE.item())
                 .add(ItemIds.SUSPICIOUS_STEW)
                 .add(ItemIds.RABBIT_STEW)
@@ -105,7 +108,7 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ItemIds.PUFFERFISH)
                 .add(ItemIds.TROPICAL_FISH);
 
-        builder(MEOTags.STEEL_MATERIAL)
+        builder(MEOTags.Items.STEEL_MATERIAL)
                 .add(MEOItemIds.STEEL_INGOT);
 
         builder(ItemTags.HEAD_ARMOR)
@@ -137,31 +140,31 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.FLINT_SPADE)
                 .add(MEOItemIds.STEEL_SHOVEL);
 
-        builder(MEOTags.WOOD_LEVEL_AXE)
+        builder(MEOTags.Items.WOOD_LEVEL_AXE)
                 .add(MEOItemIds.FLINT_FLAKE)
                 .add(MEOItemIds.FLINT_HATCHET)
                 .add(ItemIds.WOODEN_AXE)
                 .add(ItemIds.GOLDEN_AXE);
-        builder(MEOTags.COPPER_LEVEL_AXE)
+        builder(MEOTags.Items.COPPER_LEVEL_AXE)
                 .add(ItemIds.COPPER_AXE)
                 .add(ItemIds.STONE_AXE);
-        builder(MEOTags.IRON_LEVEL_AXE)
+        builder(MEOTags.Items.IRON_LEVEL_AXE)
                 .add(ItemIds.IRON_AXE);
-        builder(MEOTags.DIAMOND_LEVEL_AXE)
+        builder(MEOTags.Items.DIAMOND_LEVEL_AXE)
                 .add(ItemIds.DIAMOND_AXE)
                 .add(MEOItemIds.STEEL_AXE)
                 .add(ItemIds.NETHERITE_AXE);
 
-        builder(MEOTags.WOOD_LEVEL_PICKAXE)
+        builder(MEOTags.Items.WOOD_LEVEL_PICKAXE)
                 .add(MEOItemIds.FLINT_PICK)
                 .add(ItemIds.WOODEN_PICKAXE)
                 .add(ItemIds.GOLDEN_PICKAXE);
-        builder(MEOTags.COPPER_LEVEL_PICKAXE)
+        builder(MEOTags.Items.COPPER_LEVEL_PICKAXE)
                 .add(ItemIds.COPPER_PICKAXE)
                 .add(ItemIds.STONE_PICKAXE);
-        builder(MEOTags.IRON_LEVEL_PICKAXE)
+        builder(MEOTags.Items.IRON_LEVEL_PICKAXE)
                 .add(ItemIds.IRON_PICKAXE);
-        builder(MEOTags.DIAMOND_LEVEL_PICKAXE)
+        builder(MEOTags.Items.DIAMOND_LEVEL_PICKAXE)
                 .add(ItemIds.DIAMOND_PICKAXE)
                 .add(MEOItemIds.STEEL_PICKAXE)
                 .add(ItemIds.NETHERITE_PICKAXE);
@@ -176,11 +179,11 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOBlockItemIds.BREAKING_CHERRY_LOG)
                 .add(MEOBlockItemIds.BREAKING_PALE_OAK_LOG);
 
-        builder(MEOTags.CAP).add(ItemIds.LEATHER_HELMET);
-        builder(MEOTags.TUNIC).add(ItemIds.LEATHER_CHESTPLATE);
-        builder(MEOTags.PANTS).add(ItemIds.LEATHER_LEGGINGS);
-        builder(MEOTags.BOOTS).add(ItemIds.LEATHER_BOOTS);
+        builder(MEOTags.Items.CAP).add(ItemIds.LEATHER_HELMET);
+        builder(MEOTags.Items.TUNIC).add(ItemIds.LEATHER_CHESTPLATE);
+        builder(MEOTags.Items.PANTS).add(ItemIds.LEATHER_LEGGINGS);
+        builder(MEOTags.Items.BOOTS).add(ItemIds.LEATHER_BOOTS);
 
-        builder(MEOTags.REPAIRS_FLINT_TOOL).add(ItemIds.FLINT);
+        builder(MEOTags.Items.REPAIRS_FLINT_TOOL).add(ItemIds.FLINT);
     }
 }

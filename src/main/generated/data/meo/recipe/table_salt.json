@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "meo:rough_salt"
+  ],
+  "result": {
+    "id": "meo:table_salt"
+  }
+}

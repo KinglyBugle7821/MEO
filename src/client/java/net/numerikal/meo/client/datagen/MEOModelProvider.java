@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
@@ -193,6 +194,9 @@ public class MEOModelProvider extends FabricModelProvider {
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(MEOItems.TABLE_SALT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.ROUGH_SALT, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(MEOItems.ASH, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.TALLOW, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.TINDER_BUNDLE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.WOODEN_STAKE, ModelTemplates.FLAT_ITEM);

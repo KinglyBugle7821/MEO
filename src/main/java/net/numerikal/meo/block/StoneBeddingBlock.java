@@ -93,7 +93,7 @@ public class StoneBeddingBlock extends BaseEntityBlock {
         if (!be.getItem(0).isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide() && stack.is(MEOTags.DRIED_POTTERY_ITEM)) {
+        if (!level.isClientSide() && stack.is(MEOTags.Items.DRIED_POTTERY)) {
             be.setItem(0, stack.copyWithCount(1));
             stack.consume(1, player);
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1f, 1f);
@@ -126,7 +126,7 @@ public class StoneBeddingBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
     private static boolean isFuel(ItemStack stack) {
-        return stack.is(MEOTags.WOOD_CHIPS) || stack.is(MEOTags.LOG_BARKS);
+        return stack.is(MEOTags.Items.WOOD_CHIPS) || stack.is(MEOTags.Items.LOG_BARKS);
     }
     private static boolean isHoldingFuel(Player player) {
         return isFuel(player.getMainHandItem()) || isFuel(player.getOffhandItem());

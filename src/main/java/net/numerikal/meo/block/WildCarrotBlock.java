@@ -30,7 +30,7 @@ public class WildCarrotBlock extends CropBlock {
     }
 
     protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
-        return state.is(MEOTags.FERTILE_SOILS);
+        return state.is(MEOTags.Blocks.FERTILE_SOILS);
     }
     @Override
     protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {

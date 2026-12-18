@@ -22,6 +22,17 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item TALLOW = register(
+            MEOItemIds.TALLOW,
+            Item::new,
+            new Item.Properties()
+    );
+    public static final Item ASH = register(
+            MEOItemIds.ASH,
+            Item::new,
+            new Item.Properties()
+    );
+
     public static final Item ROUGH_SALT = register(
             MEOItemIds.ROUGH_SALT,
             Item::new,
@@ -245,6 +256,9 @@ public class MEOItems {
                 output.accept(MEOBlocks.SALT_CRUST);
                 output.accept(MEOItems.TABLE_SALT);
                 output.accept(MEOItems.ROUGH_SALT);
+
+                output.accept(MEOItems.ASH);
+                output.accept(MEOItems.TALLOW);
 
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);

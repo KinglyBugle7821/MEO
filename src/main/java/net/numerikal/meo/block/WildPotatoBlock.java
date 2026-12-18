@@ -31,7 +31,7 @@ public class WildPotatoBlock extends CropBlock {
 
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.is(MEOTags.FERTILE_SOILS);
+        return state.is(MEOTags.Blocks.FERTILE_SOILS);
     }
     @Override
     protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {

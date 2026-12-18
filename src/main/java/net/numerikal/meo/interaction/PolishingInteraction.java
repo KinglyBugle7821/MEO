@@ -47,7 +47,7 @@ public class PolishingInteraction {
 
     public static boolean isFacingStump(Level level, Player player) {
         return InteractionConditions.isFacingBlock(level, player,
-                state -> state.is(MEOTags.STUMPS)
+                state -> state.is(MEOTags.Blocks.STUMPS)
                         && state.hasProperty(StumpBlock.CAN_CRAFT)
                         && !state.getValue(StumpBlock.CAN_CRAFT));
     }

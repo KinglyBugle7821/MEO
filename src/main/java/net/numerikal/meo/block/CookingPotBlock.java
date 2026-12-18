@@ -30,6 +30,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.CookingPotBlockEntity;
 import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
@@ -109,7 +110,12 @@ public class CookingPotBlock extends BaseEntityBlock {
             boolean stackWaterBoiled = stack.getOrDefault(MEOComponents.IS_BOILED, false);
             boolean stackWaterSalty = stack.getOrDefault(MEOComponents.IS_SALTY, false);
             WaterQuality stackWaterQuality = stack.getOrDefault(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN);
-
+            int saltRequired = Math.round(be.waterAmount / 50f);
+            if (stack.is(MEOTags.Items.SALTS) && stack.count() >= saltRequired) {
+                be.salty = true;
+                stack.consume(saltRequired, player);
+                be.setChanged();
+            }
             //Water taking logic
             if (stackWaterAmount == 0 || be.waterAmount == CookingPotBlockEntity.MAX_WATER_AMOUNT){
                 int stateNewWaterAmount = (int) Math.max(be.waterAmount - 100, 0f);

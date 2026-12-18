@@ -1,0 +1,15 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "g": "meo:dried_grass_sheaf",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    " g ",
+    "gtg",
+    " g "
+  ],
+  "result": {
+    "id": "meo:bandage"
+  }
+}

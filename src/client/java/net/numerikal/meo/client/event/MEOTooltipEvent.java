@@ -20,6 +20,7 @@ public class MEOTooltipEvent {
             Float waterAmount = stack.get(MEOComponents.WATER_AMOUNT);
             WaterQuality waterQuality = stack.get(MEOComponents.WATER_QUALITY);
             Float spoilTime = stack.get(MEOComponents.SPOIL_TIME);
+            Float containerSpoilTime = stack.get(MEOComponents.CONTAINER_SPOIL_TIME);
             Boolean isSpoiled = stack.get(MEOComponents.IS_SPOILED);
             Boolean isBoiled = stack.get(MEOComponents.IS_BOILED);
             Boolean isSalty = stack.get(MEOComponents.IS_SALTY);
@@ -47,16 +48,17 @@ public class MEOTooltipEvent {
                 tooltip.add(Component.literal(isBoiledText).withStyle(ChatFormatting.GRAY));
                 tooltip.add(Component.literal(isSaltyText).withStyle(ChatFormatting.GRAY));
             }
-            if (spoilTime != null && isSpoiled != null){
-                int days = (int) Math.floor(spoilTime/4);
-                int hour = (int) Math.floor((spoilTime % 4) * 6);
-
-                String spoilTimeText = days + " days and less than " + hour + " hours ";
-
-                if (days > 0 || hour > 0){
-                    tooltip.add(Component.translatable("item.meo.food.spoil_time_info", spoilTimeText).withStyle(ChatFormatting.GRAY));
-                }
-                tooltip.add(Component.literal(isSpoiled ? "§4Spoiled" : "Not Spoiled Yet"));
+            if (spoilTime != null && containerSpoilTime != null && isSpoiled != null){
+                boolean inContainer = isInOpenContainer(stack);
+                int days = (int) Math.floor((inContainer ? containerSpoilTime : spoilTime) / 20);
+                int hours = (int) Math.floor(((inContainer ? containerSpoilTime : spoilTime) % 20) * 1.2f);
+                tooltip.add(Component.translatable("item.meo.food.spoil_time",
+                        stack.getDisplayName().getString(),
+                        days,
+                        hours
+                ).withStyle(ChatFormatting.GRAY));
+                tooltip.add(Component.literal(isSpoiled ? "Spoiled" : "Not Spoiled Yet")
+                        .withStyle(isSpoiled ? ChatFormatting.DARK_RED : ChatFormatting.GRAY));
             }
 
             addFoodTooltip(stack, Items.BREAD, tooltip, FoodNutrition.BREAD);
@@ -97,6 +99,21 @@ public class MEOTooltipEvent {
             addFoodTooltip(stack, Items.COOKED_MUTTON, tooltip, FoodNutrition.COOKED_MUTTON);
         });
     }
+
+    private boolean isInOpenContainer(ItemStack stack) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null) return false;
+
+        for (int i = 0; i < minecraft.player.getInventory().getContainerSize(); i++) {
+            if (minecraft.player.getInventory().getItem(i) == stack) return false;
+        }
+
+        for (var slot : minecraft.player.containerMenu.slots) {
+            if (slot.getItem() == stack) return true;
+        }
+        return false;
+    }
+
     private void addFoodTooltip(ItemStack stack, Item item, List<Component> tooltip, FoodNutrition foodNutrition){
         boolean shiftDown = GLFW.glfwGetKey(
                 Minecraft.getInstance().getWindow().handle(),

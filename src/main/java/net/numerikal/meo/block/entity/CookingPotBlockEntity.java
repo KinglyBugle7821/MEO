@@ -149,15 +149,15 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         return false;
     }
 
-    private CookingPotRecipeInput createInput(boolean hasWater) {
+    private CookingPotRecipeInput createInput(boolean hasWater, boolean hasSalt) {
         return new CookingPotRecipeInput(
                 this.getItem(0), this.getItem(1), this.getItem(2),
                 this.getItem(3), this.getItem(4), this.getItem(5),
-                hasWater
+                hasWater, hasSalt
         );
     }
 
-    private CookingPotRecipeInput createSingleInput(int slot, boolean hasWater) {
+    private CookingPotRecipeInput createSingleInput(int slot, boolean hasWater, boolean hasSalt) {
         ItemStack[] stacks = new ItemStack[CONTAINER_SIZE];
         for (int i = 0; i < CONTAINER_SIZE; i++) {
             stacks[i] = i == slot ? this.getItem(i) : ItemStack.EMPTY;
@@ -165,7 +165,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
         return new CookingPotRecipeInput(
                 stacks[0], stacks[1], stacks[2],
                 stacks[3], stacks[4], stacks[5],
-                hasWater
+                hasWater, hasSalt
         );
     }
 
@@ -174,7 +174,8 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
 
         boolean canCook = be.canCook(level, pos);
         boolean hasWater = be.waterAmount == CookingPotBlockEntity.MAX_WATER_AMOUNT;
-        CookingPotRecipeInput input = be.createInput(hasWater);
+        boolean hasSalt = be.salty;
+        CookingPotRecipeInput input = be.createInput(hasWater, hasSalt);
 
         boolean dirty = false;
         boolean sync = false;
@@ -234,7 +235,7 @@ public class CookingPotBlockEntity extends BlockEntity implements ImplementedCon
                     continue;
                 }
 
-                CookingPotRecipeInput singleInput = be.createSingleInput(slot, hasWater);
+                CookingPotRecipeInput singleInput = be.createSingleInput(slot, hasWater, hasSalt);
                 RecipeHolder<CookingPotRecipe> holder = level.getServer().getRecipeManager()
                         .getRecipeFor(MEORecipes.COOKING_POT_RECIPE_TYPE, singleInput, level)
                         .orElse(null);

@@ -28,8 +28,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.JugBlockEntity;
 import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
+import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOPotteryHandler;
 import net.numerikal.meo.util.WaterQuality;
@@ -73,7 +75,12 @@ public class JugBlock extends BaseEntityBlock {
 
         if (state.getValue(LID))
             return InteractionResult.TRY_WITH_EMPTY_HAND;
-
+        int saltRequired = Math.round(be.waterAmount / 50f);
+        if (stack.is(MEOTags.Items.SALTS) && stack.count() >= saltRequired) {
+            be.salty = true;
+            stack.consume(saltRequired, player);
+            be.setChanged();
+        }
         if (stack.has(MEOComponents.WATER_AMOUNT) && !state.getValue(LID)) {
             float stackWaterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
             boolean stackWaterBoiled = stack.getOrDefault(MEOComponents.IS_BOILED, false);

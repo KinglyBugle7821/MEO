@@ -10,6 +10,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
+import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.interaction.InteractionConditions;
 import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
@@ -91,7 +92,7 @@ public class MEONetworking {
                     if (!payload.active()) return;
                     ServerPlayer player = context.player();
                     if (!player.isAlive() || !player.getMainHandItem().is(Items.STICK)
-                            || !InteractionConditions.isLookingAtBlockTag(player.level(), player, 4.5, net.numerikal.meo.data.MEOTags.STUMPS)) return;
+                            || !InteractionConditions.isLookingAtBlockTag(player.level(), player, 4.5, MEOTags.Blocks.STUMPS)) return;
                     var pos = InteractionConditions.getFrontBlockPos(player);
                     if (player.level().getBlockEntity(pos) instanceof StumpBlockEntity stump) {
                         var tinder = stump.getItem(4);

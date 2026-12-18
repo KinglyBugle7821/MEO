@@ -123,16 +123,16 @@ public class MEOWoodBreakingEvent {
     }
 
     private int getAxeDegradationAmount(ItemStack tool) {
-        if (tool.is(MEOTags.WOOD_LEVEL_AXE)) return WOOD_DEGRADATION_AMOUNT;
-        if (tool.is(MEOTags.COPPER_LEVEL_AXE)) return COPPER_DEGRADATION_AMOUNT;
-        if (tool.is(MEOTags.IRON_LEVEL_AXE)) return IRON_DEGRADATION_AMOUNT;
+        if (tool.is(MEOTags.Items.WOOD_LEVEL_AXE)) return WOOD_DEGRADATION_AMOUNT;
+        if (tool.is(MEOTags.Items.COPPER_LEVEL_AXE)) return COPPER_DEGRADATION_AMOUNT;
+        if (tool.is(MEOTags.Items.IRON_LEVEL_AXE)) return IRON_DEGRADATION_AMOUNT;
         return 0;
     }
 
     private void spawnAxeDrops(ItemStack tool, BlockState state, boolean breakingLog, Item bark, Item woodChip, Level level, BlockPos pos) {
         if (!breakingLog) {
-            int chips = tool.is(MEOTags.IRON_LEVEL_AXE) ? 2
-                    : tool.is(MEOTags.COPPER_LEVEL_AXE) ? 1 : 0;
+            int chips = tool.is(MEOTags.Items.IRON_LEVEL_AXE) ? 2
+                    : tool.is(MEOTags.Items.COPPER_LEVEL_AXE) ? 1 : 0;
             spawnItem(bark, 1, level, pos);
             if (chips > 0) spawnItem(woodChip, chips, level, pos);
             return;
@@ -145,9 +145,9 @@ public class MEOWoodBreakingEvent {
             return;
         }
 
-        if (tool.is(MEOTags.WOOD_LEVEL_AXE)) {
+        if (tool.is(MEOTags.Items.WOOD_LEVEL_AXE)) {
             spawnItem(woodChip, 1, level, pos);
-        } else if (tool.is(MEOTags.COPPER_LEVEL_AXE)) {
+        } else if (tool.is(MEOTags.Items.COPPER_LEVEL_AXE)) {
             if (stage == 1) spawnItem(woodChip, 2, level, pos);
             else {
                 spawnItem(woodChip, 1, level, pos);
@@ -161,8 +161,8 @@ public class MEOWoodBreakingEvent {
     }
 
     public int logStumpHandler(BlockState state){
-        return state.is(MEOTags.BREAKING_LOGS) ? state.getValue(BreakingLogBlock.BREAKING_STAGE) :
-                state.is(MEOTags.BREAKING_STUMPS) ? state.getValue(BreakingStumpBlock.BREAKING_STAGE) : 0;
+        return state.is(MEOTags.Blocks.BREAKING_LOGS) ? state.getValue(BreakingLogBlock.BREAKING_STAGE) :
+                state.is(MEOTags.Blocks.BREAKING_STUMPS) ? state.getValue(BreakingStumpBlock.BREAKING_STAGE) : 0;
     }
     public boolean degradeLog(int degradationAmount, BlockState state, Block log, Block breakingLog, Level level, BlockPos pos, Player player){
         int degradation = state.is(log) ? degradationAmount :

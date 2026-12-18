@@ -90,11 +90,11 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(Blocks.PODZOL, createClumpDrop(Blocks.PODZOL, Blocks.DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
         add(Blocks.ROOTED_DIRT, createClumpDrop(Blocks.ROOTED_DIRT, Blocks.ROOTED_DIRT.asItem(), MEOItems.DIRT_CLUMP, 1f, 4f, ItemTags.SHOVELS));
 
-        add(Blocks.STONE, createClumpDrop(Blocks.STONE, Blocks.COBBLESTONE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.DIAMOND_LEVEL_PICKAXE));
-        add(Blocks.COBBLESTONE, createClumpDrop(Blocks.COBBLESTONE, Blocks.COBBLESTONE.asItem(), MEOItems.PEBBLE, 1f, 1f, MEOTags.DIAMOND_LEVEL_PICKAXE));
+        add(Blocks.STONE, createClumpDrop(Blocks.STONE, Blocks.COBBLESTONE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.Items.DIAMOND_LEVEL_PICKAXE));
+        add(Blocks.COBBLESTONE, createClumpDrop(Blocks.COBBLESTONE, Blocks.COBBLESTONE.asItem(), MEOItems.PEBBLE, 1f, 1f, MEOTags.Items.DIAMOND_LEVEL_PICKAXE));
 
-        add(Blocks.DEEPSLATE, createClumpDrop(Blocks.DEEPSLATE, Blocks.COBBLED_DEEPSLATE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.DIAMOND_LEVEL_PICKAXE));
-        add(Blocks.COBBLED_DEEPSLATE, createClumpDrop(Blocks.COBBLED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.DIAMOND_LEVEL_PICKAXE));
+        add(Blocks.DEEPSLATE, createClumpDrop(Blocks.DEEPSLATE, Blocks.COBBLED_DEEPSLATE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.Items.DIAMOND_LEVEL_PICKAXE));
+        add(Blocks.COBBLED_DEEPSLATE, createClumpDrop(Blocks.COBBLED_DEEPSLATE, Blocks.COBBLED_DEEPSLATE.asItem(), MEOItems.ROCK, 1f, 1f, MEOTags.Items.DIAMOND_LEVEL_PICKAXE));
 
         add(Blocks.GRANITE, createClumpDrop(Blocks.GRANITE, MEOItems.GRANITE_CHUNK, 1f, 4f, ItemTags.PICKAXES));
         add(Blocks.ANDESITE, createClumpDrop(Blocks.ANDESITE, MEOItems.ANDESITE_CHUNK, 1f, 4f, ItemTags.PICKAXES));

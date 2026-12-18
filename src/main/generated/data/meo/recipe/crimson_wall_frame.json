@@ -1,0 +1,17 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "c": "meo:crimson_wood_chip",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    " s ",
+    "sts",
+    "cs "
+  ],
+  "result": {
+    "count": 3,
+    "id": "meo:crimson_wall_frame"
+  }
+}

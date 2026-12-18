@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
+import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.registry.block.MEOBlocks;
 
@@ -19,17 +20,30 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        builder(DRIED_POTTERY)
+        builder(MEOTags.Blocks.ROOF_FRAMES)
+                .add(MEOBlockItemIds.OAK_ROOF_FRAME)
+                .add(MEOBlockItemIds.SPRUCE_ROOF_FRAME)
+                .add(MEOBlockItemIds.BIRCH_ROOF_FRAME)
+                .add(MEOBlockItemIds.JUNGLE_ROOF_FRAME)
+                .add(MEOBlockItemIds.ACACIA_ROOF_FRAME)
+                .add(MEOBlockItemIds.DARK_OAK_ROOF_FRAME)
+                .add(MEOBlockItemIds.MANGROVE_ROOF_FRAME)
+                .add(MEOBlockItemIds.CHERRY_ROOF_FRAME)
+                .add(MEOBlockItemIds.PALE_OAK_ROOF_FRAME)
+                .add(MEOBlockItemIds.CRIMSON_ROOF_FRAME)
+                .add(MEOBlockItemIds.PALE_OAK_ROOF_FRAME);
+
+        builder(MEOTags.Blocks.DRIED_POTTERY)
                 .add(MEOBlockItemIds.DRIED_CLAY_COOKING_POT)
                 .add(MEOBlockItemIds.DRIED_CLAY_JUG)
                 .add(MEOBlockItemIds.DRIED_CLAY_BOWL)
                 .add(MEOBlockItemIds.DRIED_CLAY_POTTERY_LID);
-        builder(UNFIRED_POTTERY)
+        builder(MEOTags.Blocks.UNFIRED_POTTERY)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_COOKING_POT)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_JUG)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_BOWL)
                 .add(MEOBlockItemIds.UNFIRED_CLAY_POTTERY_LID);
-        builder(TOXIC_BLOCKS)
+        builder(MEOTags.Blocks.TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
                 .add(BlockItemIds.POTENT_SULFUR)
                 .add(BlockItemIds.CINNABAR)
@@ -37,8 +51,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.BLACKSTONE)
                 .add(BlockItemIds.BASALT);
 
-        builder(STONE_BLOCKS)
-                .addTag(FRAGILE_STONE_BLOCKS)
+        builder(MEOTags.Blocks.STONE_BLOCKS)
+                .addTag(MEOTags.Blocks.FRAGILE_STONE_BLOCKS)
                 .add(BlockItemIds.STONE)
                 .add(MEOBlockItemIds.BREAKING_STONE)
                 .add(BlockItemIds.COBBLESTONE)
@@ -55,15 +69,15 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.IRON_ORE)
                 .add(BlockItemIds.LAPIS_ORE)
                 .add(BlockItemIds.REDSTONE_ORE)
-                .addTag(TOUGH_STONE_BLOCKS);
+                .addTag(MEOTags.Blocks.TOUGH_STONE_BLOCKS);
 
-        builder(FRAGILE_STONE_BLOCKS)
+        builder(MEOTags.Blocks.FRAGILE_STONE_BLOCKS)
                 .add(BlockItemIds.SANDSTONE)
                 .add(BlockItemIds.RED_SANDSTONE)
                 .add(BlockItemIds.TUFF)
                 .add(BlockItemIds.CALCITE);
 
-        builder(STURDY_STONE_BLOCKS)
+        builder(MEOTags.Blocks.STURDY_STONE_BLOCKS)
                 .add(BlockItemIds.STONE)
                 .add(MEOBlockItemIds.BREAKING_STONE)
                 .add(BlockItemIds.COBBLESTONE)
@@ -72,20 +86,20 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.DIORITE)
                 .add(BlockItemIds.DRIPSTONE_BLOCK)
                 .add(BlockItemIds.POINTED_DRIPSTONE)
-                .addTag(STONE_ORES)
-                .addTag(TOXIC_BLOCKS);
-        builder(TOUGH_STONE_BLOCKS)
+                .addTag(MEOTags.Blocks.STONE_ORES)
+                .addTag(MEOTags.Blocks.TOXIC_BLOCKS);
+        builder(MEOTags.Blocks.TOUGH_STONE_BLOCKS)
                 .add(BlockItemIds.DEEPSLATE)
                 .add(MEOBlockItemIds.BREAKING_DEEPSLATE)
                 .add(BlockItemIds.COBBLED_DEEPSLATE)
                 .add(BlockItemIds.OBSIDIAN)
                 .add(BlockItemIds.CRYING_OBSIDIAN)
-                .addTag(DEEPSLATE_ORES);
+                .addTag(MEOTags.Blocks.DEEPSLATE_ORES);
 
-        builder(FERTILE_SOILS)
+        builder(MEOTags.Blocks.FERTILE_SOILS)
                 .add(BlockItemIds.GRASS_BLOCK)
                 .add(BlockItemIds.FARMLAND);
-        builder(DIRTY_BLOCKS)
+        builder(MEOTags.Blocks.DIRTY_BLOCKS)
                 .add(BlockItemIds.DIRT)
                 .add(BlockItemIds.COARSE_DIRT)
                 .add(BlockItemIds.DIRT_PATH)
@@ -101,9 +115,9 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.RED_SAND)
                 .add(BlockItemIds.SOUL_SAND)
                 .add(BlockItemIds.SOUL_SOIL)
-                .addTag(FERTILE_SOILS);
+                .addTag(MEOTags.Blocks.FERTILE_SOILS);
 
-        builder(STONE_ORES)
+        builder(MEOTags.Blocks.STONE_ORES)
                 .add(BlockItemIds.COAL_ORE)
                 .add(BlockItemIds.COPPER_ORE)
                 .add(BlockItemIds.DIAMOND_ORE)
@@ -112,7 +126,7 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.IRON_ORE)
                 .add(BlockItemIds.LAPIS_ORE)
                 .add(BlockItemIds.REDSTONE_ORE);
-        builder(DEEPSLATE_ORES)
+        builder(MEOTags.Blocks.DEEPSLATE_ORES)
                 .add(BlockItemIds.DEEPSLATE_COAL_ORE)
                 .add(BlockItemIds.DEEPSLATE_COPPER_ORE)
                 .add(BlockItemIds.DEEPSLATE_DIAMOND_ORE)
@@ -121,11 +135,11 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.DEEPSLATE_IRON_ORE)
                 .add(BlockItemIds.DEEPSLATE_LAPIS_ORE)
                 .add(BlockItemIds.DEEPSLATE_REDSTONE_ORE);
-        builder(NETHER_ORES)
+        builder(MEOTags.Blocks.NETHER_ORES)
                 .add(BlockItemIds.NETHER_GOLD_ORE)
                 .add(BlockItemIds.NETHER_QUARTZ_ORE);
 
-        builder(BREAKING_STUMPS)
+        builder(MEOTags.Blocks.BREAKING_STUMPS)
                 .add(MEOBlockItemIds.BREAKING_OAK_STUMP)
                 .add(MEOBlockItemIds.BREAKING_SPRUCE_STUMP)
                 .add(MEOBlockItemIds.BREAKING_BIRCH_STUMP)
@@ -137,7 +151,7 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.BREAKING_PALE_OAK_STUMP)
                 .add(MEOBlockItemIds.BREAKING_WARPED_STUMP)
                 .add(MEOBlockItemIds.BREAKING_CRIMSON_STUMP);
-        builder(STUMPS)
+        builder(MEOTags.Blocks.STUMPS)
                 .add(MEOBlockItemIds.OAK_STUMP)
                 .add(MEOBlockItemIds.SPRUCE_STUMP)
                 .add(MEOBlockItemIds.BIRCH_STUMP)
@@ -149,7 +163,7 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.PALE_OAK_STUMP)
                 .add(MEOBlockItemIds.WARPED_STUMP)
                 .add(MEOBlockItemIds.CRIMSON_STUMP);
-        builder(BREAKING_LOGS)
+        builder(MEOTags.Blocks.BREAKING_LOGS)
                 .add(MEOBlockItemIds.BREAKING_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_SPRUCE_LOG)
                 .add(MEOBlockItemIds.BREAKING_BIRCH_LOG)
@@ -204,7 +218,7 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.BREAKING_DEEPSLATE)
                 .setReplace(false);
 
-        builder(PROCESSED_WOOD_BLOCKS)
+        builder(MEOTags.Blocks.PROCESSED_WOOD_BLOCKS)
                 //BUTTONS
                 .add(BlockItemIds.OAK_BUTTON)
                 .add(BlockItemIds.SPRUCE_BUTTON)

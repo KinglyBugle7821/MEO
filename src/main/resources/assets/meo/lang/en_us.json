@@ -1,4 +1,7 @@
 {
+  "item.meo.tallow": "Tallow",
+  "item.meo.ash": "Ash",
+
   "item.meo.rough_salt": "Rough Salt",
   "item.meo.table_salt": "Table Salt",
 
@@ -38,7 +41,7 @@
   "item.meo.water_pouch.amount_info": "%1$s mL of Water Left",
   "item.meo.water_pouch.quality_info": "Water Quality: %1$s",
 
-  "item.meo.food.spoil_time_info": "Spoils in %1$s",
+  "item.meo.food.spoil_time": "%1$s will spoil in: %2$s day(s) and %3$s hours",
 
   "item.meo.food.nutrition.carbohydrates": "Carbohydrates: %1$s",
   "item.meo.food.nutrition.proteins": "Proteins: %1$s",

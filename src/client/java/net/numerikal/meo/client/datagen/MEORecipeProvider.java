@@ -1,5 +1,6 @@
 package net.numerikal.meo.client.datagen;
 
+import com.google.common.collect.Maps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
@@ -13,16 +14,19 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOTags;
-import net.numerikal.meo.recipes.CookingPotRecipe;
+import net.numerikal.meo.recipes.GrillingRecipe;
+import net.numerikal.meo.recipes.PotteryFiringRecipe;
+import net.numerikal.meo.recipes.StumpRecipe;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
+import net.numerikal.meo.util.MEOClassifiers;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class MEORecipeProvider extends FabricRecipeProvider {
@@ -36,6 +40,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             @Override
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
+                Map<Character, Ingredient> key = Maps.newLinkedHashMap();
 
                 shaped(RecipeCategory.MISC, MEOBlocks.STONE_BEDDING, 1)
                         .pattern("bb")
@@ -49,7 +54,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .save(output);
                 shaped(RecipeCategory.MISC, MEOBlocks.CAMPFIRE_BASE, 1)
                         .pattern("bb")
-                        .define('b', MEOTags.LOG_BARKS)
+                        .define('b', MEOTags.Items.LOG_BARKS)
                         .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
                         .save(output);
                 shaped(RecipeCategory.MISC, MEOBlocks.THATCH, 2)
@@ -58,9 +63,13 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(MEOItems.DRIED_GRASS_SHEAF), has(MEOItems.DRIED_GRASS_SHEAF))
                         .save(output);
 
+                shapeless(RecipeCategory.MISC, MEOItems.TABLE_SALT, 1)
+                        .requires(MEOItems.ROUGH_SALT)
+                        .unlockedBy(getHasName(MEOItems.ROUGH_SALT), has(MEOItems.ROUGH_SALT))
+                        .save(output);
                 shapeless(RecipeCategory.MISC, MEOItems.TINDER_BUNDLE, 2)
-                        .requires(MEOTags.WOOD_CHIPS)
-                        .requires(MEOTags.LOG_BARKS)
+                        .requires(MEOTags.Items.WOOD_CHIPS)
+                        .requires(MEOTags.Items.LOG_BARKS)
                         .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
                         .save(output);
                 shapeless(RecipeCategory.MISC, Items.STICK, 2)
@@ -111,22 +120,241 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(MEOItems.RED_SAND_CLUMP), has(MEOItems.RED_SAND_CLUMP))
                         .save(output);
 
-                // A single-ingredient cooking pot recipe. Recipes like this act as
-                // the per-slot fallback when no composite meal matches.
-                ResourceKey<Recipe<?>> boiledBeefId = ResourceKey.create(Registries.RECIPE, MEO.id("boiled_beef"));
-                CookingPotRecipe boiledBeef = new CookingPotRecipe(
-                        List.of(Ingredient.of(Items.BEEF)),
-                        new ItemStackTemplate(Items.COOKED_BEEF),
-                        Optional.of(true),
-                        20 * 20,
-                        Optional.empty()
+                //Roof and wall frames
+                for (MEOClassifiers.Logs logs : MEOClassifiers.Logs.values()){
+                    ResourceKey<Recipe<?>> roofFramesId = ResourceKey.create(Registries.RECIPE, MEO.id(logs.getIdentifier() + "_roof_frame"));
+                    Block roofFrameBlock = roofFrameFor(logs);
+                    Item woodChipItem = woodChipFor(logs);
+                    key.put('s', Ingredient.of(Items.STICK));
+                    key.put('k', Ingredient.of(MEOItems.WOODEN_STAKE));
+                    key.put('t', Ingredient.of(MEOItems.TWINE));
+                    key.put('c', Ingredient.of(woodChipItem));
+                    StumpRecipe roofFrames = new StumpRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    "s  ",
+                                    "tk ",
+                                    "cts"
+                            ), new ItemStackTemplate(roofFrameBlock.asItem(), 3)
+                    );
+                    output.accept(roofFramesId, roofFrames, null);
+
+                    key.remove('k');
+
+                    ResourceKey<Recipe<?>> wallFramesId = ResourceKey.create(Registries.RECIPE, MEO.id(logs.getIdentifier() + "_wall_frame"));
+                    Block wallFrameBlock = wallFrameFor(logs);
+                    StumpRecipe wallFrames = new StumpRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    " s ",
+                                    "sts",
+                                    "cs "
+                            ), new ItemStackTemplate(wallFrameBlock.asItem(), 3)
+                    );
+                    output.accept(wallFramesId, wallFrames, null);
+                    key.clear();
+                }
+
+                //Arrow
+                key.put('a', Ingredient.of(MEOItems.FLINT_ARROWHEAD));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+                key.put('s', Ingredient.of(Items.STICK));
+                key.put('f', Ingredient.of(Items.FEATHER));
+
+                ResourceKey<Recipe<?>> arrowId = ResourceKey.create(Registries.RECIPE, MEO.id("arrow"));
+                StumpRecipe arrow = new StumpRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                "a ",
+                                "st",
+                                "f "
+                        ), new ItemStackTemplate(Items.ARROW, 2)
                 );
-                output.accept(boiledBeefId, boiledBeef, null);
+                output.accept(arrowId, arrow, null);
+                key.clear();
+
+                //Cookable food
+                for (MEOClassifiers.CookableFood cookableFood : MEOClassifiers.CookableFood.values()){
+                    ResourceKey<Recipe<?>> foodGrillingId = ResourceKey.create(Registries.RECIPE, MEO.id(cookableFood.getCookedFoodIdentifier() + "_from_" + cookableFood.getRawFoodIdentifier() + "_grilling"));
+                    GrillingRecipe food = new GrillingRecipe(
+                            new ItemStackTemplate(cookedFoodFor(cookableFood)),
+                            Ingredient.of(rawFoodFor(cookableFood))
+                    );
+                    output.accept(foodGrillingId, food, null);
+                }
+
+                //Flint headed tools except spear
+                for (MEOClassifiers.FlintHeadedTools flintHeadedTool : MEOClassifiers.FlintHeadedTools.values()) {
+                    key.put('h', Ingredient.of(flintToolHeadFor(flintHeadedTool)));
+                    key.put('t', Ingredient.of(MEOItems.TWINE));
+                    key.put('s', Ingredient.of(Items.STICK));
+
+                    ResourceKey<Recipe<?>> flintToolId = ResourceKey.create(Registries.RECIPE, MEO.id(flintHeadedTool.getIdentifier()));
+                    StumpRecipe flintTool = new StumpRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    "ht",
+                                    " s "
+                            ), new ItemStackTemplate(flintToolFor(flintHeadedTool))
+                    );
+                    output.accept(flintToolId, flintTool, null);
+                    key.clear();
+                }
+
+                //Flint Spear
+                key.put('h', Ingredient.of(MEOItems.FLINT_SPEAR_HEAD));
+                key.put('s', Ingredient.of(Items.STICK));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+
+                ResourceKey<Recipe<?>> flintSpearId = ResourceKey.create(Registries.RECIPE, MEO.id("flint_spear"));
+                StumpRecipe flintSpear = new StumpRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                " th",
+                                " st",
+                                "s  "
+                        ), new ItemStackTemplate(MEOItems.FLINT_SPEAR)
+                );
+                output.accept(flintSpearId, flintSpear, null);
+                key.clear();
+
+                //Bandage
+                key.put('g', Ingredient.of(MEOItems.DRIED_GRASS_SHEAF));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+                ResourceKey<Recipe<?>> bandageId = ResourceKey.create(Registries.RECIPE, MEO.id("bandage"));
+                StumpRecipe bandage = new StumpRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                " g ",
+                                "gtg",
+                                " g "
+                        ), new ItemStackTemplate((MEOItems.BANDAGE))
+                );
+                output.accept(bandageId, bandage, null);
+                key.clear();
+
+                for (MEOClassifiers.ClayPotteries clayPottery : MEOClassifiers.ClayPotteries.values()){
+                    ResourceKey<Recipe<?>> potteryId = ResourceKey.create(Registries.RECIPE, MEO.id(clayPottery.getIdentifier() + "_firing"));
+                    PotteryFiringRecipe pottery = new PotteryFiringRecipe(
+                            new ItemStackTemplate(clayPotteryFor(clayPottery).asItem()),
+                            Ingredient.of(driedClayPotteryFor(clayPottery))
+                    );
+                    output.accept(potteryId, pottery, null);
+                }
             }
         };
     }
+
+
+
+
     @Override
     public String getName() {
         return "MEORecipeProvider";
+    }
+    private Block driedClayPotteryFor(MEOClassifiers.ClayPotteries clayPotteries) {
+        return switch (clayPotteries) {
+            case CLAY_COOKING_POT -> MEOBlocks.DRIED_CLAY_COOKING_POT;
+            case CLAY_JUG -> MEOBlocks.DRIED_CLAY_JUG;
+            case CLAY_BOWL -> MEOBlocks.DRIED_CLAY_BOWL;
+            case CLAY_POTTERY_LID -> MEOBlocks.DRIED_CLAY_POTTERY_LID;
+        };
+    }
+    private Block clayPotteryFor(MEOClassifiers.ClayPotteries clayPotteries){
+        return switch (clayPotteries) {
+            case CLAY_COOKING_POT -> MEOBlocks.CLAY_COOKING_POT;
+            case CLAY_JUG -> MEOBlocks.CLAY_JUG;
+            case CLAY_BOWL -> MEOBlocks.CLAY_BOWL;
+            case CLAY_POTTERY_LID -> MEOBlocks.CLAY_POTTERY_LID;
+        };
+    }
+    private Item flintToolHeadFor(MEOClassifiers.FlintHeadedTools flintHeadedTools) {
+        return switch (flintHeadedTools) {
+            case FLINT_HATCHET -> MEOItems.FLINT_HATCHET_HEAD;
+            case FLINT_PICK -> MEOItems.FLINT_PICK_HEAD;
+            case FLINT_SPADE -> MEOItems.FLINT_SPADE_HEAD;
+            case FLINT_HOE -> MEOItems.FLINT_HOE_HEAD;
+            case FLINT_KNIFE -> MEOItems.FLINT_KNIFE_HEAD;
+        };
+    }
+    private Item flintToolFor(MEOClassifiers.FlintHeadedTools flintHeadedTools) {
+        return switch (flintHeadedTools) {
+            case FLINT_HATCHET -> MEOItems.FLINT_HATCHET;
+            case FLINT_PICK -> MEOItems.FLINT_PICK;
+            case FLINT_SPADE -> MEOItems.FLINT_SPADE;
+            case FLINT_HOE -> MEOItems.FLINT_HOE;
+            case FLINT_KNIFE -> MEOItems.FLINT_KNIFE;
+        };
+    }
+    private Item cookedFoodFor(MEOClassifiers.CookableFood cookableFood) {
+        return switch (cookableFood){
+            case COD -> Items.COOKED_COD;
+            case SALMON -> Items.COOKED_SALMON;
+            case CHICKEN -> Items.COOKED_CHICKEN;
+            case BEEF -> Items.COOKED_BEEF;
+            case PORKCHOP -> Items.COOKED_PORKCHOP;
+            case MUTTON -> Items.COOKED_MUTTON;
+            case RABBIT -> Items.COOKED_RABBIT;
+            case POTATO -> Items.BAKED_POTATO;
+            case KELP -> Items.DRIED_KELP;
+        };
+    }
+    private Item rawFoodFor(MEOClassifiers.CookableFood cookableFood){
+        return switch (cookableFood){
+            case COD -> Items.COD;
+            case SALMON -> Items.SALMON;
+            case CHICKEN -> Items.CHICKEN;
+            case BEEF -> Items.BEEF;
+            case PORKCHOP -> Items.PORKCHOP;
+            case MUTTON -> Items.MUTTON;
+            case RABBIT -> Items.RABBIT;
+            case POTATO -> Items.POTATO;
+            case KELP -> Items.KELP;
+        };
+    }
+    private Block wallFrameFor(MEOClassifiers.Logs logs) {
+        return switch (logs) {
+            case OAK -> MEOBlocks.OAK_WALL_FRAME;
+            case SPRUCE -> MEOBlocks.SPRUCE_WALL_FRAME;
+            case BIRCH -> MEOBlocks.BIRCH_WALL_FRAME;
+            case JUNGLE -> MEOBlocks.JUNGLE_WALL_FRAME;
+            case ACACIA -> MEOBlocks.ACACIA_WALL_FRAME;
+            case DARK_OAK -> MEOBlocks.DARK_OAK_WALL_FRAME;
+            case MANGROVE -> MEOBlocks.MANGROVE_WALL_FRAME;
+            case CHERRY -> MEOBlocks.CHERRY_WALL_FRAME;
+            case PALE_OAK -> MEOBlocks.PALE_OAK_WALL_FRAME;
+            case CRIMSON -> MEOBlocks.CRIMSON_WALL_FRAME;
+            case WARPED -> MEOBlocks.WARPED_WALL_FRAME;
+        };
+    }
+    private static Item woodChipFor(MEOClassifiers.Logs logs) {
+        return switch (logs) {
+            case OAK -> MEOItems.OAK_WOOD_CHIP;
+            case SPRUCE -> MEOItems.SPRUCE_WOOD_CHIP;
+            case BIRCH -> MEOItems.BIRCH_WOOD_CHIP;
+            case JUNGLE -> MEOItems.JUNGLE_WOOD_CHIP;
+            case ACACIA -> MEOItems.ACACIA_WOOD_CHIP;
+            case DARK_OAK -> MEOItems.DARK_OAK_WOOD_CHIP;
+            case MANGROVE -> MEOItems.MANGROVE_WOOD_CHIP;
+            case CHERRY -> MEOItems.CHERRY_WOOD_CHIP;
+            case PALE_OAK -> MEOItems.PALE_OAK_WOOD_CHIP;
+            case CRIMSON -> MEOItems.CRIMSON_WOOD_CHIP;
+            case WARPED -> MEOItems.WARPED_WOOD_CHIP;
+        };
+    }
+    private static Block roofFrameFor(MEOClassifiers.Logs logs) {
+        return switch (logs) {
+            case OAK -> MEOBlocks.OAK_ROOF_FRAME;
+            case SPRUCE -> MEOBlocks.SPRUCE_ROOF_FRAME;
+            case BIRCH -> MEOBlocks.BIRCH_ROOF_FRAME;
+            case JUNGLE -> MEOBlocks.JUNGLE_ROOF_FRAME;
+            case ACACIA -> MEOBlocks.ACACIA_ROOF_FRAME;
+            case DARK_OAK -> MEOBlocks.DARK_OAK_ROOF_FRAME;
+            case MANGROVE -> MEOBlocks.MANGROVE_ROOF_FRAME;
+            case CHERRY -> MEOBlocks.CHERRY_ROOF_FRAME;
+            case PALE_OAK -> MEOBlocks.PALE_OAK_ROOF_FRAME;
+            case CRIMSON -> MEOBlocks.CRIMSON_ROOF_FRAME;
+            case WARPED -> MEOBlocks.WARPED_ROOF_FRAME;
+        };
     }
 }

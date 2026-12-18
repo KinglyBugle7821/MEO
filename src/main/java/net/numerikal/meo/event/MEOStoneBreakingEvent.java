@@ -43,13 +43,13 @@ public class MEOStoneBreakingEvent {
                 Block stone = entry.stone();
                 Block breakingStone = entry.breakingStone();
                 Block cobblestone = entry.cobblestone();
-                if (tool.is(MEOTags.WOOD_LEVEL_PICKAXE))
+                if (tool.is(MEOTags.Items.WOOD_LEVEL_PICKAXE))
                     return degradeStone(WOOD_DEGRADATION_AMOUNT, state, stone, cobblestone, breakingStone, level, pos, player);
-                else if (tool.is(MEOTags.COPPER_LEVEL_PICKAXE))
+                else if (tool.is(MEOTags.Items.COPPER_LEVEL_PICKAXE))
                     return degradeStone(COPPER_DEGRADATION_AMOUNT, state, stone, cobblestone, breakingStone, level, pos, player);
-                else if (tool.is(MEOTags.IRON_LEVEL_PICKAXE))
+                else if (tool.is(MEOTags.Items.IRON_LEVEL_PICKAXE))
                     return degradeStone(IRON_DEGRADATION_AMOUNT, state, stone, cobblestone, breakingStone, level, pos, player);
-                else if (tool.is(MEOTags.DIAMOND_LEVEL_PICKAXE)) return true;
+                else if (tool.is(MEOTags.Items.DIAMOND_LEVEL_PICKAXE)) return true;
                 else
                     return degradeStone(WOOD_DEGRADATION_AMOUNT, state, stone, cobblestone, breakingStone, level, pos, player);
             }
@@ -59,13 +59,13 @@ public class MEOStoneBreakingEvent {
             ItemStack tool = player.getMainHandItem();
 
             if (!hasSilkTouch(tool, level)) {
-                if (state.is(MEOTags.STONE_ORES)) {
+                if (state.is(MEOTags.Blocks.STONE_ORES)) {
                     level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
                 }
-                if (state.is(MEOTags.DEEPSLATE_ORES)) {
+                if (state.is(MEOTags.Blocks.DEEPSLATE_ORES)) {
                     level.setBlock(pos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_ALL);
                 }
-                if (state.is(MEOTags.NETHER_ORES)) {
+                if (state.is(MEOTags.Blocks.NETHER_ORES)) {
                     level.setBlock(pos, Blocks.NETHERRACK.defaultBlockState(), Block.UPDATE_ALL);
                 }
             }

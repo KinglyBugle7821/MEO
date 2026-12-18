@@ -28,8 +28,8 @@ import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
 public class JugBlockEntity extends BlockEntity {
-    private static final int BOILING_TIME = 20 * 60 * 1; // turn to 3
-    private static final int EVAPORATING_TIME = 20 * 60 * 2; // turn to 10
+    private static final int BOILING_TIME = 20 * 60 * 3;
+    private static final int EVAPORATING_TIME = 20 * 60 * 10;
     public static final int MAX_WATER_AMOUNT = 200;
     private boolean isBoiling = false;
     private boolean isEvaporating = false;

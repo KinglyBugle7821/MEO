@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 
 public record CookingPotRecipeInput(ItemStack input1, ItemStack input2, ItemStack input3,
                                     ItemStack input4, ItemStack input5, ItemStack input6,
-                                    boolean hasWater) implements RecipeInput {
+                                    boolean hasWater, boolean hasSalt) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return switch (index) {

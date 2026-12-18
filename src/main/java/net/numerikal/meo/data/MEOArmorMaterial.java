@@ -25,7 +25,7 @@ public class MEOArmorMaterial {
             SoundEvents.ARMOR_EQUIP_IRON,
             2.0F,
             0.0F,
-            MEOTags.STEEL_MATERIAL,
+            MEOTags.Items.STEEL_MATERIAL,
             STEEL_ARMOR_MATERIAL_KEY
     );
 }

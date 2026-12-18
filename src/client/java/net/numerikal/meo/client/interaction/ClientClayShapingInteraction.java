@@ -45,7 +45,7 @@ public class ClientClayShapingInteraction extends ClientInteraction {
 
         boolean isPotteryPresent =
                 (tableState.getValue(ClayTableBlock.POTTERY_TYPE) != PotteryTypes.BLANK) ||
-                        (potteryState.is(MEOTags.UNFIRED_POTTERY) && tableState.getValue(ClayTableBlock.POTTERY_TYPE) == PotteryTypes.BLANK);
+                        (potteryState.is(MEOTags.Blocks.UNFIRED_POTTERY) && tableState.getValue(ClayTableBlock.POTTERY_TYPE) == PotteryTypes.BLANK);
 
         return client.level != null
                 && InteractionConditions.isFacingBlock(client.level, player, MEOBlocks.CLAY_TABLE)

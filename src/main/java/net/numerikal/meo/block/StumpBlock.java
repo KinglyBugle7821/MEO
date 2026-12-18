@@ -132,10 +132,10 @@ public class StumpBlock extends BaseEntityBlock implements UpSelectableSlotConta
         }
     }
     private boolean isCorrectTool(ItemStack result, ItemStack playerStack) {
-        boolean requiresAxe = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_AXE);
-        boolean requiresPickaxe = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_PICKAXE);
-        boolean requiresShovel = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_SHOVEL);
-        boolean requiresSword = result.is(MEOTags.STUMP_CRAFTING_REQUIRES_SWORD);
+        boolean requiresAxe = result.is(MEOTags.Items.STUMP_CRAFTING_REQUIRES_AXE);
+        boolean requiresPickaxe = result.is(MEOTags.Items.STUMP_CRAFTING_REQUIRES_PICKAXE);
+        boolean requiresShovel = result.is(MEOTags.Items.STUMP_CRAFTING_REQUIRES_SHOVEL);
+        boolean requiresSword = result.is(MEOTags.Items.STUMP_CRAFTING_REQUIRES_SWORD);
 
         if (!requiresAxe && !requiresPickaxe && !requiresShovel && !requiresSword) return true;
         return (requiresAxe && playerStack.is(ItemTags.AXES))

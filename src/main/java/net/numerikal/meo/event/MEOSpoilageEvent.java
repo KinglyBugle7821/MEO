@@ -36,15 +36,15 @@ public class MEOSpoilageEvent {
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
 
-            if (stack.is(MEOTags.FOODS_THAT_SPOIL)) {
+            if (stack.is(MEOTags.Items.FOODS_THAT_SPOIL)) {
                 if (initializeSpoilTime(stack)) {
                     modified = true;
                 }
 
                 if (stack.isEmpty()) continue;
 
-                if (level.getGameTime() % (20 * 60 * 10) == 0) {
-                    if (reduceSpoilTime(stack)) {
+                if (level.getGameTime() % (20 * 60) == 0) {
+                    if (reduceSpoilTime(stack, true)) {
                         modified = true;
                     }
                 }
@@ -72,13 +72,13 @@ public class MEOSpoilageEvent {
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
 
-            if (stack.is(MEOTags.FOODS_THAT_SPOIL)){
+            if (stack.is(MEOTags.Items.FOODS_THAT_SPOIL)){
                 if (initializeSpoilTime(stack)) {
                     modified = true;
                 }
 
-                if (player.level().getGameTime() % (20 * 60 * 5) == 0){
-                    if (reduceSpoilTime(stack)) {
+                if (player.level().getGameTime() % (20 * 60) == 0){
+                    if (reduceSpoilTime(stack, false)) {
                         modified = true;
                     }
                 }
@@ -90,54 +90,53 @@ public class MEOSpoilageEvent {
     }
     private static boolean initializeSpoilTime(ItemStack stack) {
         boolean modified = false;
-        modified |= setSpoilTime(Items.RABBIT_STEW, 1 * 4f, stack);
 
-        modified |= setSpoilTime(Items.SUSPICIOUS_STEW, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_PORKCHOP, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_BEEF, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.BEETROOT_SOUP, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_CHICKEN, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_MUTTON, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_SALMON, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.MUSHROOM_STEW, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_COD, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKED_RABBIT, 1 * 4f, stack);
+        modified |= setSpoilTime(Items.BEEF, 3 * 20f, 4 * 20f, stack);
+        modified |= setSpoilTime(Items.PORKCHOP, 3 * 20f, 4 * 20f, stack);
+        modified |= setSpoilTime(Items.RABBIT, 2 * 20f, 3 * 20f, stack);
+        modified |= setSpoilTime(Items.CHICKEN, 2 * 20f, 3 * 20f, stack);
+        modified |= setSpoilTime(Items.MUTTON, 3 * 20f, 4 * 20f, stack);
+        modified |= setSpoilTime(Items.COD, 2 * 20f, 3 * 20f, stack);
+        modified |= setSpoilTime(Items.SALMON, 2 * 20f, 3 * 20f, stack);
+        modified |= setSpoilTime(Items.TROPICAL_FISH, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.PUFFERFISH, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_BEEF, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_PORKCHOP, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_RABBIT, 4 * 20f, 6 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_CHICKEN, 4 * 20f, 6 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_MUTTON, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_COD, 4 * 20f, 6 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKED_SALMON, 4 * 20f, 6 * 20f, stack);
+        modified |= setSpoilTime(Items.APPLE, 10 * 20f, 14 * 20f, stack);
+        modified |= setSpoilTime(Items.CARROT, 10 * 20f, 14 * 20f, stack);
+        modified |= setSpoilTime(Items.BEETROOT, 10 * 20f, 14 * 20f, stack);
+        modified |= setSpoilTime(Items.POTATO, 14 * 20f, 20 * 20f, stack);
+        modified |= setSpoilTime(Items.MELON_SLICE, 4 * 20f, 5 * 20f, stack);
+        modified |= setSpoilTime(Items.GLOW_BERRIES, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.SWEET_BERRIES, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.CHORUS_FRUIT, 10 * 20f, 14 * 20f, stack);
+        modified |= setSpoilTime(Items.BAKED_POTATO, 4 * 20f, 6 * 20f, stack);
+        modified |= setSpoilTime(Items.BREAD, 7 * 20f, 10 * 20f, stack);
+        modified |= setSpoilTime(Items.PUMPKIN_PIE, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.CAKE, 5 * 20f, 7 * 20f, stack);
+        modified |= setSpoilTime(Items.RABBIT_STEW, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.MUSHROOM_STEW, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.BEETROOT_SOUP, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.SUSPICIOUS_STEW, 1 * 20f, 2 * 20f, stack);
+        modified |= setSpoilTime(Items.COOKIE, 14 * 20f, 20 * 20f, stack);
+        modified |= setSpoilTime(Items.DRIED_KELP, 30 * 20f, 45 * 20f, stack);
 
-        modified |= setSpoilTime(Items.BEEF, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.PORKCHOP, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.RABBIT, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.CHICKEN, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.COD, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.MUTTON, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.SALMON, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.PUFFERFISH, 1 * 4f, stack);
-        modified |= setSpoilTime(Items.TROPICAL_FISH, 1 * 4f, stack);
-
-        modified |= setSpoilTime(Items.APPLE, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.CHORUS_FRUIT, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.CARROT, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.GLOW_BERRIES, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.MELON_SLICE, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.SWEET_BERRIES, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.BEETROOT, 2 * 4f, stack);
-        modified |= setSpoilTime(Items.POTATO, 2 * 4f, stack);
-
-        modified |= setSpoilTime(Items.PUMPKIN_PIE, 4 * 4f, stack);
-        modified |= setSpoilTime(Items.COOKIE, 4 * 4f, stack);
-        modified |= setSpoilTime(Items.DRIED_KELP, 4 * 4f, stack);
-        modified |= setSpoilTime(Items.BAKED_POTATO, 4 * 4f, stack);
-        modified |= setSpoilTime(Items.BREAD, 4 * 4f, stack);
-        modified |= setSpoilTime(Items.CAKE, 4 * 4f, stack);
         return modified;
     }
 
-    private static boolean reduceSpoilTime(ItemStack stack) {
-        float prevSpoilTime = stack.getOrDefault(MEOComponents.SPOIL_TIME, 1f);
+    private static boolean reduceSpoilTime(ItemStack stack, boolean container) {
+        var component = container ? MEOComponents.CONTAINER_SPOIL_TIME : MEOComponents.SPOIL_TIME;
+        float prevSpoilTime = stack.getOrDefault(component, 1f);
         boolean prevSpoiled = stack.getOrDefault(MEOComponents.IS_SPOILED, false);
         float spoilTime = Math.max(0, prevSpoilTime - 1);
         boolean changed = false;
         if (Float.compare(spoilTime, prevSpoilTime) != 0) {
-            stack.set(MEOComponents.SPOIL_TIME, spoilTime);
+            stack.set(component, spoilTime);
             changed = true;
         }
         if (spoilTime <= 0 && !prevSpoiled) {
@@ -147,12 +146,22 @@ public class MEOSpoilageEvent {
         return changed;
     }
 
-    public static boolean setSpoilTime(Item food, float spoilTime, ItemStack stack){
-        if ((!stack.has(MEOComponents.SPOIL_TIME) && !stack.has(MEOComponents.IS_SPOILED)) && stack.is(food)){
-            stack.set(MEOComponents.SPOIL_TIME, spoilTime);
-            stack.set(MEOComponents.IS_SPOILED, false);
-            return true;
+    public static boolean setSpoilTime(Item food, float inventorySpoilTime, float containerSpoilTime, ItemStack stack){
+        if (!stack.is(food)) return false;
+        boolean modified = false;
+        if (!stack.has(MEOComponents.SPOIL_TIME)) {
+            stack.set(MEOComponents.SPOIL_TIME, inventorySpoilTime);
+            modified = true;
         }
-        return false;
+        if (!stack.has(MEOComponents.CONTAINER_SPOIL_TIME)) {
+            stack.set(MEOComponents.CONTAINER_SPOIL_TIME, containerSpoilTime);
+            modified = true;
+        }
+        if (!stack.has(MEOComponents.IS_SPOILED)) {
+            stack.set(MEOComponents.IS_SPOILED, false);
+            modified = true;
+        }
+        return modified;
     }
 }
+
