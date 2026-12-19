@@ -272,10 +272,13 @@ public class MEOItems {
                 output.accept(MEOItems.SMOKED_RABBIT);
 
                 output.accept(MEOItems.WOODEN_MESH);
+                output.accept(MEOItems.FRAME_LOOM);
 
                 MEOItems.ROUGH_WOOL.forEach(output::accept);
                 MEOItems.YARN.forEach(output::accept);
                 MEOItems.WOVEN_CLOTH.forEach(output::accept);
+
+                output.accept(MEOBlocks.WOVEN_BASKET);
 
                 output.accept(MEOItems.ASH);
                 output.accept(MEOItems.TALLOW);

@@ -6,6 +6,8 @@ import net.minecraft.world.item.BlockItem;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId WOVEN_BASKET = create("woven_basket");
+
     public static final BlockItemId SALT_CRUST = create("salt_crust");
     public static final BlockItemId STONE_BEDDING = create("stone_bedding");
 

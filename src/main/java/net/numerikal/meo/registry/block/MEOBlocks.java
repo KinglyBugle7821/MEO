@@ -17,6 +17,16 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block WOVEN_BASKET = registerBlockItem(
+            MEOBlockItemIds.WOVEN_BASKET,
+            WovenBasketBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
     public static final Block SALT_CRUST = registerBlockItem(
             MEOBlockItemIds.SALT_CRUST,
             SaltCrustBlock::new,

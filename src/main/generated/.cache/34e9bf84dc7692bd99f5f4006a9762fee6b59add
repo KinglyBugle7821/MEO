@@ -27,6 +27,7 @@ fdde4e1a0b67d037bc3b68d2b8eb3dbe8a4c48f9 data/meo/loot_table/blocks/unfired_clay
 56deb107274aff5fff17949389f8b202230c81df data/meo/loot_table/blocks/unfired_clay_pottery_lid.json
 72bb9f3bb2f09d6c93e96cc90050b01cc50a3b53 data/meo/loot_table/blocks/wild_carrot.json
 08f3fb3e541651db3b1e347d2c30926051e83642 data/meo/loot_table/blocks/wild_potato.json
+396f5295859245bfcfe236d1137c7144fac0eacf data/meo/loot_table/blocks/woven_basket.json
 6e1f8812b36e4599f7350e553401e8195e9a2ee6 data/minecraft/loot_table/blocks/acacia_log.json
 a749736622fc0b8148522cd9ec823f634fd49d7d data/minecraft/loot_table/blocks/acacia_wood.json
 6ec5248ea240467295639bf1820bc75ab00d5683 data/minecraft/loot_table/blocks/andesite.json

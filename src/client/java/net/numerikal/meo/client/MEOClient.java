@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.client.managers.animation.PlayerAnimationRegistry;
@@ -17,7 +18,9 @@ import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.network.ClientEasyNetworking;
 import net.numerikal.meo.client.renderer.*;
 import net.numerikal.meo.client.renderer.CoughCameraShake;
+import net.numerikal.meo.client.screen.WovenBasketScreen;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.registry.misc.MEOMenuTypes;
 
 public class MEOClient implements ClientModInitializer {
 	@Override
@@ -77,5 +80,8 @@ public class MEOClient implements ClientModInitializer {
 		HudElementRegistry.addFirst(MEO.id("injury_gui"), MEOInjuryGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("knapping_gui"), MEOKnappingGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("attributes_gui"), MEOAttributesGUI.hudLayer());
+
+		MenuScreens.register(MEOMenuTypes.WOVEN_BASKET, WovenBasketScreen::new);
+
 	}
 }

@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.numerikal.meo.MEO;
+import net.numerikal.meo.block.WovenBasketBlock;
 import net.numerikal.meo.block.entity.*;
 
 public class MEOBlockEntities {
@@ -39,6 +40,9 @@ public class MEOBlockEntities {
             register("jug", JugBlockEntity::new, MEOBlocks.CLAY_JUG);
     public static final BlockEntityType<BowlBlockEntity> BOWL_BLOCK_ENTITY =
             register("bowl", BowlBlockEntity::new, MEOBlocks.CLAY_BOWL);
+    public static final BlockEntityType<WovenBasketBlockEntity> WOVEN_BASKET_BLOCK_ENTITY =
+            register("woven_basket", WovenBasketBlockEntity::new, MEOBlocks.WOVEN_BASKET);
+
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,
             FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,

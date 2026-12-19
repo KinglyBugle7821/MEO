@@ -344,8 +344,22 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                             Optional.empty()
                     );
                     output.accept(yarnRecoloringRecipeId, yarnRecoloringRecipe, null);
-
                 }
+
+                key.put('s', Ingredient.of(MEOItems.DRIED_GRASS_SHEAF));
+                key.put('m', Ingredient.of(MEOItems.WOODEN_MESH));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+                ResourceKey<Recipe<?>> wovenBasketId = ResourceKey.create(Registries.RECIPE, MEO.id("woven_basket"));
+                StumpRecipe wovenBasket = new StumpRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                "sts",
+                                "tmt",
+                                "sts"
+                        ), new ItemStackTemplate(MEOBlocks.WOVEN_BASKET.asItem())
+                );
+                output.accept(wovenBasketId, wovenBasket, null);
+                key.clear();
             }
         };
     }

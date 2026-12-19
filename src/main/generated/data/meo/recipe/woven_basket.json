@@ -1,0 +1,16 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "m": "meo:wooden_mesh",
+    "s": "meo:dried_grass_sheaf",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    "sts",
+    "tmt",
+    "sts"
+  ],
+  "result": {
+    "id": "meo:woven_basket"
+  }
+}
