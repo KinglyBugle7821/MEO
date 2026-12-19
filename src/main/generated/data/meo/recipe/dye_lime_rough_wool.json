@@ -1,0 +1,29 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 400,
+  "ingredients": [
+    [
+      "meo:white_rough_wool",
+      "meo:orange_rough_wool",
+      "meo:magenta_rough_wool",
+      "meo:light_blue_rough_wool",
+      "meo:yellow_rough_wool",
+      "meo:pink_rough_wool",
+      "meo:gray_rough_wool",
+      "meo:light_gray_rough_wool",
+      "meo:cyan_rough_wool",
+      "meo:purple_rough_wool",
+      "meo:blue_rough_wool",
+      "meo:brown_rough_wool",
+      "meo:green_rough_wool",
+      "meo:red_rough_wool",
+      "meo:black_rough_wool"
+    ],
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "id": "meo:lime_rough_wool"
+  },
+  "salt": false,
+  "water": true
+}

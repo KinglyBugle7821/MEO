@@ -63,10 +63,12 @@ public class MEOMiniHelper {
         return hit.getType() == HitResult.Type.BLOCK;
     }
     public static void playAnimation(Player player, Level level, int animationKey){
-        ServerPlayNetworking.send(
-                (ServerPlayer) player,
-                new PlayerAnimationPayload(player.getId(), animationKey)
-        );
+        if (player instanceof ServerPlayer serverPlayer) {
+            ServerPlayNetworking.send(
+                    serverPlayer,
+                    new PlayerAnimationPayload(player.getId(), animationKey)
+            );
+        }
         var payload = new PlayerAnimationPayload(player.getId(), animationKey);
         if (!(level instanceof ServerLevel serverLevel)) return;
         for (ServerPlayer viewer : serverLevel.players()) {

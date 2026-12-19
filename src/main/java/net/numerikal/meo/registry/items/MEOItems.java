@@ -26,8 +26,11 @@ import java.util.function.Function;
 
 public class MEOItems {
     public static final ColorCollection<Item> ROUGH_WOOL = ColorCollection.registerItems(MEOItemIds.ROUGH_WOOL, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
+    public static final ColorCollection<Item> YARN = ColorCollection.registerItems(MEOItemIds.YARN, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
+    public static final ColorCollection<Item> WOVEN_CLOTH = ColorCollection.registerItems(MEOItemIds.WOVEN_CLOTH, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
 
     public static final Item WOODEN_MESH = register(MEOItemIds.WOODEN_MESH, Item::new, new Item.Properties());
+    public static final Item FRAME_LOOM = register(MEOItemIds.FRAME_LOOM, FrameLoomItem::new, new Item.Properties());
 
     public static final Item SMOKED_BEEF = register(MEOItemIds.SMOKED_BEEF, Item::new, new Item.Properties().food(MEOFoods.SMOKED_BEEF));
     public static final Item SMOKED_PORKCHOP = register(MEOItemIds.SMOKED_PORKCHOP, Item::new, new Item.Properties().food(MEOFoods.SMOKED_PORKCHOP));
@@ -271,6 +274,8 @@ public class MEOItems {
                 output.accept(MEOItems.WOODEN_MESH);
 
                 MEOItems.ROUGH_WOOL.forEach(output::accept);
+                MEOItems.YARN.forEach(output::accept);
+                MEOItems.WOVEN_CLOTH.forEach(output::accept);
 
                 output.accept(MEOItems.ASH);
                 output.accept(MEOItems.TALLOW);

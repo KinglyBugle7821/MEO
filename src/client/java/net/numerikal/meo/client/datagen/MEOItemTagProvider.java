@@ -6,11 +6,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.registry.items.MEOItemIds;
 import net.numerikal.meo.registry.items.MEOItems;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
@@ -21,6 +23,13 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        List<Item> roughWools = MEOItems.ROUGH_WOOL.asList();
+        for (int dyeIndex = 0; dyeIndex < roughWools.size(); dyeIndex++) {
+            builder(MEOTags.Items.ROUGH_WOOLS)
+                    .add(MEOItemIds.ROUGH_WOOL.asList().get(dyeIndex));
+            builder(MEOTags.Items.YARNS)
+                    .add(MEOItemIds.YARN.asList().get(dyeIndex));
+        }
         builder(MEOTags.Items.SALTS)
                 .add(MEOItemIds.ROUGH_SALT)
                 .add(MEOItemIds.TABLE_SALT);

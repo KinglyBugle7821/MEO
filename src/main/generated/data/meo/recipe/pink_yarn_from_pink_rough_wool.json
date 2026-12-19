@@ -1,0 +1,12 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "w": "meo:pink_rough_wool"
+  },
+  "pattern": [
+    "www"
+  ],
+  "result": {
+    "id": "meo:pink_yarn"
+  }
+}

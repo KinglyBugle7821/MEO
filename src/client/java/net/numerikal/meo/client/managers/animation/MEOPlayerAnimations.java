@@ -45,4 +45,8 @@ public class MEOPlayerAnimations {
     public static final Identifier BOWL_MIXING_START = MEO.id("bowl_mixing_start");
     public static final Identifier BOWL_MIXING = MEO.id("bowl_mixing");
     public static final Identifier BOWL_MIXING_END = MEO.id("bowl_mixing_stop");
+
+    public static final Identifier FRAME_LOOM_USE_START = MEO.id("frame_loom_use_start");
+    public static final Identifier FRAME_LOOM_USE = MEO.id("frame_loom_use");
+    public static final Identifier FRAME_LOOM_USE_STOP = MEO.id("frame_loom_use_stop");
 }

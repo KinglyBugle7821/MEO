@@ -8,7 +8,11 @@ import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> FRAME_LOOM =  create("frame_loom");
+
     public static final ColorCollection<ResourceKey<Item>> ROUGH_WOOL = MEOItemIds.createSimpleColored("rough_wool");
+    public static final ColorCollection<ResourceKey<Item>> YARN = MEOItemIds.createSimpleColored("yarn");
+    public static final ColorCollection<ResourceKey<Item>> WOVEN_CLOTH = MEOItemIds.createSimpleColored("woven_cloth");
 
     public static final ResourceKey<Item> WOODEN_MESH = create("wooden_mesh");
 

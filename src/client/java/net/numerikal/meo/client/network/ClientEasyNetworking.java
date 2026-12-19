@@ -80,6 +80,10 @@ public class ClientEasyNetworking {
                         case 20 -> MEOPlayerAnimations.BOWL_MIXING_START;
                         case 21 -> MEOPlayerAnimations.BOWL_MIXING;
                         case 22 -> MEOPlayerAnimations.BOWL_MIXING_END;
+
+                        case 23 -> MEOPlayerAnimations.FRAME_LOOM_USE_START;
+                        case 24 -> MEOPlayerAnimations.FRAME_LOOM_USE;
+                        case 25 -> MEOPlayerAnimations.FRAME_LOOM_USE_STOP;
                         default -> null;
                     };
 

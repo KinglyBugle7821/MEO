@@ -9,6 +9,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -24,8 +25,11 @@ import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.util.MEOClassifiers;
 
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 public class MEORecipeProvider extends FabricRecipeProvider {
     public MEORecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
@@ -199,7 +203,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                             ShapedRecipePattern.of(
                                     key,
                                     "ht",
-                                    " s "
+                                    " s"
                             ), new ItemStackTemplate(flintToolFor(flintHeadedTool))
                     );
                     output.accept(flintToolId, flintTool, null);
@@ -287,6 +291,61 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     );
                     output.accept(cookingFoodId, cookingFood, null);
                 }
+
+                for (DyeColor color : DyeColor.values()) {
+                    Item roughWool = MEOItems.ROUGH_WOOL.pick(color);
+                    key.put('w', Ingredient.of(roughWool));
+                    ResourceKey<Recipe<?>> yarnRecipeId = ResourceKey.create(Registries.RECIPE, MEO.id(color.getName() + "_yarn_from_"+ color.getName() +"_rough_wool"));
+                    StumpRecipe yarn = new StumpRecipe(
+                            ShapedRecipePattern.of(key, "www"),
+                            new ItemStackTemplate(MEOItems.YARN.pick(color))
+                    );
+                    output.accept(yarnRecipeId, yarn, null);
+                    key.clear();
+
+                }
+
+                List<Item> dyes = Items.DYE.asList();
+                List<Item> roughWools = MEOItems.ROUGH_WOOL.asList();
+                List<Item> yarns = MEOItems.YARN.asList();
+                for (int dyeIndex = 0; dyeIndex < dyes.size(); ++dyeIndex) {
+                    Item dye = dyes.get(dyeIndex);
+
+                    Item dyedRoughWool = roughWools.get(dyeIndex);
+                    Stream<Item> sourceRoughWools = roughWools.stream().filter(item -> !item.equals(dyedRoughWool));
+
+                    ResourceKey<Recipe<?>> roughWoolRecoloringRecipeId = ResourceKey.create(
+                            Registries.RECIPE,
+                            MEO.id("dye_" + DyeColor.values()[dyeIndex].getName() + "_rough_wool")
+                    );
+                    CookingPotRecipe roughWoolRecoloringRecipe = new CookingPotRecipe(
+                            List.of(Ingredient.of(sourceRoughWools), Ingredient.of(dye)),
+                            new ItemStackTemplate(dyedRoughWool),
+                            Optional.of(true),
+                            Optional.of(false),
+                            20 * 20,
+                            Optional.empty()
+                    );
+                    output.accept(roughWoolRecoloringRecipeId, roughWoolRecoloringRecipe, null);
+
+                    Item dyedYarn = yarns.get(dyeIndex);
+                    Stream<Item> sourceYarns = yarns.stream().filter(item -> !item.equals(dyedYarn));
+
+                    ResourceKey<Recipe<?>> yarnRecoloringRecipeId = ResourceKey.create(
+                            Registries.RECIPE,
+                            MEO.id("dye_" + DyeColor.values()[dyeIndex].getName() + "_yarn")
+                    );
+                    CookingPotRecipe yarnRecoloringRecipe = new CookingPotRecipe(
+                            List.of(Ingredient.of(sourceYarns), Ingredient.of(dye)),
+                            new ItemStackTemplate(dyedYarn),
+                            Optional.of(true),
+                            Optional.of(false),
+                            20 * 20,
+                            Optional.empty()
+                    );
+                    output.accept(yarnRecoloringRecipeId, yarnRecoloringRecipe, null);
+
+                }
             }
         };
     }
@@ -298,6 +357,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
     public String getName() {
         return "MEORecipeProvider";
     }
+
     private Block driedClayPotteryFor(MEOClassifiers.ClayPotteries clayPotteries) {
         return switch (clayPotteries) {
             case CLAY_COOKING_POT -> MEOBlocks.DRIED_CLAY_COOKING_POT;
