@@ -1,0 +1,16 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "l": "minecraft:leather_chestplate",
+    "t": "meo:twine",
+    "w": "meo:gray_woven_cloth"
+  },
+  "pattern": [
+    "www",
+    "tlt",
+    "www"
+  ],
+  "result": {
+    "id": "meo:fur_cloak"
+  }
+}

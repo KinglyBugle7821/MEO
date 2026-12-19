@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.numerikal.meo.menus.WovenBasketMenu;
+import net.numerikal.meo.menu.WovenBasketMenu;
 
 public class WovenBasketScreen extends AbstractContainerScreen<WovenBasketMenu> {
     private static final Identifier CONTAINER_TEXTURE = Identifier.withDefaultNamespace("textures/gui/container/hopper.png");

@@ -29,6 +29,8 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                     .add(MEOItemIds.ROUGH_WOOL.asList().get(dyeIndex));
             builder(MEOTags.Items.YARNS)
                     .add(MEOItemIds.YARN.asList().get(dyeIndex));
+            builder(MEOTags.Items.WOVEN_CLOTHS)
+                    .add(MEOItemIds.WOVEN_CLOTH.asList().get(dyeIndex));
         }
         builder(MEOTags.Items.SALTS)
                 .add(MEOItemIds.ROUGH_SALT)

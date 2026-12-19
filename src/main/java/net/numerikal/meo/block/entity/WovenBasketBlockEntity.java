@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.numerikal.meo.menus.WovenBasketMenu;
+import net.numerikal.meo.menu.WovenBasketMenu;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.util.ImplementedContainer;
 import org.jspecify.annotations.Nullable;

@@ -25,6 +25,10 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item FUR_CLOAK = register(MEOItemIds.FUR_CLOAK, Item::new,
+            new Item.Properties().humanoidArmor(MEOArmorMaterial.FUR, ArmorType.CHESTPLATE)
+                    .durability(ArmorType.CHESTPLATE.getDurability(MEOArmorMaterial.FUR_BASE_DURABILITY)));
+
     public static final ColorCollection<Item> ROUGH_WOOL = ColorCollection.registerItems(MEOItemIds.ROUGH_WOOL, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
     public static final ColorCollection<Item> YARN = ColorCollection.registerItems(MEOItemIds.YARN, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
     public static final ColorCollection<Item> WOVEN_CLOTH = ColorCollection.registerItems(MEOItemIds.WOVEN_CLOTH, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
@@ -282,6 +286,8 @@ public class MEOItems {
 
                 output.accept(MEOItems.ASH);
                 output.accept(MEOItems.TALLOW);
+
+                output.accept(MEOItems.FUR_CLOAK);
 
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);

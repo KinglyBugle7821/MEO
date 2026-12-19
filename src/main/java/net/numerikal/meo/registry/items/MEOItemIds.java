@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> FUR_CLOAK = create("fur_cloak");
     public static final ResourceKey<Item> FRAME_LOOM =  create("frame_loom");
 
     public static final ColorCollection<ResourceKey<Item>> ROUGH_WOOL = MEOItemIds.createSimpleColored("rough_wool");

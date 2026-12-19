@@ -6,7 +6,7 @@ import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.menus.WovenBasketMenu;
+import net.numerikal.meo.menu.WovenBasketMenu;
 
 public class MEOMenuTypes {
     public static final MenuType<WovenBasketMenu> WOVEN_BASKET = register("woven_basket", WovenBasketMenu::new);

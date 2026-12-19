@@ -161,6 +161,7 @@ b30f9191eacf4e0b96d04fc48b3d2b92f2080414 assets/meo/items/flint_spade.json
 f5d50614ba939887504dca94c5c397e08a9529e1 assets/meo/items/flint_spear.json
 cda19caac63319b1ff9a28ae5ff378c9314920b3 assets/meo/items/flint_spear_head.json
 188ed4b6a465bb92589b60a810ac46def130ca3e assets/meo/items/frame_loom.json
+d71aa6e70b60173daa4f30aef445e67de8f34c7c assets/meo/items/fur_cloak.json
 2cd13e47982f1f111a65780b805b0d96f3065d87 assets/meo/items/granite_chunk.json
 d405205888531945ba34398010d5a24bec717402 assets/meo/items/gravel_clump.json
 55d6a042f6efccdd3300a584a60de59a2342b960 assets/meo/items/gray_rough_wool.json
@@ -540,6 +541,7 @@ a1d1dffe3ee1febc1b0f11f24753b4ee1df624eb assets/meo/models/item/flint_spear.json
 8233ce579b39cb64449e79e322d3f4d01e758635 assets/meo/models/item/flint_spear_head.json
 b2c3e7f7d0dfde23c9a3fdad61745ad0f4ae0214 assets/meo/models/item/flint_spear_in_hand.json
 95324018aa56a8e6f248dce1aad0633fb90bfb2b assets/meo/models/item/frame_loom.json
+7b08802e0046c41bff8d52b500def2ba4452fbed assets/meo/models/item/fur_cloak.json
 d741c35dfff4e7f8489fbfbcf851c1f8a617e3bf assets/meo/models/item/granite_chunk.json
 2261b12a3ceedcd9fe4a1c77244b7d6c290537e7 assets/meo/models/item/gravel_clump.json
 e6243ae47054bf00d72d2ed43ab0b4f25885b1d5 assets/meo/models/item/gray_rough_wool.json

@@ -1,0 +1,14 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "l": "meo:dried_leather",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    "lll",
+    "ltl"
+  ],
+  "result": {
+    "id": "minecraft:leather_helmet"
+  }
+}

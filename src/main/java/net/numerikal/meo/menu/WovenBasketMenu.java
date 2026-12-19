@@ -1,4 +1,4 @@
-package net.numerikal.meo.menus;
+package net.numerikal.meo.menu;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;

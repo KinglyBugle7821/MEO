@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.MEO;
@@ -360,6 +362,61 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 );
                 output.accept(wovenBasketId, wovenBasket, null);
                 key.clear();
+
+                key.put('l', Ingredient.of(MEOItems.DRIED_LEATHER));
+                key.put('t', Ingredient.of(MEOItems.TWINE));
+                ResourceKey<Recipe<?>> leatherHelmetId = ResourceKey.create(Registries.RECIPE, MEO.id("leather_helmet"));
+                ResourceKey<Recipe<?>> leatherChestplateId = ResourceKey.create(Registries.RECIPE, MEO.id("leather_chestplate"));
+                ResourceKey<Recipe<?>> leatherLeggingsId = ResourceKey.create(Registries.RECIPE, MEO.id("leather_leggings"));
+                ResourceKey<Recipe<?>> leatherBootsId = ResourceKey.create(Registries.RECIPE, MEO.id("leather_boots"));
+                StumpRecipe leatherHelmet = new StumpRecipe(
+                        ShapedRecipePattern.of(key,
+                                "lll",
+                                "ltl"),
+                        new ItemStackTemplate(Items.LEATHER_HELMET)
+                );
+                StumpRecipe leatherChestplate = new StumpRecipe(
+                        ShapedRecipePattern.of(key,
+                                "ltl",
+                                "lll",
+                                "lll"),
+                        new ItemStackTemplate(Items.LEATHER_CHESTPLATE)
+                );
+                StumpRecipe leatherLeggings = new StumpRecipe(
+                        ShapedRecipePattern.of(key,
+                                "lll",
+                                "ltl",
+                                "l l"),
+                        new ItemStackTemplate(Items.LEATHER_LEGGINGS)
+                );
+                StumpRecipe leatherBoots = new StumpRecipe(
+                        ShapedRecipePattern.of(key,
+                                "ltl",
+                                "l l"),
+                        new ItemStackTemplate(Items.LEATHER_BOOTS)
+                );
+                output.accept(leatherHelmetId, leatherHelmet, null);
+                output.accept(leatherChestplateId, leatherChestplate, null);
+                output.accept(leatherLeggingsId, leatherLeggings, null);
+                output.accept(leatherBootsId, leatherBoots, null);
+                key.clear();
+
+                for (int dyeIndex = 0; dyeIndex < dyes.size(); dyeIndex++) {
+                    key.put('w', Ingredient.of(MEOItems.WOVEN_CLOTH.asList().get(dyeIndex)));
+                    key.put('t', Ingredient.of(MEOItems.TWINE));
+                    key.put('l', Ingredient.of(Items.LEATHER_CHESTPLATE));
+
+                    ResourceKey<Recipe<?>> furCloakId = ResourceKey.create(Registries.RECIPE, MEO.id("fur_cloak_from_" + DyeColor.values()[dyeIndex].getName() + "_woven_cloth"));
+                    StumpRecipe furCloak = new StumpRecipe(
+                            ShapedRecipePattern.of(key,
+                                    "www",
+                                    "tlt",
+                                    "www"),
+                            new ItemStackTemplate(MEOItems.FUR_CLOAK)
+                    );
+                    output.accept(furCloakId, furCloak, null);
+                    key.clear();
+                }
             }
         };
     }

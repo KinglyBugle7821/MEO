@@ -7,6 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;
 
@@ -89,12 +90,14 @@ public final class MEOTempMech {
     private static float getClothingInsulation(Player player) {
         boolean cap = player.getItemBySlot(EquipmentSlot.HEAD).is(MEOTags.Items.CAP);
         boolean tunic = player.getItemBySlot(EquipmentSlot.CHEST).is(MEOTags.Items.TUNIC);
+        boolean furCloak = player.getItemBySlot(EquipmentSlot.CHEST).is(MEOItems.FUR_CLOAK);
         boolean pants = player.getItemBySlot(EquipmentSlot.LEGS).is(MEOTags.Items.PANTS);
         boolean boots = player.getItemBySlot(EquipmentSlot.FEET).is(MEOTags.Items.BOOTS);
         return 1.0f - (1.0f - (cap ? 0.05f : 0.0f))
                 * (1.0f - (tunic ? 0.20f : 0.0f))
                 * (1.0f - (pants ? 0.15f : 0.0f))
-                * (1.0f - (boots ? 0.10f : 0.0f));
+                * (1.0f - (boots ? 0.10f : 0.0f))
+                * (1.0f - (furCloak ? 0.40f : 0.0f));
     }
 
     private static void updateTemperatureEffects(Player player, float temperature) {
