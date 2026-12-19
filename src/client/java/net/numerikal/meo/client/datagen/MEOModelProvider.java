@@ -192,6 +192,8 @@ public class MEOModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        MEOItems.ROUGH_WOOL.forEach(item -> itemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
+
         itemModelGenerators.generateFlatItem(MEOItems.WOODEN_MESH, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.DRIED_BEEF, ModelTemplates.FLAT_ITEM);

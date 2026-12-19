@@ -270,13 +270,22 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 );
                 output.accept(woodenMeshId, woodenMesh, null);
                 key.clear();
+
+                //Food Smoking
                 for (MEOClassifiers.DriableFood smokableFood : MEOClassifiers.DriableFood.values()) {
-                    ResourceKey<Recipe<?>> smokedFoodId = ResourceKey.create(Registries.RECIPE, MEO.id("smoked_" + smokableFood.getIdentifier() + "_from_dried" + smokableFood.getIdentifier() + "_smoking"));
+                    ResourceKey<Recipe<?>> smokedFoodId = ResourceKey.create(Registries.RECIPE, MEO.id("smoked_" + smokableFood.getIdentifier() + "_from_dried_" + smokableFood.getIdentifier() + "_smoking"));
                     SmokingRecipe smokedFood = new SmokingRecipe(
                             new ItemStackTemplate(smokedFoodFor(smokableFood)),
                             Ingredient.of(driedDryingFoodFor(smokableFood))
                     );
                     output.accept(smokedFoodId, smokedFood, null);
+
+                    ResourceKey<Recipe<?>> cookingFoodId = ResourceKey.create(Registries.RECIPE, MEO.id("cooked_" + smokableFood.getIdentifier() + "_from_raw_" + smokableFood.getIdentifier() + "_smoking"));
+                    SmokingRecipe cookingFood = new SmokingRecipe(
+                            new ItemStackTemplate(cookedDryingFoodFor(smokableFood)),
+                            Ingredient.of(rawDryingFoodFor(smokableFood))
+                    );
+                    output.accept(cookingFoodId, cookingFood, null);
                 }
             }
         };
@@ -343,6 +352,17 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case PORKCHOP -> MEOItems.DRIED_PORKCHOP;
             case MUTTON -> MEOItems.DRIED_MUTTON;
             case RABBIT -> MEOItems.DRIED_RABBIT;
+        };
+    }
+    private Item cookedDryingFoodFor(MEOClassifiers.DriableFood driableFood) {
+        return switch (driableFood){
+            case COD -> Items.COOKED_COD;
+            case SALMON -> Items.COOKED_SALMON;
+            case CHICKEN -> Items.COOKED_CHICKEN;
+            case BEEF -> Items.COOKED_BEEF;
+            case PORKCHOP -> Items.COOKED_PORKCHOP;
+            case MUTTON -> Items.COOKED_MUTTON;
+            case RABBIT -> Items.COOKED_RABBIT;
         };
     }
     private Item rawDryingFoodFor(MEOClassifiers.DriableFood driableFood) {

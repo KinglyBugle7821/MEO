@@ -1,11 +1,15 @@
 package net.numerikal.meo.registry.items;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ColorCollection<ResourceKey<Item>> ROUGH_WOOL = MEOItemIds.createSimpleColored("rough_wool");
+
     public static final ResourceKey<Item> WOODEN_MESH = create("wooden_mesh");
 
     public static final ResourceKey<Item> DRIED_BEEF = create("dried_beef");
@@ -134,5 +138,8 @@ public class MEOItemIds {
 
     public static ResourceKey<Item> create(String name) {
         return ResourceKey.create(Registries.ITEM, MEO.id(name));
+    }
+    private static ColorCollection<ResourceKey<Item>> createSimpleColored(String baseName) {
+        return ColorCollection.prefixWithColor(ColorCollection.create(baseName)).map(MEOItemIds::create);
     }
 }

@@ -2,6 +2,9 @@ package net.numerikal.meo.client.movement;
 
 import java.util.Map;
 import java.util.WeakHashMap;
+
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
@@ -35,7 +38,9 @@ public final class ClientWindPrediction {
         int direction = ClientEnvironmentData.getWindDirection();
         float strength = ClientEnvironmentData.getWindStrength();
 
-        if (strength <= WindPhysics.MIN_STRENGTH || player.isInWater() || player.isInPowderSnow) {
+        if (strength <= WindPhysics.MIN_STRENGTH || player.isInWater() || player.isInPowderSnow
+                || player.level().getBlockState(player.blockPosition()).is(Blocks.CAVE_AIR)
+                || player.level().getBrightness(LightLayer.SKY, player.blockPosition()) == 0) {
             STATES.remove(player);
             return Vec3.ZERO;
         }

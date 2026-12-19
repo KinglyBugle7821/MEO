@@ -5,6 +5,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.food.FoodProperties;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOArmorMaterial;
 import net.numerikal.meo.data.MEOToolMaterials;
@@ -23,105 +25,31 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
-    public static final Item WOODEN_MESH = register(
-            MEOItemIds.WOODEN_MESH,
-            Item::new,
-            new Item.Properties()
-    );
+    public static final ColorCollection<Item> ROUGH_WOOL = ColorCollection.registerItems(MEOItemIds.ROUGH_WOOL, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
 
-    public static final Item SMOKED_BEEF = register(
-            MEOItemIds.SMOKED_BEEF,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_BEEF)
-    );
-    public static final Item SMOKED_PORKCHOP = register(
-            MEOItemIds.SMOKED_PORKCHOP,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_PORKCHOP)
-    );
-    public static final Item SMOKED_CHICKEN = register(
-            MEOItemIds.SMOKED_CHICKEN,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_CHICKEN)
-    );
-    public static final Item SMOKED_COD = register(
-            MEOItemIds.SMOKED_COD,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_COD)
-    );
-    public static final Item SMOKED_SALMON = register(
-            MEOItemIds.SMOKED_SALMON,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_SALMON)
-    );
-    public static final Item SMOKED_MUTTON = register(
-            MEOItemIds.SMOKED_MUTTON,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_MUTTON)
-    );
-    public static final Item SMOKED_RABBIT = register(
-            MEOItemIds.SMOKED_RABBIT,
-            Item::new,
-            new Item.Properties().food(MEOFoods.SMOKED_RABBIT)
-    );
+    public static final Item WOODEN_MESH = register(MEOItemIds.WOODEN_MESH, Item::new, new Item.Properties());
 
-    public static final Item DRIED_BEEF = register(
-            MEOItemIds.DRIED_BEEF,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_BEEF)
-    );
-    public static final Item DRIED_PORKCHOP = register(
-            MEOItemIds.DRIED_PORKCHOP,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_PORKCHOP)
-    );
-    public static final Item DRIED_CHICKEN = register(
-            MEOItemIds.DRIED_CHICKEN,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_CHICKEN)
-    );
-    public static final Item DRIED_COD = register(
-            MEOItemIds.DRIED_COD,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_COD)
-    );
-    public static final Item DRIED_SALMON = register(
-            MEOItemIds.DRIED_SALMON,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_SALMON)
-    );
-    public static final Item DRIED_MUTTON = register(
-            MEOItemIds.DRIED_MUTTON,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_MUTTON)
-    );
-    public static final Item DRIED_RABBIT = register(
-            MEOItemIds.DRIED_RABBIT,
-            Item::new,
-            new Item.Properties().food(MEOFoods.DRIED_RABBIT)
-    );
+    public static final Item SMOKED_BEEF = register(MEOItemIds.SMOKED_BEEF, Item::new, new Item.Properties().food(MEOFoods.SMOKED_BEEF));
+    public static final Item SMOKED_PORKCHOP = register(MEOItemIds.SMOKED_PORKCHOP, Item::new, new Item.Properties().food(MEOFoods.SMOKED_PORKCHOP));
+    public static final Item SMOKED_CHICKEN = register(MEOItemIds.SMOKED_CHICKEN, Item::new, new Item.Properties().food(MEOFoods.SMOKED_CHICKEN));
+    public static final Item SMOKED_COD = register(MEOItemIds.SMOKED_COD, Item::new, new Item.Properties().food(MEOFoods.SMOKED_COD));
+    public static final Item SMOKED_SALMON = register(MEOItemIds.SMOKED_SALMON, Item::new, new Item.Properties().food(MEOFoods.SMOKED_SALMON));
+    public static final Item SMOKED_MUTTON = register(MEOItemIds.SMOKED_MUTTON, Item::new, new Item.Properties().food(MEOFoods.SMOKED_MUTTON));
+    public static final Item SMOKED_RABBIT = register(MEOItemIds.SMOKED_RABBIT, Item::new, new Item.Properties().food(MEOFoods.SMOKED_RABBIT));
 
-    public static final Item TALLOW = register(
-            MEOItemIds.TALLOW,
-            Item::new,
-            new Item.Properties()
-    );
-    public static final Item ASH = register(
-            MEOItemIds.ASH,
-            Item::new,
-            new Item.Properties()
-    );
+    public static final Item DRIED_BEEF = register(MEOItemIds.DRIED_BEEF, Item::new, new Item.Properties().food(MEOFoods.DRIED_BEEF));
+    public static final Item DRIED_PORKCHOP = register(MEOItemIds.DRIED_PORKCHOP, Item::new, new Item.Properties().food(MEOFoods.DRIED_PORKCHOP));
+    public static final Item DRIED_CHICKEN = register(MEOItemIds.DRIED_CHICKEN, Item::new, new Item.Properties().food(MEOFoods.DRIED_CHICKEN));
+    public static final Item DRIED_COD = register(MEOItemIds.DRIED_COD, Item::new, new Item.Properties().food(MEOFoods.DRIED_COD));
+    public static final Item DRIED_SALMON = register(MEOItemIds.DRIED_SALMON, Item::new, new Item.Properties().food(MEOFoods.DRIED_SALMON));
+    public static final Item DRIED_MUTTON = register(MEOItemIds.DRIED_MUTTON, Item::new, new Item.Properties().food(MEOFoods.DRIED_MUTTON));
+    public static final Item DRIED_RABBIT = register(MEOItemIds.DRIED_RABBIT, Item::new, new Item.Properties().food(MEOFoods.DRIED_RABBIT));
 
-    public static final Item ROUGH_SALT = register(
-            MEOItemIds.ROUGH_SALT,
-            Item::new,
-            new Item.Properties()
-    );
-    public static final Item TABLE_SALT = register(
-            MEOItemIds.TABLE_SALT,
-            Item::new,
-            new Item.Properties()
-    );
+    public static final Item TALLOW = register(MEOItemIds.TALLOW, Item::new, new Item.Properties());
+    public static final Item ASH = register(MEOItemIds.ASH, Item::new, new Item.Properties());
+
+    public static final Item ROUGH_SALT = register(MEOItemIds.ROUGH_SALT, Item::new, new Item.Properties());
+    public static final Item TABLE_SALT = register(MEOItemIds.TABLE_SALT, Item::new, new Item.Properties());
 
     public static final Item TINDER_BUNDLE = register(
             MEOItemIds.TINDER_BUNDLE,
@@ -138,21 +66,9 @@ public class MEOItems {
                                     .build())
     );
 
-    public static final Item WOODEN_STAKE = register(
-            MEOItemIds.WOODEN_STAKE,
-            Item::new,
-            new Item.Properties()
-    );
-    public static final Item FLINT_FLAKE = register(
-            MEOItemIds.FLINT_FLAKE,
-            Item::new,
-            new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
-    );
-    public static final Item FLINT_SCRAPER = register(
-            MEOItemIds.FLINT_SCRAPER,
-            Item::new,
-            new Item.Properties()
-    );
+    public static final Item WOODEN_STAKE = register(MEOItemIds.WOODEN_STAKE, Item::new, new Item.Properties());
+    public static final Item FLINT_FLAKE = register(MEOItemIds.FLINT_FLAKE, Item::new, new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F));
+    public static final Item FLINT_SCRAPER = register(MEOItemIds.FLINT_SCRAPER, Item::new, new Item.Properties());
 
     public static final Item WATER_POUCH = register(
             MEOItemIds.WATER_POUCH,
@@ -353,6 +269,8 @@ public class MEOItems {
                 output.accept(MEOItems.SMOKED_RABBIT);
 
                 output.accept(MEOItems.WOODEN_MESH);
+
+                MEOItems.ROUGH_WOOL.forEach(output::accept);
 
                 output.accept(MEOItems.ASH);
                 output.accept(MEOItems.TALLOW);

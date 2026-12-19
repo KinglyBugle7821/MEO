@@ -21,7 +21,6 @@ public class MEOEntityDropEvent {
     private static final Set<ResourceKey<LootTable>> IMMUTABLE_LOCATIONS = Collections.unmodifiableSet(LOCATIONS);
 
     public static final Object[] MAMMALS = {
-            BuiltInLootTables.SHEEP,
             register("entities/cow"),
             register("entities/pig"),
             register("entities/mooshroom"),

@@ -21,6 +21,7 @@ import net.numerikal.meo.block.property.FireSize;
 import net.numerikal.meo.recipes.inputs.GrillingRecipeInput;
 import net.numerikal.meo.recipes.inputs.SmokingRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
+import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.registry.misc.MEORecipes;
 import net.numerikal.meo.util.ImplementedContainer;
@@ -225,9 +226,15 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                     && stack.getOrDefault(MEOComponents.IS_BOILED, false);
             boolean canBoil = hasBoiledComponent && !isAlreadyBoiled;
 
-            int grillingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
-            int smokingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
-            int boilingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ? 20 * 60 * 5 : 20 * 60 * 3;
+            int grillingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ?
+                    20 * 60 * 5 : state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.MEDIUM ?
+                    20 * 60 * 3 : 20 * 60 * 1;
+            int smokingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ?
+                    20 * 60 * 5 : state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.MEDIUM ?
+                    20 * 60 * 3 : 20 * 60 * 1;
+            int boilingTime = state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.SMALL ?
+                    20 * 60 * 5 : state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.MEDIUM ?
+                    20 * 60 * 3 : 20 * 60 * 1;
 
             if (canBoil) {
                 if (be.isCooking[i] || (be.grillingTimes[i] != 0 || be.smokingTimes[i] != 0)) {
@@ -346,9 +353,18 @@ public class CampfireBlockEntity extends BlockEntity implements ImplementedConta
                     if (stack.getCount() > 1) {
                         stack.shrink(1);
                         be.setItem(i, stack);
-                        Block.popResource(level, pos, result);
+
+                        if (state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.BIG) {
+                            Block.popResource(level, pos, MEOItems.ASH.getDefaultInstance());
+                        } else {
+                            Block.popResource(level, pos, result);
+                        }
                     } else {
-                        be.setItem(i, result);
+                        if (state.getValue(CampfireBlock.FIRE_SIZE) == FireSize.BIG) {
+                            be.setItem(i, MEOItems.ASH.getDefaultInstance());
+                        } else {
+                            be.setItem(i, result);
+                        }
                     }
                     be.grillingTimes[i] = 0;
                     be.isCooking[i] = false;

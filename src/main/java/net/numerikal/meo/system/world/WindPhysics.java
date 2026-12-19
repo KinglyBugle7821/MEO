@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Shared wind direction, exposure, and acceleration calculations. */
 public final class WindPhysics {
-    public static final double CHECK_DISTANCE = 16.0;
+    public static final double CHECK_DISTANCE = 64.0;
     public static final double BASE_ACCELERATION = 0.01;
     public static final float MIN_STRENGTH = 0.5F;
 

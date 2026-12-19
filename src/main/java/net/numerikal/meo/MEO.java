@@ -2,8 +2,11 @@ package net.numerikal.meo;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.numerikal.meo.command.MEOWindCommand;
 import net.numerikal.meo.event.*;
 import net.numerikal.meo.interaction.PolishingInteraction;
@@ -72,6 +75,9 @@ public class MEO implements ModInitializer {
 				PlayerTemperature.serverTick(player);
 				MEOSpoilageEvent.serverTick(player);
 				PolishingInteraction.serverTick(player);
+
+				BlockPos pos = player.blockPosition();
+				BlockState state = level.getBlockState(pos);
 			}
 		});
 	}
