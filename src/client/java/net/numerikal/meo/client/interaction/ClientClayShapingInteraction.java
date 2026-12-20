@@ -4,12 +4,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.ClayTableBlock;
-import net.numerikal.meo.block.entity.StumpBlockEntity;
 import net.numerikal.meo.block.property.PotteryTypes;
 import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.managers.interaction.ClientInteraction;
@@ -17,7 +14,6 @@ import net.numerikal.meo.client.network.ClientBlockSync;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.interaction.InteractionConditions;
 import net.numerikal.meo.registry.block.MEOBlocks;
-import org.jspecify.annotations.Nullable;
 
 public class ClientClayShapingInteraction extends ClientInteraction {
     public static final Identifier ID = MEO.id("clay_shaping");

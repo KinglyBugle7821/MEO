@@ -7,8 +7,8 @@ import net.numerikal.meo.client.interaction.ClientKnappingInteraction;
 import net.numerikal.meo.client.interaction.ClientPolishingInteraction;
 import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.managers.animation.PlayerAnimationManager;
-import net.numerikal.meo.network.payload.*;
 import net.numerikal.meo.client.renderer.CoughCameraShake;
+import net.numerikal.meo.network.payload.*;
 
 public class ClientEasyNetworking {
     public ClientEasyNetworking(){

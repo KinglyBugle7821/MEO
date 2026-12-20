@@ -16,18 +16,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.block.RoofFrameBlock;
-import net.numerikal.meo.block.WallFrameBlock;
-import net.numerikal.meo.block.property.RoofFilling;
+import net.numerikal.meo.block.*;
 import net.numerikal.meo.block.property.RoofAdditionalFrame;
+import net.numerikal.meo.block.property.RoofFilling;
 import net.numerikal.meo.block.property.WallFilling;
-import net.numerikal.meo.block.BreakingLogBlock;
-import net.numerikal.meo.block.BreakingStoneBlock;
-import net.numerikal.meo.block.BreakingStumpBlock;
 
-import java.util.Optional;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 

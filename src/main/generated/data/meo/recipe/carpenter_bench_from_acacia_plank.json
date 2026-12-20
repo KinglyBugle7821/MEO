@@ -1,0 +1,12 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "p": "meo:acacia_plank"
+  },
+  "pattern": [
+    "ppp"
+  ],
+  "result": {
+    "id": "meo:carpenter_bench_base"
+  }
+}

@@ -1,6 +1,5 @@
 package net.numerikal.meo.system.player.temperature;
 
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.numerikal.meo.registry.misc.MEOAttachments;

@@ -21,6 +21,8 @@
     "meo:cherry_stump",
     "meo:pale_oak_stump",
     "meo:warped_stump",
-    "meo:crimson_stump"
+    "meo:crimson_stump",
+    "meo:carpenter_bench",
+    "meo:carpenter_bench_base"
   ]
 }

@@ -31,7 +31,6 @@ import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
-import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOPotteryHandler;
 import net.numerikal.meo.util.WaterQuality;

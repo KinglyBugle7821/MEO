@@ -45,7 +45,8 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.WATER_POUCH);
         builder(MEOTags.Items.STUMP_CRAFTING_REQUIRES_AXE)
                 .add(MEOItemIds.WOODEN_STAKE)
-                .add(MEOItemIds.WOODEN_SPLINT);
+                .add(MEOItemIds.WOODEN_SPLINT)
+                .add(MEOBlockItemIds.CARPENTER_BENCH_BASE.item());
         builder(MEOTags.Items.LOG_BARKS)
                 .add(MEOItemIds.OAK_BARK)
                 .add(MEOItemIds.SPRUCE_BARK)
@@ -70,9 +71,23 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.PALE_OAK_WOOD_CHIP)
                 .add(MEOItemIds.CRIMSON_WOOD_CHIP)
                 .add(MEOItemIds.WARPED_WOOD_CHIP);
+        builder(MEOTags.Items.PLANKS)
+                .add(MEOItemIds.OAK_PLANK)
+                .add(MEOItemIds.SPRUCE_PLANK)
+                .add(MEOItemIds.BIRCH_PLANK)
+                .add(MEOItemIds.JUNGLE_PLANK)
+                .add(MEOItemIds.ACACIA_PLANK)
+                .add(MEOItemIds.DARK_OAK_PLANK)
+                .add(MEOItemIds.MANGROVE_PLANK)
+                .add(MEOItemIds.CHERRY_PLANK)
+                .add(MEOItemIds.PALE_OAK_PLANK)
+                .add(MEOItemIds.CRIMSON_PLANK)
+                .add(MEOItemIds.WARPED_PLANK);
+
         builder(MEOTags.Items.CAMPFIRE_FUELS)
                 .addTag(MEOTags.Items.LOG_BARKS)
-                .addTag(MEOTags.Items.WOOD_CHIPS);
+                .addTag(MEOTags.Items.WOOD_CHIPS)
+                .addTag(MEOTags.Items.PLANKS);
         builder(MEOTags.Items.RAW_FOOD)
                 .add(ItemIds.BEEF)
                 .add(ItemIds.PORKCHOP)

@@ -4,7 +4,6 @@ import com.google.common.collect.Maps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -17,7 +16,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.MEO;
@@ -304,7 +302,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     );
                     output.accept(yarnRecipeId, yarn, null);
                     key.clear();
-
                 }
 
                 List<Item> dyes = Items.DYE.asList();
@@ -415,6 +412,33 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                             new ItemStackTemplate(MEOItems.FUR_CLOAK)
                     );
                     output.accept(furCloakId, furCloak, null);
+                    key.clear();
+                }
+
+                for (MEOClassifiers.Logs logs : MEOClassifiers.Logs.values()) {
+                    ResourceKey<Recipe<?>> plankId = ResourceKey.create(Registries.RECIPE, MEO.id(logs.getIdentifier() + "_plank"));
+                    Item plankItem = plankFor(logs);
+                    Item woodChipItem = woodChipFor(logs);
+                    key.put('c', Ingredient.of(woodChipItem));
+                    StumpRecipe plank = new StumpRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    "ccc",
+                                    "ccc"
+                            ), new ItemStackTemplate(plankItem, 2)
+                    );
+                    output.accept(plankId, plank, null);
+                    key.clear();
+
+                    ResourceKey<Recipe<?>> carpenterBenchId = ResourceKey.create(Registries.RECIPE, MEO.id("carpenter_bench_from_" + logs.getIdentifier() + "_plank"));
+                    key.put('p', Ingredient.of(plankFor(logs)));
+                    StumpRecipe carpenterBench = new StumpRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    "ppp"
+                            ), new ItemStackTemplate(MEOBlocks.CARPENTER_BENCH_BASE.asItem())
+                    );
+                    output.accept(carpenterBenchId, carpenterBench, null);
                     key.clear();
                 }
             }
@@ -561,6 +585,21 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case PALE_OAK -> MEOItems.PALE_OAK_WOOD_CHIP;
             case CRIMSON -> MEOItems.CRIMSON_WOOD_CHIP;
             case WARPED -> MEOItems.WARPED_WOOD_CHIP;
+        };
+    }
+    private static Item plankFor(MEOClassifiers.Logs logs) {
+        return switch (logs) {
+            case OAK -> MEOItems.OAK_PLANK;
+            case SPRUCE -> MEOItems.SPRUCE_PLANK;
+            case BIRCH -> MEOItems.BIRCH_PLANK;
+            case JUNGLE -> MEOItems.JUNGLE_PLANK;
+            case ACACIA -> MEOItems.ACACIA_PLANK;
+            case DARK_OAK -> MEOItems.DARK_OAK_PLANK;
+            case MANGROVE -> MEOItems.MANGROVE_PLANK;
+            case CHERRY -> MEOItems.CHERRY_PLANK;
+            case PALE_OAK -> MEOItems.PALE_OAK_PLANK;
+            case CRIMSON -> MEOItems.CRIMSON_PLANK;
+            case WARPED -> MEOItems.WARPED_PLANK;
         };
     }
     private static Block roofFrameFor(MEOClassifiers.Logs logs) {

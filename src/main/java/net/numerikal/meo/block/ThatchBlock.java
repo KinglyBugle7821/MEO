@@ -1,7 +1,6 @@
 package net.numerikal.meo.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -18,14 +17,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.util.MEOMiniHelper;
-import org.jspecify.annotations.Nullable;
 
 public class ThatchBlock extends LooseBlock {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 1, 8);

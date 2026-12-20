@@ -2,7 +2,6 @@ package net.numerikal.meo.mixin;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.EnchantingTableBlock;
-import net.minecraft.world.level.block.StonecutterBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -5,10 +5,8 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -224,6 +222,18 @@ public class MEOItems {
     public static final Item CRIMSON_WOOD_CHIP = register(MEOItemIds.CRIMSON_WOOD_CHIP, Item::new, new Item.Properties());
     public static final Item WARPED_WOOD_CHIP = register(MEOItemIds.WARPED_WOOD_CHIP, Item::new, new Item.Properties());
 
+    public static final Item OAK_PLANK = register(MEOItemIds.OAK_PLANK, Item::new, new Item.Properties());
+    public static final Item SPRUCE_PLANK = register(MEOItemIds.SPRUCE_PLANK, Item::new, new Item.Properties());
+    public static final Item BIRCH_PLANK = register(MEOItemIds.BIRCH_PLANK, Item::new, new Item.Properties());
+    public static final Item JUNGLE_PLANK = register(MEOItemIds.JUNGLE_PLANK, Item::new, new Item.Properties());
+    public static final Item ACACIA_PLANK = register(MEOItemIds.ACACIA_PLANK, Item::new, new Item.Properties());
+    public static final Item DARK_OAK_PLANK = register(MEOItemIds.DARK_OAK_PLANK, Item::new, new Item.Properties());
+    public static final Item MANGROVE_PLANK = register(MEOItemIds.MANGROVE_PLANK, Item::new, new Item.Properties());
+    public static final Item CHERRY_PLANK = register(MEOItemIds.CHERRY_PLANK, Item::new, new Item.Properties());
+    public static final Item PALE_OAK_PLANK = register(MEOItemIds.PALE_OAK_PLANK, Item::new, new Item.Properties());
+    public static final Item CRIMSON_PLANK = register(MEOItemIds.CRIMSON_PLANK, Item::new, new Item.Properties());
+    public static final Item WARPED_PLANK = register(MEOItemIds.WARPED_PLANK, Item::new, new Item.Properties());
+
     public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 
         Item item = itemFactory.apply(settings.setId(itemKey));
@@ -289,6 +299,8 @@ public class MEOItems {
 
                 output.accept(MEOItems.FUR_CLOAK);
 
+                output.accept(MEOBlocks.CARPENTER_BENCH_BASE);
+
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);
 
@@ -339,6 +351,18 @@ public class MEOItems {
                 output.accept(MEOItems.PALE_OAK_WOOD_CHIP);
                 output.accept(MEOItems.CRIMSON_WOOD_CHIP);
                 output.accept(MEOItems.WARPED_WOOD_CHIP);
+
+                output.accept(MEOItems.OAK_PLANK);
+                output.accept(MEOItems.SPRUCE_PLANK);
+                output.accept(MEOItems.BIRCH_PLANK);
+                output.accept(MEOItems.JUNGLE_PLANK);
+                output.accept(MEOItems.ACACIA_PLANK);
+                output.accept(MEOItems.DARK_OAK_PLANK);
+                output.accept(MEOItems.MANGROVE_PLANK);
+                output.accept(MEOItems.CHERRY_PLANK);
+                output.accept(MEOItems.PALE_OAK_PLANK);
+                output.accept(MEOItems.CRIMSON_PLANK);
+                output.accept(MEOItems.WARPED_PLANK);
 
                 output.accept(MEOItems.OAK_BARK);
                 output.accept(MEOItems.SPRUCE_BARK);

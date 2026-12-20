@@ -1,5 +1,6 @@
 package net.numerikal.meo.entity.effects;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,9 +11,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.registry.misc.MEOSounds;
 import net.numerikal.meo.network.payload.CoughShakePayload;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.numerikal.meo.registry.misc.MEOSounds;
 
 public class CoughingEffect extends MobEffect {
     private static final Identifier COUGHING_ID =

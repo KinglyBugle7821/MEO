@@ -6,12 +6,10 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.registry.block.MEOBlockIds;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
-import net.numerikal.meo.registry.block.MEOBlocks;
 
 import java.util.concurrent.CompletableFuture;
-
-import static net.numerikal.meo.data.MEOTags.*;
 
 public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     public MEOBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
@@ -211,6 +209,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.PALE_OAK_STUMP)
                 .add(MEOBlockItemIds.WARPED_STUMP)
                 .add(MEOBlockItemIds.CRIMSON_STUMP)
+                .add(MEOBlockIds.CARPENTER_BENCH)
+                .add(MEOBlockItemIds.CARPENTER_BENCH_BASE)
                 .setReplace(false);
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)

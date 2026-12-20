@@ -1,8 +1,5 @@
 package net.numerikal.meo.util;
 
-import net.minecraft.world.level.block.Block;
-import net.numerikal.meo.registry.block.MEOBlocks;
-
 public class MEOClassifiers {
     public enum Logs {
         OAK("oak"),

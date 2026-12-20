@@ -79,6 +79,9 @@
   "item.meo.rough_salt": "Rough Salt",
   "item.meo.table_salt": "Table Salt",
 
+  "block.meo.carpenter_bench": "Carpenter's Bench",
+  "block.meo.carpenter_bench_base": "Carpenter's Bench Base",
+
   "block.meo.salt_crust": "Salt Crust",
   "block.meo.stone_bedding": "Stone Bedding",
 
@@ -225,6 +228,18 @@
   "item.meo.pale_oak_wood_chip": "Pale Wood Chip",
   "item.meo.warped_wood_chip": "Warped Wood Chip",
   "item.meo.crimson_wood_chip": "Crimson Wood Chip",
+
+  "item.meo.oak_plank": "Oak Plank",
+  "item.meo.spruce_plank": "Spruce Plank",
+  "item.meo.birch_plank": "Birch Plank",
+  "item.meo.jungle_plank": "Jungle Plank",
+  "item.meo.acacia_plank": "Acacia Plank",
+  "item.meo.dark_oak_plank": "Dark Oak Plank",
+  "item.meo.mangrove_plank": "Mangrove Plank",
+  "item.meo.cherry_plank": "Cherry Plank",
+  "item.meo.pale_oak_plank": "Pale Plank",
+  "item.meo.warped_plank": "Warped Plank",
+  "item.meo.crimson_plank": "Crimson Plank",
 
   "block.meo.drying_tray": "Drying Tray",
 

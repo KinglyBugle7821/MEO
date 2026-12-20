@@ -6,7 +6,9 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
 import net.numerikal.meo.MEO;
-import net.numerikal.meo.client.hud.*;
+import net.numerikal.meo.client.hud.MEOAttributesGUI;
+import net.numerikal.meo.client.hud.MEOFatigueGUI;
+import net.numerikal.meo.client.hud.MEOInjuryGUI;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
 import org.lwjgl.glfw.GLFW;
 

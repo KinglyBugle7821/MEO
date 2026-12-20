@@ -1,13 +1,13 @@
 package net.numerikal.meo.registry.items;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+
     public static final ResourceKey<Item> FUR_CLOAK = create("fur_cloak");
     public static final ResourceKey<Item> FRAME_LOOM =  create("frame_loom");
 
@@ -108,6 +108,18 @@ public class MEOItemIds {
     public static final ResourceKey<Item> PALE_OAK_WOOD_CHIP = create("pale_oak_wood_chip");
     public static final ResourceKey<Item> CRIMSON_WOOD_CHIP = create("crimson_wood_chip");
     public static final ResourceKey<Item> WARPED_WOOD_CHIP = create("warped_wood_chip");
+
+    public static final ResourceKey<Item> OAK_PLANK = create("oak_plank");
+    public static final ResourceKey<Item> SPRUCE_PLANK = create("spruce_plank");
+    public static final ResourceKey<Item> BIRCH_PLANK = create("birch_plank");
+    public static final ResourceKey<Item> JUNGLE_PLANK = create("jungle_plank");
+    public static final ResourceKey<Item> ACACIA_PLANK = create("acacia_plank");
+    public static final ResourceKey<Item> DARK_OAK_PLANK = create("dark_oak_plank");
+    public static final ResourceKey<Item> MANGROVE_PLANK = create("mangrove_plank");
+    public static final ResourceKey<Item> CHERRY_PLANK = create("cherry_plank");
+    public static final ResourceKey<Item> PALE_OAK_PLANK = create("pale_oak_plank");
+    public static final ResourceKey<Item> CRIMSON_PLANK = create("crimson_plank");
+    public static final ResourceKey<Item> WARPED_PLANK = create("warped_plank");
 
     public static final ResourceKey<Item> STEEL_INGOT = create("steel_ingot");
 

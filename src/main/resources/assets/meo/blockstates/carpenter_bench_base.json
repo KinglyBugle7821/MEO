@@ -1,0 +1,101 @@
+{
+  "variants": {
+    "parts=left,facing=north,stages=0": {
+      "model": "meo:block/carpenter_bench_base_left_0"
+    },
+    "parts=left,facing=north,stages=1": {
+      "model": "meo:block/carpenter_bench_base_left_1"
+    },
+    "parts=left,facing=north,stages=2": {
+      "model": "meo:block/carpenter_bench_base_left_2"
+    },
+
+    "parts=left,facing=east,stages=0": {
+      "model": "meo:block/carpenter_bench_base_left_0",
+      "y": 90
+    },
+    "parts=left,facing=east,stages=1": {
+      "model": "meo:block/carpenter_bench_base_left_1",
+      "y": 90
+    },
+    "parts=left,facing=east,stages=2": {
+      "model": "meo:block/carpenter_bench_base_left_2",
+      "y": 90
+    },
+
+    "parts=left,facing=south,stages=0": {
+      "model": "meo:block/carpenter_bench_base_left_0",
+      "y": 180
+    },
+    "parts=left,facing=south,stages=1": {
+      "model": "meo:block/carpenter_bench_base_left_1",
+      "y": 180
+    },
+    "parts=left,facing=south,stages=2": {
+      "model": "meo:block/carpenter_bench_base_left_2",
+      "y": 180
+    },
+
+    "parts=left,facing=west,stages=0": {
+      "model": "meo:block/carpenter_bench_base_left_0",
+      "y": 270
+    },
+    "parts=left,facing=west,stages=1": {
+      "model": "meo:block/carpenter_bench_base_left_1",
+      "y": 270
+    },
+    "parts=left,facing=west,stages=2": {
+      "model": "meo:block/carpenter_bench_base_left_2",
+      "y": 270
+    },
+
+    "parts=right,facing=north,stages=0": {
+      "model": "meo:block/carpenter_bench_base_right_0"
+    },
+    "parts=right,facing=north,stages=1": {
+      "model": "meo:block/carpenter_bench_base_right_1"
+    },
+    "parts=right,facing=north,stages=2": {
+      "model": "meo:block/carpenter_bench_base_right_2"
+    },
+
+    "parts=right,facing=east,stages=0": {
+      "model": "meo:block/carpenter_bench_base_right_0",
+      "y": 90
+    },
+    "parts=right,facing=east,stages=1": {
+      "model": "meo:block/carpenter_bench_base_right_1",
+      "y": 90
+    },
+    "parts=right,facing=east,stages=2": {
+      "model": "meo:block/carpenter_bench_base_right_2",
+      "y": 90
+    },
+
+    "parts=right,facing=south,stages=0": {
+      "model": "meo:block/carpenter_bench_base_right_0",
+      "y": 180
+    },
+    "parts=right,facing=south,stages=1": {
+      "model": "meo:block/carpenter_bench_base_right_1",
+      "y": 180
+    },
+    "parts=right,facing=south,stages=2": {
+      "model": "meo:block/carpenter_bench_base_right_2",
+      "y": 180
+    },
+
+    "parts=right,facing=west,stages=0": {
+      "model": "meo:block/carpenter_bench_base_right_0",
+      "y": 270
+    },
+    "parts=right,facing=west,stages=1": {
+      "model": "meo:block/carpenter_bench_base_right_1",
+      "y": 270
+    },
+    "parts=right,facing=west,stages=2": {
+      "model": "meo:block/carpenter_bench_base_right_2",
+      "y": 270
+    }
+  }
+}

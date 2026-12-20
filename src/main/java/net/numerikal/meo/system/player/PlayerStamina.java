@@ -1,7 +1,6 @@
 package net.numerikal.meo.system.player;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOEffects;

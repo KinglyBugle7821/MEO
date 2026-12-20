@@ -3,19 +3,18 @@ package net.numerikal.meo.client.interaction;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
 import net.numerikal.meo.client.managers.animation.MEOPlayerAnimations;
 import net.numerikal.meo.client.managers.interaction.ClientInteraction;
-import net.numerikal.meo.interaction.InteractionConditions;
-import net.numerikal.meo.data.MEOTags;
-import net.numerikal.meo.network.payload.FireStartingPayload;
-import org.jspecify.annotations.Nullable;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
+import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.interaction.InteractionConditions;
+import net.numerikal.meo.network.payload.FireStartingPayload;
 import net.numerikal.meo.registry.items.MEOItems;
+import org.jspecify.annotations.Nullable;
 
 public class ClientFireStartingInteraction extends ClientInteraction {
     public static final Identifier ID = MEO.id("fire_starting");

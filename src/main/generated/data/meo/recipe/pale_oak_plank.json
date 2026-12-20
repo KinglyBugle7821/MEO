@@ -1,0 +1,14 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "c": "meo:pale_oak_wood_chip"
+  },
+  "pattern": [
+    "ccc",
+    "ccc"
+  ],
+  "result": {
+    "count": 2,
+    "id": "meo:pale_oak_plank"
+  }
+}

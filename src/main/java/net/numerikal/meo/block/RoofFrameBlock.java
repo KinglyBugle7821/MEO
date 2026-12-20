@@ -25,14 +25,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
 import net.numerikal.meo.block.property.RoofAdditionalFrame;
 import net.numerikal.meo.block.property.RoofFilling;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class RoofFrameBlock extends HorizontalDirectionalBlock {
 

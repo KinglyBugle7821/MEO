@@ -11,7 +11,6 @@ import me.shedaniel.rei.api.common.display.Display;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.Blocks;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.compat.rei.MEOREICommon;
 import net.numerikal.meo.registry.block.MEOBlocks;

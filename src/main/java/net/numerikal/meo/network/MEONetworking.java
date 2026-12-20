@@ -6,20 +6,20 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.entity.StumpBlockEntity;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.interaction.InteractionConditions;
-import net.numerikal.meo.registry.items.MEOItems;
-import net.numerikal.meo.registry.misc.MEOComponents;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.numerikal.meo.interaction.KnappingInteraction;
 import net.numerikal.meo.interaction.PolishingInteraction;
 import net.numerikal.meo.network.payload.*;
+import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOAttachments;
+import net.numerikal.meo.registry.misc.MEOComponents;
 
 public class MEONetworking {
 

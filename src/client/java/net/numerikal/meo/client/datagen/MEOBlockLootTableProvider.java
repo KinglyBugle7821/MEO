@@ -31,6 +31,8 @@ import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.numerikal.meo.block.*;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.block.property.Parts;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
@@ -74,6 +76,14 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(MEOBlocks.THATCH_BEDROLL, createSinglePropConditionTable(MEOBlocks.THATCH_BEDROLL, ThatchBedrollBlock.PART, BedPart.HEAD));
         add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
         add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
+
+        add(MEOBlocks.CARPENTER_BENCH_BASE, createSinglePropConditionTable(MEOBlocks.CARPENTER_BENCH_BASE, MEOBlockStateProperties.PARTS, Parts.LEFT));
+        add(MEOBlocks.CARPENTER_BENCH, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .add(LootItem.lootTableItem(MEOBlocks.CARPENTER_BENCH_BASE.asItem()))
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.CARPENTER_BENCH)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(MEOBlockStateProperties.PARTS, Parts.LEFT)))));
 
         dropSelf(MEOBlocks.LOOSE_STONE);
         dropSelf(MEOBlocks.FLINT_NODULE);

@@ -95,5 +95,16 @@ public class MEORecipes {
             MEO.id("smoking"),
             new RecipeType<SmokingRecipe>() { }
     );
+
+    public static final RecipeSerializer<CarpenterBenchRecipe> CARPENTER_BENCH_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MEO.id("carpenter_bench"),
+            new RecipeSerializer<>(CarpenterBenchRecipe.CODEC, CarpenterBenchRecipe.STREAM_CODEC)
+    );
+    public static final RecipeType<CarpenterBenchRecipe> CARPENTER_BENCH_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MEO.id("carpenter_bench"),
+            new RecipeType<CarpenterBenchRecipe>() { }
+    );
     public static void initialize(){}
 }

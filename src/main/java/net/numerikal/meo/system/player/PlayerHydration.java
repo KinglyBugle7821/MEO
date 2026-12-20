@@ -1,13 +1,9 @@
 package net.numerikal.meo.system.player;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.numerikal.meo.data.MEODamageTypes;
 import net.numerikal.meo.registry.misc.MEOAttachments;
-import net.numerikal.meo.registry.misc.MEOEffects;
 import net.numerikal.meo.util.MEOCalculations;
 import net.numerikal.meo.util.MEOEffectManager;
 import net.numerikal.meo.util.MEOMiniHelper;

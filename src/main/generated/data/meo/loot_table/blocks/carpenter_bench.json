@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "conditions": [
+        {
+          "block": "meo:carpenter_bench",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "parts": "left"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "meo:carpenter_bench_base"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

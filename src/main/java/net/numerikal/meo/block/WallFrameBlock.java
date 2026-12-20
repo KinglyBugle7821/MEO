@@ -26,7 +26,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.property.WallFilling;
 import net.numerikal.meo.registry.block.MEOBlocks;
-import net.numerikal.meo.registry.items.MEOItems;
 
 public class WallFrameBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<WallFilling> WALL_FRAME_FILLING = EnumProperty.create("wall_filling", WallFilling.class);

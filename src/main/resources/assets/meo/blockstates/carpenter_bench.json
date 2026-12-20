@@ -1,0 +1,35 @@
+{
+  "variants": {
+    "parts=left,facing=north": {
+      "model": "meo:block/carpenter_bench_left"
+    },
+    "parts=left,facing=east": {
+      "model": "meo:block/carpenter_bench_left",
+      "y": 90
+    },
+    "parts=left,facing=south": {
+      "model": "meo:block/carpenter_bench_left",
+      "y": 180
+    },
+    "parts=left,facing=west": {
+      "model": "meo:block/carpenter_bench_left",
+      "y": 270
+    },
+
+    "parts=right,facing=north": {
+      "model": "meo:block/carpenter_bench_right"
+    },
+    "parts=right,facing=east": {
+      "model": "meo:block/carpenter_bench_right",
+      "y": 90
+    },
+    "parts=right,facing=south": {
+      "model": "meo:block/carpenter_bench_right",
+      "y": 180
+    },
+    "parts=right,facing=west": {
+      "model": "meo:block/carpenter_bench_right",
+      "y": 270
+    }
+  }
+}

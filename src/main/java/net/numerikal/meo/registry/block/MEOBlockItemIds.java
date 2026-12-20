@@ -2,10 +2,11 @@ package net.numerikal.meo.registry.block;
 
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.BlockItem;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId CARPENTER_BENCH_BASE = create("carpenter_bench_base");
+
     public static final BlockItemId WOVEN_BASKET = create("woven_basket");
 
     public static final BlockItemId SALT_CRUST = create("salt_crust");

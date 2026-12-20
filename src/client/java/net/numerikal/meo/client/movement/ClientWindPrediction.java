@@ -1,14 +1,14 @@
 package net.numerikal.meo.client.movement;
 
-import java.util.Map;
-import java.util.WeakHashMap;
-
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.system.world.WindPhysics;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /** Temporary local prediction. The server-side wind validator is not implemented yet. */
 public final class ClientWindPrediction {

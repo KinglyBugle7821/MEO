@@ -3,10 +3,10 @@
 	"package": "net.numerikal.meo.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"InteractionMouseMixin",
-		"LocalPlayerWindMovementMixin",
-		"CoughCameraMixin"
-	],
+      "CoughCameraMixin",
+      "InteractionMouseMixin",
+      "LocalPlayerWindMovementMixin"
+    ],
 	"injectors": {
 		"defaultRequire": 1
 	},
