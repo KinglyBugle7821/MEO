@@ -39,7 +39,7 @@ public class MEOComponents {
     public static final DataComponentType<Float> WATER_AMOUNT = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             MEO.id("water_amount"),
-            DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, 100.0f)).networkSynchronized(ByteBufCodecs.FLOAT).build()
+            DataComponentType.<Float>builder().persistent(Codec.floatRange(0.0f, Float.MAX_VALUE)).networkSynchronized(ByteBufCodecs.FLOAT).build()
     );
     public static final DataComponentType<Boolean> IS_BOILED = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,

@@ -43,7 +43,8 @@ public class MEOBlockEntities {
             register("woven_basket", WovenBasketBlockEntity::new, MEOBlocks.WOVEN_BASKET);
     public static final BlockEntityType<CarpenterBenchBlockEntity> CARPENTER_BENCH_BLOCK_ENTITY =
             register("carpenter_bench", CarpenterBenchBlockEntity::new, MEOBlocks.CARPENTER_BENCH);
-
+    public static final BlockEntityType<WoodenBucketBlockEntity> WOODEN_BUCKET_BLOCK_ENTITY =
+            register("wooden_bucket", WoodenBucketBlockEntity::new, MEOBlocks.WOODEN_BUCKET);
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,
             FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,

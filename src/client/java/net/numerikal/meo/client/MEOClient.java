@@ -69,6 +69,10 @@ public class MEOClient implements ClientModInitializer {
 				MEOBlockEntities.CARPENTER_BENCH_BLOCK_ENTITY,
 				CarpenterBenchBlockEntityRenderer::new
 		);
+		BlockEntityRenderers.register(
+				MEOBlockEntities.WOODEN_BUCKET_BLOCK_ENTITY,
+				WoodenBucketBlockEntityRenderer::new
+		);
 
 		HudElementRegistry.attachElementAfter(
 				VanillaHudElements.MISC_OVERLAYS,

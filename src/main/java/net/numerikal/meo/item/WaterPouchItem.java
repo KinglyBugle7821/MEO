@@ -1,11 +1,13 @@
 package net.numerikal.meo.item;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -136,18 +138,61 @@ public class WaterPouchItem extends Item {
 
         return stack;
     }
-    private boolean hasNearbyBlock(Level level, BlockPos center, TagKey<Block> tag) {
-        BlockPos[] offsets = {
-                center.north(),
-                center.west(),
-                center.east(),
-                center.south(),
-                center.below()
+    private boolean hasNearbyBlock(Level level, BlockPos center, Block block) {
+        Direction[] directions = {
+                Direction.NORTH,
+                Direction.EAST,
+                Direction.SOUTH,
+                Direction.WEST,
+                Direction.DOWN
         };
 
-        for (BlockPos pos : offsets) {
-            if (level.getBlockState(pos).is(tag)) {
-                return true;
+        for (Direction direction : directions) {
+            for (int i = 1; i <= 10; i++) {
+                BlockPos pos = center.relative(direction, i);
+                BlockState state = level.getBlockState(pos);
+
+                if (state.is(block)) {
+                    BlockPos waterPos = pos.relative(direction.getOpposite());
+
+                    if (level.getBlockState(waterPos).is(Blocks.WATER)) {
+                        return true;
+                    }
+                }
+
+                if (!state.is(Blocks.WATER)) {
+                    break;
+                }
+            }
+        }
+
+        return false;
+    }
+    private boolean hasNearbyBlock(Level level, BlockPos center, TagKey<Block> block) {
+        Direction[] directions = {
+                Direction.NORTH,
+                Direction.EAST,
+                Direction.SOUTH,
+                Direction.WEST,
+                Direction.DOWN
+        };
+
+        for (Direction direction : directions) {
+            for (int i = 1; i <= 10; i++) {
+                BlockPos pos = center.relative(direction, i);
+                BlockState state = level.getBlockState(pos);
+
+                if (state.is(block)) {
+                    BlockPos waterPos = pos.relative(direction.getOpposite());
+
+                    if (level.getBlockState(waterPos).is(Blocks.WATER)) {
+                        return true;
+                    }
+                }
+
+                if (!state.is(Blocks.WATER)) {
+                    break;
+                }
             }
         }
 
@@ -155,7 +200,7 @@ public class WaterPouchItem extends Item {
     }
 
     private boolean isWaterSalty(Level level, BlockPos pos) {
-        return level.getBiome(pos).is(BiomeTags.IS_OCEAN) || level.getBiome(pos).is(BiomeTags.IS_BEACH);
+        return ((level.getBiome(pos).is(BiomeTags.IS_OCEAN) || level.getBiome(pos).is(BiomeTags.IS_BEACH)) && hasNearbyBlock(level, pos, Blocks.WATER));
     }
     private boolean isWaterDirty(Level level, BlockPos center) {
         return hasNearbyBlock(level, center, MEOTags.Blocks.DIRTY_BLOCKS);

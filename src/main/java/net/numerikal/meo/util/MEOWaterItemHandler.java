@@ -13,8 +13,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 import net.numerikal.meo.registry.misc.MEOComponents;
+import net.numerikal.meo.registry.items.MEOItems;
 
 public class MEOWaterItemHandler {
+    public static float waterCapacity(ItemStack stack) {
+        return stack.is(MEOItems.WATER_POUCH) ? 100.0f : 0;
+    }
+
     public static InteractionResult playerPickUpWaterFromCauldron(BlockState state, ItemStack waterStack, Level level, BlockPos pos){
         int waterLevel = state.getValue(BlockStateProperties.LEVEL_CAULDRON);
         float waterAmount = waterStack.getOrDefault(MEOComponents.WATER_AMOUNT, 0.0f);

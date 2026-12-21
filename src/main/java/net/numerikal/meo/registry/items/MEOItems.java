@@ -264,6 +264,7 @@ public class MEOItems {
                 output.accept(MEOBlocks.CLAY_POTTERY_LID);
 
                 output.accept(MEOBlocks.STONE_BEDDING);
+                output.accept(MEOBlocks.WOODEN_BUCKET);
 
                 output.accept(MEOBlocks.SALT_CRUST);
                 output.accept(MEOItems.TABLE_SALT);

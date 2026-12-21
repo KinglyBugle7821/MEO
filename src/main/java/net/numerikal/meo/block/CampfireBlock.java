@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -258,5 +259,21 @@ public class CampfireBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CampfireBlockEntity(pos, state);
+    }
+
+    private static final VoxelShape SHAPE_VIRTUAL_POST = Block.column(4.0, 0.0, 16.0);
+    public static boolean isSmokeyPos(Level level, BlockPos pos) {
+        for (int i = 1; i <= 5; ++i) {
+            BlockPos posToCheck = pos.below(i);
+            BlockState blockState = level.getBlockState(posToCheck);
+            if (blockState.getValue(FIRE_SIZE) != FireSize.NONE) {
+                return true;
+            }
+            boolean smokeBlocked = Shapes.joinIsNotEmpty(SHAPE_VIRTUAL_POST, blockState.getCollisionShape(level, pos, CollisionContext.empty()), BooleanOp.AND);
+            if (!smokeBlocked) continue;
+            BlockState belowState = level.getBlockState(posToCheck.below());
+            return belowState.getValue(FIRE_SIZE) != FireSize.NONE;
+        }
+        return false;
     }
 }

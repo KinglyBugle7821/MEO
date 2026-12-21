@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.network.payload.PlayerAnimationPayload;
 import net.numerikal.meo.recipes.BowlMixingRecipe;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
@@ -61,7 +62,22 @@ public class BowlBlockEntity extends BlockEntity implements ImplementedContainer
             if (!getItem(slot).isEmpty()) removeItem(slot, 1);
         }
     }
-    public static void tick(Level level, BlockPos blockPos, BlockState blockState, BowlBlockEntity be) {
+    public static void tick(Level level, BlockPos pos, BlockState state, BowlBlockEntity be) {
+        if (be.waterAmount == 0) {
+            be.boiled = false;
+            be.salty = false;
+            be.waterQuality = WaterQuality.UNKNOWN;
+        }
+        if (!level.isClientSide() && level.isRainingAt(pos) && !state.getValue(MEOBlockStateProperties.LID) && level.getGameTime() % 20 == 0 && be.waterAmount < MAX_WATER_AMOUNT){
+            if (be.waterAmount == 0) {
+                be.waterQuality = WaterQuality.SAFE;
+                be.salty = false;
+                be.boiled = false;
+            }
+            be.waterAmount++;
+            be.setChanged();
+        }
+
         if (!be.isMixing) return;
         be.elapsedMixingTicks++;
         if (be.elapsedMixingTicks == 5) {
@@ -74,8 +90,8 @@ public class BowlBlockEntity extends BlockEntity implements ImplementedContainer
             be.mixingTime = 0;
             be.consumeMixingItems();
             if (!be.pendingResult.isEmpty()) {
-                level.addFreshEntity(new ItemEntity(level, blockPos.getX() + 0.5,
-                        blockPos.getY() + 1, blockPos.getZ() + 0.5, be.pendingResult));
+                level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5,
+                        pos.getY() + 1, pos.getZ() + 0.5, be.pendingResult));
                 be.pendingResult = ItemStack.EMPTY;
             }
             be.animationPlayerId = -1;

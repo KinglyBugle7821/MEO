@@ -35,6 +35,7 @@ import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOPotteryHandler;
+import net.numerikal.meo.util.MEOWaterItemHandler;
 import net.numerikal.meo.util.WaterQuality;
 import org.jspecify.annotations.Nullable;
 
@@ -117,9 +118,8 @@ public class CookingPotBlock extends BaseEntityBlock {
                 be.setChanged();
             }
             //Water taking logic
-            if (stackWaterAmount == 0 || be.waterAmount == CookingPotBlockEntity.MAX_WATER_AMOUNT){
-                int stateNewWaterAmount = (int) Math.max(be.waterAmount - 100, 0f);
-                int takenWaterAmount = Math.clamp(be.waterAmount - stateNewWaterAmount, 0, 100 - (int) stackWaterAmount);
+            if (stackWaterAmount < MEOWaterItemHandler.waterCapacity(stack) && be.waterAmount > 0){
+                int takenWaterAmount = (int) Math.min(be.waterAmount, MEOWaterItemHandler.waterCapacity(stack) - stackWaterAmount);
 
                 be.waterAmount -= takenWaterAmount;
                 be.setChanged();
@@ -127,6 +127,9 @@ public class CookingPotBlock extends BaseEntityBlock {
                 stack.set(MEOComponents.IS_BOILED, be.boiled);
                 stack.set(MEOComponents.IS_SALTY, be.salty);
                 stack.set(MEOComponents.WATER_QUALITY, be.waterQuality);
+                if (!level.isClientSide())
+                    level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS);
+
                 return InteractionResult.SUCCESS;
             }
             //Water pouring logic
@@ -152,6 +155,8 @@ public class CookingPotBlock extends BaseEntityBlock {
                 else if (be.waterQuality == WaterQuality.UNKNOWN || stackWaterQuality == WaterQuality.UNKNOWN)
                     be.waterQuality = WaterQuality.UNKNOWN;
                 stack.set(MEOComponents.WATER_AMOUNT, stackWaterAmount - addedWaterAmount);
+                if (!level.isClientSide())
+                    level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS);
 
                 return InteractionResult.SUCCESS;
             }

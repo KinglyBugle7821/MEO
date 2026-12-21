@@ -17,6 +17,16 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block WOODEN_BUCKET = registerBlockItem(
+            MEOBlockItemIds.WOODEN_BUCKET,
+            WoodenBucketBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(1.5f, 2f)
+                    .sound(SoundType.WOOD)
+                    .pushReaction(PushReaction.IGNORE)
+    );
+
     public static final Block CARPENTER_BENCH_BASE = registerBlockItem(
             MEOBlockItemIds.CARPENTER_BENCH_BASE,
             CarpenterBenchBaseBlock::new,

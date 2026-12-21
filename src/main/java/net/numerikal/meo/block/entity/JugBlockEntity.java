@@ -47,7 +47,17 @@ public class JugBlockEntity extends BlockEntity {
         //Sets the boiled state to be false if there's no water
         if (be.waterAmount == 0) {
             be.boiled = false;
+            be.salty = false;
             be.waterQuality = WaterQuality.UNKNOWN;
+        }
+        if (!level.isClientSide() && (level.isRainingAt(pos) || level.isRainingAt(pos.above())) && !state.getValue(MEOBlockStateProperties.LID) && level.getGameTime() % 20 == 0 && be.waterAmount < MAX_WATER_AMOUNT){
+            if (be.waterAmount == 0) {
+                be.waterQuality = WaterQuality.SAFE;
+                be.salty = false;
+                be.boiled = false;
+            }
+            be.waterAmount++;
+            be.setChanged();
         }
         if (level.isClientSide()) return;
         BlockState belowState = level.getBlockState(pos.below());
