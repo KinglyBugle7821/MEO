@@ -1,5 +1,6 @@
 // 26.2	-999999999-01-01T00:00:00	MEO/Tags for minecraft:item
 ddcfeb03849cc33c36357875a58eeb08335f7c7f data/meo/tags/item/boots.json
+adbea43097600ad4baf82b4ccc8811b01d2965bb data/meo/tags/item/brown_materials.json
 bc1cd4197b1f2ca339f41e963f169d214ce9c254 data/meo/tags/item/campfire_fuels.json
 e58f201917ec180b9568e369479a34a3f2677f50 data/meo/tags/item/cap.json
 9fe7b703446f912f0581ea29a8eee6666ddbea46 data/meo/tags/item/copper_level_axe.json
@@ -9,6 +10,7 @@ e58f201917ec180b9568e369479a34a3f2677f50 data/meo/tags/item/cap.json
 1c8c0963c3af65d94feb879fd4a79cf4f796509c data/meo/tags/item/dried_food.json
 a2b85baa848fb6a4e7f1a7728744aba782d12331 data/meo/tags/item/dried_pottery.json
 d91df17298526262851e5135a8582d506f7b8589 data/meo/tags/item/foods_that_spoil.json
+d915f675df4d6c86cc552eb4abee123a60d503cb data/meo/tags/item/green_materials.json
 ab2da1a92f65e3431c440aba7b1caee3eb04646d data/meo/tags/item/iron_level_axe.json
 261f9d864664fad7411fbff760626143f458750e data/meo/tags/item/iron_level_pickaxe.json
 ed70618c41c969371048416c10a6beed1597d040 data/meo/tags/item/log_barks.json

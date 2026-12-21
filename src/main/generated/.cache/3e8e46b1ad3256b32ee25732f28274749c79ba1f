@@ -122,6 +122,7 @@ acdb4c3f2d52ed5a5601e709a1a9ca9096220ab6 assets/meo/items/cherry_stump.json
 6cf322101243665725a8a19acdb9d7b825db346d assets/meo/items/cinnabar_chunk.json
 6ad60c5f42f69aa69baa3d03f2d2e357fe3be17c assets/meo/items/clay_clump.json
 d74548c9656fdcf3d6b6bd2d6fccbcff29d2f830 assets/meo/items/clay_lump.json
+031d046a1d3971c52fe43f057890a16c93574b23 assets/meo/items/compost.json
 4c2243cfe9da44b003b896e1efd3950923a3f775 assets/meo/items/crimson_bark.json
 22832afc1417587287d3070a6eb5d3d50737e09f assets/meo/items/crimson_plank.json
 3c2b4387682927b2c9d1dac4bf3ce7a46740465d assets/meo/items/crimson_roof_frame.json
@@ -518,6 +519,7 @@ b8bff9422f108dadc6451a5c6b168518903b664d assets/meo/models/item/cherry_bark.json
 ab5fd0a637bbf2f1ce0e9ec2cda7a214ba694c0a assets/meo/models/item/cinnabar_chunk.json
 c965761fc0481f58be19e55770eba0782a0644ed assets/meo/models/item/clay_clump.json
 9c61a75b0c2d8d1f9bb7ad7fea42a22ff2117368 assets/meo/models/item/clay_lump.json
+d5b9ca8afb29212be9175c842e7b493ac8ac4ee8 assets/meo/models/item/compost.json
 5eec8c3a5b66026290e78628784a3784efd859be assets/meo/models/item/crimson_bark.json
 2b7e812f16540e68218dd8d59999f8078415f0d7 assets/meo/models/item/crimson_plank.json
 95aa338072bdaa93bbbb837589f6edb1af6b576e assets/meo/models/item/crimson_wood_chip.json

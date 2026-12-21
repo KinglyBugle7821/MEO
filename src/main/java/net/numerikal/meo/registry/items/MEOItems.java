@@ -23,6 +23,8 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item COMPOST = register(MEOItemIds.COMPOST, BoneMealItem::new, new Item.Properties());
+
     public static final Item FUR_CLOAK = register(MEOItemIds.FUR_CLOAK, Item::new,
             new Item.Properties().humanoidArmor(MEOArmorMaterial.FUR, ArmorType.CHESTPLATE)
                     .durability(ArmorType.CHESTPLATE.getDurability(MEOArmorMaterial.FUR_BASE_DURABILITY)));
@@ -265,6 +267,9 @@ public class MEOItems {
 
                 output.accept(MEOBlocks.STONE_BEDDING);
                 output.accept(MEOBlocks.WOODEN_BUCKET);
+                output.accept(MEOBlocks.COMPOST_BIN);
+
+                output.accept(MEOItems.COMPOST);
 
                 output.accept(MEOBlocks.SALT_CRUST);
                 output.accept(MEOItems.TABLE_SALT);

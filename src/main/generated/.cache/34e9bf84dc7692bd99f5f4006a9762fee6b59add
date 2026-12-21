@@ -6,6 +6,7 @@ fbb150dbb473ca7f1cfeb72abe0d9bcd8a540eca data/meo/loot_table/blocks/carpenter_be
 afc17082e4178f56ac1312d1d53039961e9773e0 data/meo/loot_table/blocks/clay_cooking_pot.json
 a2b7964f611f523d1083c252e9a8a00b8940dc92 data/meo/loot_table/blocks/clay_jug.json
 aaf12f6e822dcc5eb07adabe579afeb01842d74d data/meo/loot_table/blocks/clay_pottery_lid.json
+07fa4b7991368c7820b506607f58af3246cd455b data/meo/loot_table/blocks/compost_bin.json
 01129ae0946e07a21d6c22461cabcad8014fbacb data/meo/loot_table/blocks/dried_clay_bowl.json
 5f2357b0d72a08b7aa056d09f81b99fab37794f3 data/meo/loot_table/blocks/dried_clay_cooking_pot.json
 24ff649592888fadf8ba0098a3cca0660827047a data/meo/loot_table/blocks/dried_clay_jug.json
@@ -29,6 +30,7 @@ fdde4e1a0b67d037bc3b68d2b8eb3dbe8a4c48f9 data/meo/loot_table/blocks/unfired_clay
 56deb107274aff5fff17949389f8b202230c81df data/meo/loot_table/blocks/unfired_clay_pottery_lid.json
 72bb9f3bb2f09d6c93e96cc90050b01cc50a3b53 data/meo/loot_table/blocks/wild_carrot.json
 08f3fb3e541651db3b1e347d2c30926051e83642 data/meo/loot_table/blocks/wild_potato.json
+650cbe75a6a6809d10ec233189ec5aafada618bd data/meo/loot_table/blocks/wooden_bucket.json
 396f5295859245bfcfe236d1137c7144fac0eacf data/meo/loot_table/blocks/woven_basket.json
 6e1f8812b36e4599f7350e553401e8195e9a2ee6 data/minecraft/loot_table/blocks/acacia_log.json
 a749736622fc0b8148522cd9ec823f634fd49d7d data/minecraft/loot_table/blocks/acacia_wood.json

@@ -8,6 +8,9 @@ import net.numerikal.meo.MEO;
 
 public class MEOTags {
     public class Items {
+        public static final TagKey<Item> BROWN_MATERIALS = TagKey.create(Registries.ITEM, MEO.id("brown_materials"));
+        public static final TagKey<Item> GREEN_MATERIALS = TagKey.create(Registries.ITEM, MEO.id("green_materials"));
+
         public static final TagKey<Item> WOVEN_CLOTHS = TagKey.create(Registries.ITEM, MEO.id("woven_cloths"));
         public static final TagKey<Item> YARNS = TagKey.create(Registries.ITEM, MEO.id("yarns"));
         public static final TagKey<Item> ROUGH_WOOLS = TagKey.create(Registries.ITEM, MEO.id("rough_wools"));

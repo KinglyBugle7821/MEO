@@ -50,6 +50,8 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
     public void generate() {
         add(MEOBlocks.SALT_CRUST, createClumpDrop(MEOBlocks.SALT_CRUST, MEOItems.ROUGH_SALT, 1, 3));
 
+        dropSelf(MEOBlocks.COMPOST_BIN);
+        dropSelf(MEOBlocks.WOODEN_BUCKET);
         dropSelf(MEOBlocks.WOVEN_BASKET);
         dropSelf(MEOBlocks.STONE_BEDDING);
 

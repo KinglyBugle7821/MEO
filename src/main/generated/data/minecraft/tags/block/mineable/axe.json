@@ -23,6 +23,8 @@
     "meo:warped_stump",
     "meo:crimson_stump",
     "meo:carpenter_bench",
-    "meo:carpenter_bench_base"
+    "meo:carpenter_bench_base",
+    "meo:wooden_bucket",
+    "meo:compost_bin"
   ]
 }

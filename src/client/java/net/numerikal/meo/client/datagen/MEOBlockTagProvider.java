@@ -211,6 +211,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.CRIMSON_STUMP)
                 .add(MEOBlockIds.CARPENTER_BENCH)
                 .add(MEOBlockItemIds.CARPENTER_BENCH_BASE)
+                .add(MEOBlockItemIds.WOODEN_BUCKET)
+                .add(MEOBlockItemIds.COMPOST_BIN)
                 .setReplace(false);
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)

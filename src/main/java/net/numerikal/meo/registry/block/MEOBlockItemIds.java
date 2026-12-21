@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId COMPOST_BIN = create("compost_bin");
     public static final BlockItemId WOODEN_BUCKET = create("wooden_bucket");
 
     public static final BlockItemId CARPENTER_BENCH_BASE = create("carpenter_bench_base");

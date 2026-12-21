@@ -192,6 +192,7 @@ public class MEOModelProvider extends FabricModelProvider {
         MEOItems.YARN.forEach(item -> itemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
         MEOItems.WOVEN_CLOTH.forEach(item -> itemModelGenerators.generateFlatItem(item, ModelTemplates.FLAT_ITEM));
 
+        itemModelGenerators.generateFlatItem(MEOItems.COMPOST, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.WOODEN_MESH, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.FRAME_LOOM, ModelTemplates.FLAT_ITEM);
 
