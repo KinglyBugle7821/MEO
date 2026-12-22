@@ -26,13 +26,11 @@ public class CompostBinBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, CompostBinBlockEntity be) {
-        System.out.println("Hydration: " + be.hydration);
-        System.out.println("Compost time: " + be.compostTime);
         if (state.getValue(MEOBlockStateProperties.COMPOST_BIN_LEVEL) == 15) {
             be.hydration = Math.clamp(be.hydration - 1, 0, MAX_HYDRATION);
             if (be.hydration > 0) be.compostTime++;
             if (be.compostTime >= COMPOST_TIME){
-                level.setBlock(pos, state.setValue(MEOBlockStateProperties.COMPOST_BIN_READY, true), Block.UPDATE_ALL);
+                level.setBlock(pos, state.setValue(MEOBlockStateProperties.READY, true), Block.UPDATE_ALL);
                 be.compostTime = 0;
                 setChanged(level, pos, state);
             }

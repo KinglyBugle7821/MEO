@@ -33,7 +33,7 @@ public class MEOItems {
     public static final ColorCollection<Item> YARN = ColorCollection.registerItems(MEOItemIds.YARN, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
     public static final ColorCollection<Item> WOVEN_CLOTH = ColorCollection.registerItems(MEOItemIds.WOVEN_CLOTH, (id, color) -> MEOItems.register(id, Item::new, new Item.Properties().component(DataComponents.DYE, color)));
 
-    public static final Item WOODEN_MESH = register(MEOItemIds.WOODEN_MESH, Item::new, new Item.Properties());
+    public static final Item WOODEN_MESH = register(MEOItemIds.WOODEN_MESH, WoodenMeshItem::new, new Item.Properties());
     public static final Item FRAME_LOOM = register(MEOItemIds.FRAME_LOOM, FrameLoomItem::new, new Item.Properties());
 
     public static final Item SMOKED_BEEF = register(MEOItemIds.SMOKED_BEEF, Item::new, new Item.Properties().food(MEOFoods.SMOKED_BEEF));

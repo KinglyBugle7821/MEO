@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ready=false": {
+      "model": "meo:block/charcoal_pile"
+    },
+    "ready=true": {
+      "model": "meo:block/charcoal_pile_ready"
+    }
+  }
+}

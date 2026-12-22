@@ -8,6 +8,7 @@ import net.minecraft.tags.BlockTags;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockIds;
 import net.numerikal.meo.registry.block.MEOBlockItemIds;
+import net.numerikal.meo.registry.block.MEOBlocks;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -18,6 +19,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        builder(MEOTags.Blocks.HAS_SOMETHING_TO_DO_WITH_WOODEN_MESH)
+                .add(MEOBlockIds.CAMPFIRE);
         builder(MEOTags.Blocks.ROOF_FRAMES)
                 .add(MEOBlockItemIds.OAK_ROOF_FRAME)
                 .add(MEOBlockItemIds.SPRUCE_ROOF_FRAME)

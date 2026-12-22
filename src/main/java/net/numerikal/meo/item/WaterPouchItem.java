@@ -28,6 +28,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.numerikal.meo.data.MEOTags;
+import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.MEOWaterItemHandler;
 import net.numerikal.meo.util.WaterQuality;
@@ -123,8 +124,17 @@ public class WaterPouchItem extends Item {
         Level level = context.getLevel();
         BlockState state = level.getBlockState(pos);
         ItemStack stack = context.getItemInHand();
+
+        float waterAmount = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0f);
         if (state.is(Blocks.WATER_CAULDRON)) {
             return MEOWaterItemHandler.playerPickUpWaterFromCauldron(state, stack, level, pos);
+        }
+        if (state.is(MEOBlocks.LOOSE_DIRT) || state.is(Blocks.DIRT) && waterAmount >= 50f){
+            level.setBlock(pos, Blocks.MUD.defaultBlockState(), Block.UPDATE_ALL);
+            stack.set(MEOComponents.WATER_AMOUNT, waterAmount - 50f);
+            if (!level.isClientSide())
+                level.playSound(null, pos, SoundEvents.MUD_PLACE, SoundSource.PLAYERS);
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }

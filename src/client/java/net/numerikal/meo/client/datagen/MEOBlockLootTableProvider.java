@@ -191,6 +191,7 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(Blocks.STRIPPED_WARPED_HYPHAE, createClumpDrop(Blocks.STRIPPED_WARPED_HYPHAE, Blocks.STRIPPED_WARPED_HYPHAE.asItem(), MEOItems.WARPED_WOOD_CHIP, 1f, 4f, ItemTags.AXES));
 
         add(MEOBlocks.GRASS_SHEAF, createGrassSheafDrop());
+        add(MEOBlocks.CHARCOAL_PILE, createCharcoalPileDrop());
         add(Blocks.SHORT_GRASS, block -> this.createGrassDrops(block)
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
@@ -203,6 +204,28 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                 )
         );
     }
+
+    private LootTable.Builder createCharcoalPileDrop() {
+        return LootTable.lootTable()
+                .withPool(
+                        LootPool.lootPool()
+                                .setRolls(UniformGenerator.between(10f, 15f))
+                                .add(
+                                        AlternativesEntry.alternatives(
+                                                LootItem.lootTableItem(Items.CHARCOAL)
+                                                        .when(
+                                                                LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.CHARCOAL_PILE)
+                                                                        .setProperties(
+                                                                                StatePropertiesPredicate.Builder.properties()
+                                                                                        .hasProperty(MEOBlockStateProperties.READY, true)
+                                                                        )
+                                                        ),
+                                                LootItem.lootTableItem(Items.STICK)
+                                        )
+                                )
+                );
+    }
+
     private LootTable.Builder createGrassSheafDrop() {
         return LootTable.lootTable()
                 .withPool(

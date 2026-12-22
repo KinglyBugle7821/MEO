@@ -8,7 +8,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -30,12 +29,11 @@ import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.registry.misc.MEOComponents;
-import net.numerikal.meo.util.MEOWaterItemHandler;
 import org.jspecify.annotations.Nullable;
 
 public class CompostBinBlock extends BaseEntityBlock {
     public static final IntegerProperty LEVEL = MEOBlockStateProperties.COMPOST_BIN_LEVEL;
-    public static final BooleanProperty READY = MEOBlockStateProperties.COMPOST_BIN_READY;
+    public static final BooleanProperty READY = MEOBlockStateProperties.READY;
     public CompostBinBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(LEVEL, 0).setValue(READY, false));

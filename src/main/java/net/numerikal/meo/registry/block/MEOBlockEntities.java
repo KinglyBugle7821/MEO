@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.numerikal.meo.MEO;
+import net.numerikal.meo.block.CharcoalPileBlock;
 import net.numerikal.meo.block.entity.*;
 
 public class MEOBlockEntities {
@@ -47,6 +48,8 @@ public class MEOBlockEntities {
             register("wooden_bucket", WoodenBucketBlockEntity::new, MEOBlocks.WOODEN_BUCKET);
     public static final BlockEntityType<CompostBinBlockEntity> COMPOST_BIN_BLOCK_ENTITY =
             register("compost_bin", CompostBinBlockEntity::new, MEOBlocks.COMPOST_BIN);
+    public static final BlockEntityType<CharcoalPileBlockEntity> CHARCOAL_PILE_BLOCK_ENTITY =
+            register("charcoal_pile", CharcoalPileBlockEntity::new, MEOBlocks.CHARCOAL_PILE);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,

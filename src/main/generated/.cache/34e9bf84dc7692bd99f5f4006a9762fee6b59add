@@ -2,6 +2,7 @@
 eafdf0b0b852024f7f3622d460b11887a487a6f8 data/meo/loot_table/blocks/campfire.json
 fbb150dbb473ca7f1cfeb72abe0d9bcd8a540eca data/meo/loot_table/blocks/carpenter_bench.json
 87be208d30f9806d24b024f18131befd8c562c10 data/meo/loot_table/blocks/carpenter_bench_base.json
+55a4cecc6c6cc2cc9c366ef4f869c68275d07c63 data/meo/loot_table/blocks/charcoal_pile.json
 056fd4e7d4e5df8063202a983d52f2437345ab38 data/meo/loot_table/blocks/clay_bowl.json
 afc17082e4178f56ac1312d1d53039961e9773e0 data/meo/loot_table/blocks/clay_cooking_pot.json
 a2b7964f611f523d1083c252e9a8a00b8940dc92 data/meo/loot_table/blocks/clay_jug.json

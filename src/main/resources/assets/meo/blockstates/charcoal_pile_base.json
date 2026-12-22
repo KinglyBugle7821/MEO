@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "meo:block/charcoal_pile_base"
+    },
+    "stage=1": {
+      "model": "meo:block/charcoal_pile_base_1"
+    },
+    "stage=2": {
+      "model": "meo:block/charcoal_pile_base_2"
+    },
+    "stage=3": {
+      "model": "meo:block/charcoal_pile_base_3"
+    },
+    "stage=4": {
+      "model": "meo:block/charcoal_pile_base_4"
+    }
+  }
+}

@@ -53,6 +53,8 @@ public class MEOTags {
         public static final TagKey<Item> BOOTS = TagKey.create(Registries.ITEM, MEO.id("boots"));
     }
     public class Blocks {
+        public static final TagKey<Block> HAS_SOMETHING_TO_DO_WITH_WOODEN_MESH = TagKey.create(Registries.BLOCK, MEO.id("has_something_to_do_with_wooden_mesh"));
+
         public static final TagKey<Block> ROOF_FRAMES = TagKey.create(Registries.BLOCK, MEO.id("roof_frames"));
 
         public static final TagKey<Block> UNFIRED_POTTERY = TagKey.create(Registries.BLOCK, MEO.id("unfired_pottery"));
