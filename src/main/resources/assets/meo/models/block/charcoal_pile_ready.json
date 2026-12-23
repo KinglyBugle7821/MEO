@@ -2,9 +2,9 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "minecraft:block/terracotta",
-		"1": "minecraft:block/terracotta",
-		"particle": "minecraft:block/terracotta"
+		"0": "minecraft:block/packed_mud",
+		"1": "minecraft:block/packed_mud",
+		"particle": "minecraft:block/packed_mud"
 	},
 	"elements": [
 		{

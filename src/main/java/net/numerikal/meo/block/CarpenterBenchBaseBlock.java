@@ -3,6 +3,7 @@ package net.numerikal.meo.block;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.block.property.Parts;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlocks;
@@ -229,6 +230,7 @@ public class CarpenterBenchBaseBlock extends HorizontalDirectionalBlock {
     @Override
     protected boolean canSurvive(final BlockState state, final LevelReader level, final BlockPos pos) {
         BlockPos below = pos.below();
-        return this.mayPlaceOn(level.getBlockState(below), level, below);
+        BlockPos partnerPos = getPartnerPos(pos, state.getValue(PARTS), state.getValue(FACING));
+        return this.mayPlaceOn(level.getBlockState(below), level, below) && (level.getBlockState(partnerPos).is(BlockTags.AIR) || level.getBlockState(partnerPos).is(this));
     }
 }

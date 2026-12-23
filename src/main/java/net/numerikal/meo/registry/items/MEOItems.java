@@ -294,6 +294,8 @@ public class MEOItems {
                 output.accept(MEOItems.WOODEN_MESH);
                 output.accept(MEOItems.FRAME_LOOM);
 
+                output.accept(MEOBlocks.WOODEN_CRATE);
+
                 MEOItems.ROUGH_WOOL.forEach(output::accept);
                 MEOItems.YARN.forEach(output::accept);
                 MEOItems.WOVEN_CLOTH.forEach(output::accept);

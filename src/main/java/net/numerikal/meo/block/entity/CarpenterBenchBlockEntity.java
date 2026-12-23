@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
 import net.numerikal.meo.network.payload.PlayerAnimationPayload;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.util.ImplementedContainer;

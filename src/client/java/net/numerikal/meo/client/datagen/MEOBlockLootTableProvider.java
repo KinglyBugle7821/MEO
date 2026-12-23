@@ -31,7 +31,7 @@ import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.numerikal.meo.block.*;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.block.property.Parts;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.registry.block.MEOBlocks;

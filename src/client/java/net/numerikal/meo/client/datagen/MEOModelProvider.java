@@ -61,6 +61,8 @@ public class MEOModelProvider extends FabricModelProvider {
         blockModelGenerators.createDoublePlant(MEOBlocks.TALL_REED, BlockModelGenerators.PlantType.NOT_TINTED);
         blockModelGenerators.createCrossBlock(MEOBlocks.REED, BlockModelGenerators.PlantType.NOT_TINTED);
 
+        blockModelGenerators.createTrivialCube(MEOBlocks.WOODEN_CRATE);
+
         MEOBlockStateModelGenerator.registerBreakingStone(
                 blockModelGenerators,
                 MEOBlocks.BREAKING_STONE

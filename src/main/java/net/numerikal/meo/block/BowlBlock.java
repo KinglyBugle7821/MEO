@@ -32,7 +32,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.numerikal.meo.block.entity.BowlBlockEntity;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.network.payload.PlayerAnimationPayload;
 import net.numerikal.meo.recipes.inputs.BowlMixingRecipeInput;

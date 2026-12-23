@@ -32,6 +32,7 @@ ef8415828eff341d5efa75a35a37b0ae78a0589e assets/meo/blockstates/breaking_warped_
 cb57fd507dcc8f1e1bfbfda27056066f53a8eb4a assets/meo/blockstates/cherry_roof_frame.json
 08dfd123278af08a9e749e754959a5583c9473d6 assets/meo/blockstates/cherry_stump.json
 8a4d7e3452faef1ae5f1bf388568788687f82af0 assets/meo/blockstates/cherry_wall_frame.json
+763fa0a31f845b1effe4f32e59c9f284f801d461 assets/meo/blockstates/crate.json
 793d397472a519fc1787dc8c681679f4766c9250 assets/meo/blockstates/crimson_roof_frame.json
 9a1a5149ef1a1562d83944c75802ab718c98d769 assets/meo/blockstates/crimson_stump.json
 abf61fb75691191a9c3edb0125755438b7c01250 assets/meo/blockstates/crimson_wall_frame.json
@@ -123,6 +124,7 @@ acdb4c3f2d52ed5a5601e709a1a9ca9096220ab6 assets/meo/items/cherry_stump.json
 6ad60c5f42f69aa69baa3d03f2d2e357fe3be17c assets/meo/items/clay_clump.json
 d74548c9656fdcf3d6b6bd2d6fccbcff29d2f830 assets/meo/items/clay_lump.json
 031d046a1d3971c52fe43f057890a16c93574b23 assets/meo/items/compost.json
+b97b23794ebe61a5b67641a64d78a65700a00663 assets/meo/items/crate.json
 4c2243cfe9da44b003b896e1efd3950923a3f775 assets/meo/items/crimson_bark.json
 22832afc1417587287d3070a6eb5d3d50737e09f assets/meo/items/crimson_plank.json
 3c2b4387682927b2c9d1dac4bf3ce7a46740465d assets/meo/items/crimson_roof_frame.json
@@ -391,6 +393,7 @@ f480cfaea101fe3a010add25d8a282fa48969a24 assets/meo/models/block/cherry_roof_fra
 645f5877e22a31e09afa3b70cdecc2c901c190be assets/meo/models/block/cherry_stump.json
 5d41271340ca776ed9c51c8464e144b870f59540 assets/meo/models/block/cherry_wall_frame_frame.json
 a7a41d7ffbf9b54c7d451c26a6e6c5294d3a4477 assets/meo/models/block/cherry_wall_frame_thatch.json
+11e1af141eecd8e1f6b330187fa7deb9f2da96ff assets/meo/models/block/crate.json
 7db9e49f8d39844b90d8d64ca50469fefab3bf8f assets/meo/models/block/crimson_roof_frame_frame.json
 dcdb36f0abd3cb319fdb64bc0653595f95790f1f assets/meo/models/block/crimson_roof_frame_frame_l.json
 76de382048eef51975dc99f0c0d8f683dce33b4e assets/meo/models/block/crimson_roof_frame_frame_r.json

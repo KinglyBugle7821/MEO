@@ -17,6 +17,15 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block WOODEN_CRATE = registerBlockItem(
+            MEOBlockItemIds.WOODEN_CRATE,
+            CrateBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(2.5f, 4f)
+                    .sound(SoundType.WOOD)
+    );
+
     public static final Block CHARCOAL_PILE_BASE = registerBlock(
             MEOBlockIds.CHARCOAL_PILE_BASE,
             CharcoalPileBaseBlock::new,

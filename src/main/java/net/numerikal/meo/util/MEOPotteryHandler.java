@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.registry.block.MEOBlocks;
 
 public class MEOPotteryHandler {

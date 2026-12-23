@@ -1,8 +1,9 @@
-package net.numerikal.meo.block.property;
+package net.numerikal.meo.data;
 
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.numerikal.meo.block.property.Parts;
 
 public class MEOBlockStateProperties {
     public static final BooleanProperty LID = BooleanProperty.create("lid");

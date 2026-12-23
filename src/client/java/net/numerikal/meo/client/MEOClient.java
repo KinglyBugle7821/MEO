@@ -17,6 +17,7 @@ import net.numerikal.meo.client.managers.interaction.ClientInteractionRegistry;
 import net.numerikal.meo.client.network.ClientEasyNetworking;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.renderer.*;
+import net.numerikal.meo.client.screen.CrateScreen;
 import net.numerikal.meo.client.screen.WovenBasketScreen;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.misc.MEOMenuTypes;
@@ -89,6 +90,7 @@ public class MEOClient implements ClientModInitializer {
 		HudElementRegistry.addFirst(MEO.id("attributes_gui"), MEOAttributesGUI.hudLayer());
 
 		MenuScreens.register(MEOMenuTypes.WOVEN_BASKET, WovenBasketScreen::new);
+		MenuScreens.register(MEOMenuTypes.CRATE, CrateScreen::new);
 
 	}
 }

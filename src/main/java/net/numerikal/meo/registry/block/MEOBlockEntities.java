@@ -50,7 +50,8 @@ public class MEOBlockEntities {
             register("compost_bin", CompostBinBlockEntity::new, MEOBlocks.COMPOST_BIN);
     public static final BlockEntityType<CharcoalPileBlockEntity> CHARCOAL_PILE_BLOCK_ENTITY =
             register("charcoal_pile", CharcoalPileBlockEntity::new, MEOBlocks.CHARCOAL_PILE);
-
+    public static final BlockEntityType<CrateBlockEntity> CRATE_BLOCK_ENTITY =
+            register("crate", CrateBlockEntity::new, MEOBlocks.WOODEN_CRATE);
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,
             FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,

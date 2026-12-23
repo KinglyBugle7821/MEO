@@ -20,7 +20,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.numerikal.meo.block.CampfireBlock;
 import net.numerikal.meo.block.property.FireSize;
-import net.numerikal.meo.block.property.MEOBlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.recipes.CookingPotRecipe;
 import net.numerikal.meo.recipes.inputs.CookingPotRecipeInput;
 import net.numerikal.meo.registry.block.MEOBlockEntities;

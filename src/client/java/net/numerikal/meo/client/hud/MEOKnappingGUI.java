@@ -50,6 +50,7 @@ public class MEOKnappingGUI {
 
             int targetYPosition = barY + 32;
             int targetXPosition = barX + 1;
+
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
                     KNAPPING_BAR,
