@@ -9,55 +9,43 @@ import net.numerikal.meo.MEO;
 import net.numerikal.meo.registry.misc.MEOAttachments;
 
 public class MEOFatigueGUI {
-    public static boolean visible = false;
-
-    private static final Identifier FATIGUE_BAR = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/fatigue_bar.png");
-    private static final Identifier FATIGUE_BAR_EMPTY = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/fatigue_bar_empty.png");
+    private static final Identifier FATIGUE_BAR = Identifier.fromNamespaceAndPath(MEO.MOD_ID, "textures/gui/sprites/hud/thermometer_and_fatigue.png");
 
     public static HudElement hudLayer() {
-
         return (graphics, deltaTracker) -> {
             Minecraft client = Minecraft.getInstance();
 
             Player player = client.player;
-            if (player == null || !visible) return;
 
-            float fatigue = player.getAttachedOrElse(MEOAttachments.FATIGUE, 0f);
+            if (player == null) return;
+            float fatigue = player.getAttachedOrElse(MEOAttachments.FATIGUE, 1F);
+
+            if (!MEOStaminaGUI.visible) return;
 
             int width = client.getWindow().getGuiScaledWidth();
             int height = client.getWindow().getGuiScaledHeight();
 
-            int fatigueBarWidth = 22;
-            int fatigueBarHeight = 22;
+            int fatigueWidth = 80, fatigueHeight = 2;
+            int fatigueX = width / 2 - fatigueWidth / 2;
+            int fatigueY = height - 40 - fatigueHeight;
 
-            int fatigueBarX = width / 2 - 120 - fatigueBarWidth;
-            int fatigueBarY = height - fatigueBarHeight;
-
-            int barWidth = 22;
-            int barHeight = 22;
-
-            int filledHeight = Math.round(fatigue * barHeight);
-            int emptyHeight = barHeight - filledHeight;
-
+            int fatigueVariableWidth = fatigueWidth / 2 - Math.round(-(fatigueWidth / 2) * fatigue + (fatigueWidth / 2));
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    FATIGUE_BAR_EMPTY,
-                    fatigueBarX, fatigueBarY,
-                    0, 0,
-                    barWidth, barHeight,
-                    barWidth, barHeight
+                    FATIGUE_BAR,
+                    fatigueX + (fatigueWidth - fatigueVariableWidth) - fatigueWidth / 2, fatigueY,
+                    1, 48,
+                    fatigueVariableWidth, fatigueHeight - 1,
+                    139, 49
             );
-
-            if (filledHeight > 0) {
-                graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
-                        FATIGUE_BAR,
-                        fatigueBarX, fatigueBarY + emptyHeight,
-                        0, emptyHeight,
-                        barWidth, filledHeight,
-                        barWidth, barHeight
-                );
-            }
+            graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    FATIGUE_BAR,
+                    fatigueX + fatigueWidth / 2, fatigueY,
+                    42, 48,
+                    fatigueVariableWidth, fatigueHeight - 1,
+                    139, 49
+            );
         };
     }
 }

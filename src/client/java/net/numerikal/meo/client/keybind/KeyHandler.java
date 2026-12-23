@@ -45,13 +45,6 @@ public class KeyHandler {
                         InputConstants.KEY_I,
                         MEO_CATEGORY
                 ));
-        KeyMapping switchHUDKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping(
-                        "key.meo.switch_hud",
-                        InputConstants.Type.KEYSYM,
-                        InputConstants.KEY_J,
-                        MEO_CATEGORY
-                ));
         KeyMapping openMEOAttributesKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         "key.meo.open_meo_attributes_key",
@@ -103,9 +96,6 @@ public class KeyHandler {
             }
             while (openInjuryKey.consumeClick()) {
                 MEOInjuryGUI.visible = !MEOInjuryGUI.visible;
-            }
-            while (switchHUDKey.consumeClick()) {
-                MEOFatigueGUI.visible = !MEOFatigueGUI.visible;
             }
             while (openMEOAttributesKey.consumeClick()) {
                 MEOAttributesGUI.visible = !MEOAttributesGUI.visible;
