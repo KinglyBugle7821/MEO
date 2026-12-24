@@ -14,10 +14,10 @@ public class PlayerNutrition {
         float proteins = player.getAttachedOrElse(MEOAttachments.PROTEIN, 1.0F);
         float fats = player.getAttachedOrElse(MEOAttachments.FAT, 1.0F);
 
-        if (player.tickCount % (20 * 30) == 0) {
-            carbs -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
-            proteins -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
-            fats -= MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player);
+        if (player.tickCount % (20 * 10) == 0) {
+            carbs -= (MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player));
+            proteins -= (MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player));
+            fats -= (MEOCalculations.TNCorrelation(player) + MEOCalculations.HuNCorrelation(player));
 
             player.setAttached(MEOAttachments.CARBOHYDRATE, Math.max(carbs, 0));
             player.setAttached(MEOAttachments.PROTEIN, Math.max(proteins, 0));

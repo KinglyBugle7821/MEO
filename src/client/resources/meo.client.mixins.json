@@ -1,16 +1,20 @@
 {
-	"required": true,
-	"package": "net.numerikal.meo.client.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"client": [
-      "CoughCameraMixin",
-      "InteractionMouseMixin",
-      "LocalPlayerWindMovementMixin"
-    ],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "net.numerikal.meo.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CoughCameraMixin",
+    "InteractionMouseMixin",
+    "LocalPlayerWindMovementMixin",
+    "ScreenWidgetInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "InventoryWidgetMixin"
+  ]
 }
