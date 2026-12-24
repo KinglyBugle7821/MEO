@@ -51,6 +51,7 @@ public class MEO implements ModInitializer {
 
 		MEOWindCommand.register();
 		MEOSounds.initialize();
+		MEOParticles.initialize();
 
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			if (WorldSeasons.serverTick(level)) {

@@ -3,13 +3,12 @@ package net.numerikal.meo.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.particle.LavaParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.client.event.MEOTooltipEvent;
 import net.numerikal.meo.client.hud.*;
@@ -19,11 +18,13 @@ import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionRegistry;
 import net.numerikal.meo.client.network.ClientEasyNetworking;
 import net.numerikal.meo.client.network.ClientEnvironmentData;
+import net.numerikal.meo.client.particle.KnappingSparkParticle;
 import net.numerikal.meo.client.renderer.*;
 import net.numerikal.meo.client.screen.CrateScreen;
 import net.numerikal.meo.client.screen.WovenBasketScreen;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.misc.MEOMenuTypes;
+import net.numerikal.meo.registry.misc.MEOParticles;
 
 public class MEOClient implements ClientModInitializer {
 	@Override
@@ -94,5 +95,6 @@ public class MEOClient implements ClientModInitializer {
 		MenuScreens.register(MEOMenuTypes.WOVEN_BASKET, WovenBasketScreen::new);
 		MenuScreens.register(MEOMenuTypes.CRATE, CrateScreen::new);
 
+		ParticleProviderRegistry.getInstance().register(MEOParticles.KNAPPING_SPARK, KnappingSparkParticle.Provider::new);
 	}
 }
