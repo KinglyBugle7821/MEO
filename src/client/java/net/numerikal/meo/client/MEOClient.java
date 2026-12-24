@@ -87,7 +87,7 @@ public class MEOClient implements ClientModInitializer {
 		HudElementRegistry.addFirst(MEO.id("hydration_gui"), MEOHydrationGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("stamina_gui"), MEOStaminaGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("fatigue_gui"), MEOFatigueGUI.hudLayer());
-		HudElementRegistry.addFirst(MEO.id("injury_gui"), MEOInjuryGUI.hudLayer());
+//		HudElementRegistry.addFirst(MEO.id("injury_gui"), MEOInjuryGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("knapping_gui"), MEOKnappingGUI.hudLayer());
 		HudElementRegistry.addFirst(MEO.id("attributes_gui"), MEOAttributesGUI.hudLayer());
 

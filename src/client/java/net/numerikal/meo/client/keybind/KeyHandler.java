@@ -5,11 +5,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.client.hud.MEOAttributesGUI;
 import net.numerikal.meo.client.hud.MEOFatigueGUI;
 import net.numerikal.meo.client.hud.MEOInjuryGUI;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
+import net.numerikal.meo.client.screen.InjuryScreen;
 import org.lwjgl.glfw.GLFW;
 
 public class KeyHandler {
@@ -95,7 +97,7 @@ public class KeyHandler {
                 ClientInteractionManager.handleActionKey(client, player);
             }
             while (openInjuryKey.consumeClick()) {
-                MEOInjuryGUI.visible = !MEOInjuryGUI.visible;
+                client.gui.setScreen(new InjuryScreen(Component.empty()));
             }
             while (openMEOAttributesKey.consumeClick()) {
                 MEOAttributesGUI.visible = !MEOAttributesGUI.visible;

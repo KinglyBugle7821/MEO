@@ -42,14 +42,14 @@ public class MEOKnappingGUI {
             int width = client.getWindow().getGuiScaledWidth();
             int height = client.getWindow().getGuiScaledHeight();
 
-            int barWidth = 16;
-            int barHeight = 64;
+            int barWidth = 64;
+            int barHeight = 16;
 
-            int barX = width / 2 + 150 - barWidth;
-            int barY = height / 2 - barHeight;
+            int barX = width / 2 - (barWidth / 2);
+            int barY = height / 2 - (barHeight / 2) + 80;
 
-            int targetYPosition = barY + 32;
-            int targetXPosition = barX + 1;
+            int targetXPosition = barX + 32;
+            int targetYPosition = barY + 1;
 
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
@@ -58,24 +58,21 @@ public class MEOKnappingGUI {
                     0, 0,
                     barWidth, barHeight,
                     barWidth, barHeight);
-            graphics.fillGradient(targetXPosition, barY + 1, barX + barWidth - 1, targetYPosition, 0xFFFF0000, 0xFF00FF00);
-            graphics.fillGradient(targetXPosition, targetYPosition, barX + barWidth - 1, barY + barHeight - 1, 0xFF00FF00, 0xFFFF0000);
-
-            int lineStrikeYPosition = Math.toIntExact(Math.round(31 * Math.cos((Math.PI * totalTickProgress) / 60) + 32));
-            graphics.horizontalLine(barX + 1, barX + barWidth - 2, barY + lineStrikeYPosition, 0xFF000000);
+            int lineStrikeXPosition = Math.toIntExact(Math.round(31 * Math.cos((Math.PI * totalTickProgress) / 60) + 32));
+            graphics.verticalLine(barX + lineStrikeXPosition, barY + 1, barY + barHeight - 2, 0xFF000000);
 
         };
     }
     public static void processStrike(Player player) {
         if (!visible) return;
 
-        int lineStrikeYPosition = Math.toIntExact(
+        int lineStrikeXPosition = Math.toIntExact(
                 Math.round(31 * Math.cos((Math.PI * totalTickProgress) / 60) + 32)
         );
 
         KnappingDataPayload payload = new KnappingDataPayload(
                 true,
-                lineStrikeYPosition
+                lineStrikeXPosition
         );
 
         ClientPlayNetworking.send(payload);
