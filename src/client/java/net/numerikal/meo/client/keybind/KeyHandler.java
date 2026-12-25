@@ -8,10 +8,8 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.client.hud.MEOAttributesGUI;
-import net.numerikal.meo.client.hud.MEOFatigueGUI;
-import net.numerikal.meo.client.hud.MEOInjuryGUI;
 import net.numerikal.meo.client.managers.interaction.ClientInteractionManager;
-import net.numerikal.meo.client.screen.InjuryScreen;
+import net.numerikal.meo.client.screen.StatsScreen;
 import org.lwjgl.glfw.GLFW;
 
 public class KeyHandler {
@@ -40,9 +38,9 @@ public class KeyHandler {
         KeyMapping.Category MEO_CATEGORY = KeyMapping.Category.register(
                 MEO.id("meo_category")
         );
-        KeyMapping openInjuryKey = KeyMappingHelper.registerKeyMapping(
+        KeyMapping openStats = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
-                        "key.meo.open_injury",
+                        "key.meo.open_stats",
                         InputConstants.Type.KEYSYM,
                         InputConstants.KEY_I,
                         MEO_CATEGORY
@@ -96,8 +94,8 @@ public class KeyHandler {
             while (interactionActionKey.consumeClick()) {
                 ClientInteractionManager.handleActionKey(client, player);
             }
-            while (openInjuryKey.consumeClick()) {
-                client.gui.setScreen(new InjuryScreen(Component.empty()));
+            while (openStats.consumeClick()) {
+                client.gui.setScreen(new StatsScreen(Component.empty()));
             }
             while (openMEOAttributesKey.consumeClick()) {
                 MEOAttributesGUI.visible = !MEOAttributesGUI.visible;

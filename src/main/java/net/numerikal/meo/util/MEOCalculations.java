@@ -49,7 +49,7 @@ public class MEOCalculations {
 
     public static float TNCorrelation(Player player) { //PlayerTemperature - PlayerNutrition
         float temperature = player.getAttachedOrElse(MEOAttachments.TEMPERATURE, 37.0f);
-        return 0.001f + Math.min(Math.abs(temperature - 37.0f), 8.0f) * 0.00015f;
+        return 0.002f + Math.min(Math.abs(temperature - 37.0f), 8.0f) * 0.01f;
     }
 
     private static float smoothStep(float edge0, float edge1, float value) {

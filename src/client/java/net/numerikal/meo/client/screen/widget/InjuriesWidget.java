@@ -13,11 +13,10 @@ import net.numerikal.meo.registry.misc.MEOAttachments;
 
 public class InjuriesWidget extends AbstractWidget {
     public static final Identifier INJURIES = MEO.id("textures/gui/sprites/hud/injury.png");
+    public static final Identifier INJURY_INFO = MEO.id("textures/gui/sprites/hud/injury_info.png");
 
-
-
-    public InjuriesWidget(int x, int y, int width, int height) {
-        super(x, y, width, height, Component.empty());
+    public InjuriesWidget(int width, int height) {
+        super(0, 0, width, height, Component.empty());
     }
 
     @Override
@@ -31,20 +30,15 @@ public class InjuriesWidget extends AbstractWidget {
         float armsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_INJURY, 0f);
         float legsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_INJURY, 0f);
 
-        boolean healthyHead = headInjury <= 0.3f, healthyBody = bodyInjury <= 0.3f, healthyArms = armsInjury <= 0.3f, healthyLegs = legsInjury <= 0.3f;
-        boolean injuredHead = headInjury > 0.3f && headInjury <= 0.6f, injuredBody = bodyInjury > 0.3f && bodyInjury <= 0.6f, injuredArms = armsInjury > 0.3f && armsInjury <= 0.6f, injuredLegs = legsInjury > 0.3f && legsInjury <= 0.6f;
-        boolean severeHead = headInjury > 0.6f && headInjury <= 1f, severeBody = bodyInjury > 0.6f && bodyInjury <= 1f, severeArms = armsInjury > 0.6f && armsInjury <= 1f, severeLegs = legsInjury > 0.6f && legsInjury <= 1f;
-
         int textureWidth = 166, textureHeight = 72;
 
-        //Body
+        //Base Body
         int baseBodyTextureX = 4, baseBodyTextureY = 1;
         int baseBodyTextureWidth = 37, baseBodyTextureHeight = 70;
 
         int baseBodyWidth = baseBodyTextureWidth * 2, baseBodyHeight = baseBodyTextureHeight * 2;
-        int baseBodyX = width / 2 - baseBodyWidth / 2, baseBodyY = height / 2 - baseBodyHeight / 2;
+        int baseBodyX = width / 2 - baseBodyWidth / 2 - 32, baseBodyY = height / 2 - baseBodyHeight / 2;
 
-        //RenderPipeline renderPipeline, Identifier texture, int x, int y, float u, float v, int width, int height, int srcWidth, int srcHeight, int textureWidth, int textureHeight
         graphics.blit(
                 RenderPipelines.GUI_TEXTURED, INJURIES,
                 baseBodyX, baseBodyY,
@@ -240,7 +234,10 @@ public class InjuriesWidget extends AbstractWidget {
             );
         }
     }
-
+    private boolean isMouseOver(int x, int y, int width, int height, int mouseX, int mouseY){
+        if (x == Integer.MAX_VALUE || y == Integer.MAX_VALUE) return false;
+        return (mouseX >= x && mouseX <= x + width) && (mouseY >= y && mouseY <= y + height);
+    }
     @Override
     protected void updateWidgetNarration(NarrationElementOutput output) {
 

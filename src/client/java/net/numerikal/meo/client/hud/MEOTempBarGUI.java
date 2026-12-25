@@ -36,6 +36,7 @@ public class MEOTempBarGUI {
                     10, 36,
                     139, 49
             );
+
             if (playerTemperature <= 34.5f)
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,

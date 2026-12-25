@@ -334,8 +334,7 @@
   "effect.meo.infection": "Infection",
 
   "key.category.meo.meo_category": "MEO Category",
-  "key.meo.open_injury": "Open Injury",
-  "key.meo.switch_hud": "HUD Switcher",
+  "key.meo.open_stats": "Open Player Stats",
   "key.meo.open_meo_attributes_key": "Attribute Key",
   "key.meo.interact": "Interact",
   "key.meo.interaction_action": "Interaction Action",
