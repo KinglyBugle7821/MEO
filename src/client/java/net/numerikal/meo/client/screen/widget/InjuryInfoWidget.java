@@ -57,6 +57,22 @@ public class InjuryInfoWidget extends AbstractWidget {
                 isMouseOver(areaLegsX[0], areaLegsY[0], areaLegsWidth, areaLegsHeight, mouseX, mouseY) ||
                 isMouseOver(areaLegsX[1], areaLegsY[1], areaLegsWidth, areaLegsHeight, mouseX, mouseY);
 
+        if (!(isMouseOverHead || isMouseOverBody || isMouseOverArms || isMouseOverLegs)){
+            float headInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_INJURY, 0f);
+            float bodyInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_INJURY, 0f);
+            float armsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_INJURY, 0f);
+            float legsInjury = player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_INJURY, 0f);
+
+            float averageInjury = MEOMisc.average(headInjury, bodyInjury, armsInjury, legsInjury);
+            String bodyStatus = averageInjury <= 0.3f ?
+                    "Healthy" : averageInjury > 0.3f && averageInjury <= 0.6f ?
+                    "Injured" : averageInjury > 0.6f && averageInjury <= 1f ?
+                    "Severe" : "Unknown";
+
+            graphics.centeredText(client.font, Math.round(averageInjury * 100) + " %", width / 2 + 47, height / 2 + 40, MEOMisc.interpolateColor(0xFF00FF00, 0xFFFF0000, averageInjury));
+            graphics.centeredText(client.font, bodyStatus, width / 2 + 47, height / 2 + 55, MEOMisc.interpolateColor(0xFF00FF00, 0xFFFF0000, averageInjury));
+        }
+
 
         for (int i = 0; i < 4; i++){
             BodyPart bodyPart = switch (i){
@@ -77,8 +93,15 @@ public class InjuryInfoWidget extends AbstractWidget {
                 case BodyPart.ARMS -> player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_INJURY, 0f);
                 case BodyPart.LEGS -> player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_INJURY, 0f);
             };
+            boolean isBandaged = switch (bodyPart){
+                case HEAD -> player.getAttachedOrElse(MEOAttachments.PLAYER_HEAD_BANDAGED, false);
+                case BODY -> player.getAttachedOrElse(MEOAttachments.PLAYER_BODY_BANDAGED, false);
+                case ARMS -> player.getAttachedOrElse(MEOAttachments.PLAYER_ARMS_BANDAGED, false);
+                case LEGS -> player.getAttachedOrElse(MEOAttachments.PLAYER_LEGS_BANDAGED, false);
+            };
             if (isMouseOverBodyPart) {
-                String bodyPartStatus = injuryAmount <= 0.3f ?
+                String bodyPartStatus = isBandaged ?
+                        "Bandaged" : injuryAmount <= 0.3f ?
                         "Healthy" : injuryAmount > 0.3f && injuryAmount <= 0.6f ?
                         "Injured" : injuryAmount > 0.6f && injuryAmount <= 1f ?
                         "Severe" : "Unknown";

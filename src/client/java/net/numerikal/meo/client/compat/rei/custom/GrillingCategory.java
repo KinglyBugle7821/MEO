@@ -41,12 +41,13 @@ public class GrillingCategory implements DisplayCategory<Display> {
         List<Widget> widgets = new LinkedList<>();
         Point startPoint = new Point(bounds.getCenterX() - 87, bounds.getCenterY() - 35);
 
-        widgets.add(Widgets.createTexturedWidget(TEXTURE, new Rectangle(startPoint.x, startPoint.y, 175, 80)));
+        widgets.add(Widgets.createTexturedWidget(TEXTURE, new Rectangle(startPoint.x, startPoint.y, 176, 81)));
+        widgets.add(Widgets.createBurningFire(new Point(startPoint.x + 85, startPoint.y + 32)));
 
-        widgets.add(Widgets.createSlot(new Point(startPoint.x + 45, startPoint.y + 31))
+        widgets.add(Widgets.createSlot(new Point(startPoint.x + 84, startPoint.y + 51))
                 .entries(display.getInputEntries().getFirst()).markInput());
 
-        widgets.add(Widgets.createSlot(new Point(startPoint.x + 127, startPoint.y + 31))
+        widgets.add(Widgets.createSlot(new Point(startPoint.x + 84, startPoint.y + 12))
                 .entries(display.getOutputEntries().getFirst()).markOutput());
 
         return widgets;

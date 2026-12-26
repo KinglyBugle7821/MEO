@@ -354,6 +354,8 @@
 
   "creativeTab.meoCreativeTab": "MEO Creative Tab",
   "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!",
-  "interaction.meo.none_available": "§cNothing to interact with here"
+  "interaction.meo.none_available": "§cNothing to interact with here",
 
+  "tooltip.meo.left_hand": "Left Hand",
+  "tooltip.meo.right_hand": "Right Hand"
 }

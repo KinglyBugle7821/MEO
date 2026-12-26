@@ -11,4 +11,11 @@ public class MEOMisc {
 
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
+    public static float average(float... values){
+        float result = 0;
+        for (float value : values){
+            result += value;
+        }
+        return result / values.length;
+    }
 }
