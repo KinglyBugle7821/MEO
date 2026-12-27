@@ -12,6 +12,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
@@ -25,6 +26,7 @@ import net.numerikal.meo.data.MEOTags;
 import net.numerikal.meo.recipes.*;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
+import net.numerikal.meo.util.LogBlocks;
 import net.numerikal.meo.util.MEOClassifiers;
 
 import javax.swing.text.html.Option;
@@ -84,7 +86,11 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 shapeless(RecipeCategory.MISC, Items.FLINT)
                         .requires(MEOItems.GRAVEL_CLUMP, 2)
                         .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
-                        .save(output);
+                        .save(output, ResourceKey.create(Registries.RECIPE, MEO.id("flint_from_gravel_clumps")));
+                shapeless(RecipeCategory.MISC, Items.FLINT, 2)
+                        .requires(MEOBlocks.FLINT_NODULE)
+                        .unlockedBy(getHasName(MEOBlocks.FLINT_NODULE), has(MEOBlocks.FLINT_NODULE))
+                        .save(output, ResourceKey.create(Registries.RECIPE, MEO.id("flint_from_flint_nodule")));
                 shapeless(RecipeCategory.MISC, MEOBlocks.FLINT_NODULE)
                         .requires(MEOItems.GRAVEL_CLUMP, 4)
                         .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
@@ -424,34 +430,31 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     output.accept(furCloakId, furCloak, null);
                     key.clear();
                 }
-
-                for (MEOClassifiers.Logs logs : MEOClassifiers.Logs.values()) {
-                    ResourceKey<Recipe<?>> plankId = ResourceKey.create(Registries.RECIPE, MEO.id(logs.getIdentifier() + "_plank"));
-                    Item plankItem = plankFor(logs);
-                    Item woodChipItem = woodChipFor(logs);
-                    key.put('c', Ingredient.of(woodChipItem));
-                    StumpRecipe plank = new StumpRecipe(
-                            ShapedRecipePattern.of(
-                                    key,
-                                    "ccc",
-                                    "ccc"
-                            ), new ItemStackTemplate(plankItem, 2)
+                for (LogBlocks.RealLogs logs : LogBlocks.RealLogs.values()){
+                    key.put('l', Ingredient.of(logs.getLogBlock()));
+                    output.accept(
+                            ResourceKey.create(Registries.RECIPE, MEO.id("plank_of_" + logs.getId())),
+                            new StumpRecipe(
+                                    ShapedRecipePattern.of(
+                                            key,
+                                            "ll"
+                                    ), new ItemStackTemplate(logs.getPlank(), 3)
+                            ), null
                     );
-                    output.accept(plankId, plank, null);
                     key.clear();
 
-                    ResourceKey<Recipe<?>> carpenterBenchId = ResourceKey.create(Registries.RECIPE, MEO.id("carpenter_bench_from_" + logs.getIdentifier() + "_plank"));
-                    key.put('p', Ingredient.of(plankFor(logs)));
-                    StumpRecipe carpenterBench = new StumpRecipe(
-                            ShapedRecipePattern.of(
-                                    key,
-                                    "ppp"
-                            ), new ItemStackTemplate(MEOBlocks.CARPENTER_BENCH_BASE.asItem())
+                    key.put('p', Ingredient.of(logs.getPlank()));
+                    output.accept(
+                            ResourceKey.create(Registries.RECIPE, MEO.id("carpenter_bench_from_" + logs.getId())),
+                            new StumpRecipe(
+                                    ShapedRecipePattern.of(
+                                            key,
+                                            "ppp"),
+                                    new ItemStackTemplate(MEOBlocks.CARPENTER_BENCH_BASE.asItem())
+                            ), null
                     );
-                    output.accept(carpenterBenchId, carpenterBench, null);
                     key.clear();
                 }
-
                 output.accept(
                         ResourceKey.create(Registries.RECIPE, MEO.id("mushroom_stew_cooking_pot")),
                         new CookingPotRecipe(
@@ -467,7 +470,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         ),
                         null
                 );
-
                 output.accept(
                         ResourceKey.create(Registries.RECIPE, MEO.id("beetroot_soup_cooking_pot")),
                         new CookingPotRecipe(
@@ -484,7 +486,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         ),
                         null
                 );
-
                 output.accept(
                         ResourceKey.create(Registries.RECIPE, MEO.id("rabbit_stew")),
                         new CookingPotRecipe(
@@ -703,18 +704,21 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         ), null
                 );
 
-                key.put('s', Ingredient.of(MEOItems.WOODEN_STAKE));
-                key.put('r', Ingredient.of(MEOBlocks.ROPE.asItem()));
+                for (LogBlocks.RealLogs logs : LogBlocks.RealLogs.values()){
+                    key.put('s', Ingredient.of(MEOItems.WOODEN_STAKE));
+                    key.put('r', Ingredient.of(MEOBlocks.ROPE.asItem()));
+                    key.put('l', Ingredient.of(logs.getLogBlock().asItem()));
 
-                ResourceKey<Recipe<?>> crateId = ResourceKey.create(Registries.RECIPE, MEO.id("crate"));
-                CarpenterBenchRecipe crate = new CarpenterBenchRecipe(
-                        ShapedRecipePattern.of(
-                                key,
-                                "ssrrss"
-                        ), new ItemStackTemplate(MEOBlocks.WOODEN_CRATE.asItem())
-                );
-                output.accept(crateId, crate, null);
-                key.clear();
+                    ResourceKey<Recipe<?>> crateId = ResourceKey.create(Registries.RECIPE, MEO.id("crate_from_" + logs.getId()));
+                    CarpenterBenchRecipe crate = new CarpenterBenchRecipe(
+                            ShapedRecipePattern.of(
+                                    key,
+                                    "slrrls"
+                            ), new ItemStackTemplate(MEOBlocks.WOODEN_CRATE.asItem())
+                    );
+                    output.accept(crateId, crate, null);
+                    key.clear();
+                }
             }
         };
     }
@@ -859,21 +863,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case PALE_OAK -> MEOItems.PALE_OAK_WOOD_CHIP;
             case CRIMSON -> MEOItems.CRIMSON_WOOD_CHIP;
             case WARPED -> MEOItems.WARPED_WOOD_CHIP;
-        };
-    }
-    private static Item plankFor(MEOClassifiers.Logs logs) {
-        return switch (logs) {
-            case OAK -> MEOItems.OAK_PLANK;
-            case SPRUCE -> MEOItems.SPRUCE_PLANK;
-            case BIRCH -> MEOItems.BIRCH_PLANK;
-            case JUNGLE -> MEOItems.JUNGLE_PLANK;
-            case ACACIA -> MEOItems.ACACIA_PLANK;
-            case DARK_OAK -> MEOItems.DARK_OAK_PLANK;
-            case MANGROVE -> MEOItems.MANGROVE_PLANK;
-            case CHERRY -> MEOItems.CHERRY_PLANK;
-            case PALE_OAK -> MEOItems.PALE_OAK_PLANK;
-            case CRIMSON -> MEOItems.CRIMSON_PLANK;
-            case WARPED -> MEOItems.WARPED_PLANK;
         };
     }
     private static Block roofFrameFor(MEOClassifiers.Logs logs) {

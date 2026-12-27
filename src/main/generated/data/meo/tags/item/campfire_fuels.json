@@ -2,6 +2,7 @@
   "values": [
     "#meo:log_barks",
     "#meo:wood_chips",
-    "#meo:planks"
+    "#meo:planks",
+    "#minecraft:logs_that_burn"
   ]
 }

@@ -174,7 +174,8 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
         builder(MEOTags.Items.CAMPFIRE_FUELS)
                 .addTag(MEOTags.Items.LOG_BARKS)
                 .addTag(MEOTags.Items.WOOD_CHIPS)
-                .addTag(MEOTags.Items.PLANKS);
+                .addTag(MEOTags.Items.PLANKS)
+                .addTag(ItemTags.LOGS_THAT_BURN);
         builder(MEOTags.Items.RAW_FOOD)
                 .add(ItemIds.BEEF)
                 .add(ItemIds.PORKCHOP)

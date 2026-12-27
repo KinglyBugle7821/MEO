@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_gravel_clump": {
+    "has_flint_nodule": {
       "conditions": {
         "items": [
           {
-            "items": "meo:gravel_clump"
+            "items": "meo:flint_nodule"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "meo:flint"
+        "recipe": "meo:flint_from_flint_nodule"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_gravel_clump"
+      "has_flint_nodule"
     ]
   ],
   "rewards": {
     "recipes": [
-      "meo:flint"
+      "meo:flint_from_flint_nodule"
     ]
   }
 }

@@ -47,6 +47,7 @@ public class MEO implements ModInitializer {
 		new MEOWoodBreakingEvent();
 		new MEOBlockBreakingEvent();
 		new MEOMiscEvent();
+		new MEOTreeBreakingEvent();
 		PlayerInjury.initialize();
 
 		MEOWindCommand.register();

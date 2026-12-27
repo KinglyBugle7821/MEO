@@ -1,6 +1,8 @@
 package net.numerikal.meo.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -31,9 +33,9 @@ public class CharcoalPileBaseBlock extends Block {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         int stage = state.getValue(STAGE);
-        if (stack.is(MEOTags.Items.WOOD_CHIPS) && stack.getCount() >= 2 && stage < 4){
+        if (stack.is(ItemTags.LOGS_THAT_BURN) && stage < 4){
             level.setBlock(pos, state.setValue(STAGE, stage + 1), Block.UPDATE_ALL);
-            stack.consume(2, player);
+            stack.consume(1, player);
             return InteractionResult.SUCCESS;
         } else if (stack.is(MEOItems.MUD_CLUMP) && stack.getCount() >= 3 && stage >= 4){
             level.setBlock(pos, MEOBlocks.CHARCOAL_PILE.defaultBlockState(), Block.UPDATE_ALL);

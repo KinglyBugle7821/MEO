@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -126,7 +127,7 @@ public class StoneBeddingBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
     private static boolean isFuel(ItemStack stack) {
-        return stack.is(MEOTags.Items.WOOD_CHIPS) || stack.is(MEOTags.Items.LOG_BARKS);
+        return stack.is(MEOTags.Items.WOOD_CHIPS) || stack.is(MEOTags.Items.LOG_BARKS) || stack.is(ItemTags.LOGS_THAT_BURN);
     }
     private static boolean isHoldingFuel(Player player) {
         return isFuel(player.getMainHandItem()) || isFuel(player.getOffhandItem());
