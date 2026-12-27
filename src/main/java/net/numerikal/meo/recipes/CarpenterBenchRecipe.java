@@ -83,27 +83,27 @@ public class CarpenterBenchRecipe implements Recipe<CarpenterBenchRecipeInput> {
     }
     
     public Optional<Ingredient> getInput1() {
-        return ingredientAt(2, 0);
+        return ingredientAt(0, 0);
     }
 
     public Optional<Ingredient> getInput2() {
-        return ingredientAt(2, 1);
+        return ingredientAt(0, 1);
     }
 
     public Optional<Ingredient> getInput3() {
-        return ingredientAt(2, 2);
+        return ingredientAt(0, 2);
     }
 
     public Optional<Ingredient> getInput4() {
-        return ingredientAt(1, 0);
+        return ingredientAt(0, 3);
     }
 
     public Optional<Ingredient> getInput5() {
-        return ingredientAt(1, 1);
+        return ingredientAt(0, 4);
     }
 
     public Optional<Ingredient> getInput6() {
-        return ingredientAt(1, 2);
+        return ingredientAt(0, 5);
     }
     public static final MapCodec<CarpenterBenchRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(

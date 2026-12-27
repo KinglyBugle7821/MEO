@@ -41,15 +41,15 @@ public class KnappingCategory implements DisplayCategory<Display> {
         List<Widget> widgets = new LinkedList<>();
         Point startPoint = new Point(bounds.getCenterX() - 87, bounds.getCenterY() - 35);
 
-        widgets.add(Widgets.createTexturedWidget(TEXTURE, new Rectangle(startPoint.x, startPoint.y, 176, 81)));
+        widgets.add(Widgets.createTexturedWidget(TEXTURE, new Rectangle(startPoint.x, startPoint.y, 171, 73)));
 
-        widgets.add(Widgets.createSlot(new Point(startPoint.x + 31, startPoint.y + 31))
+        widgets.add(Widgets.createSlot(new Point(startPoint.x + 31, startPoint.y + 23))
                 .entries(display.getInputEntries().get(0)).markInput());
-        widgets.add(Widgets.createLabel(new Point(startPoint.x + 40, startPoint.y + 51), Component.translatable("tooltip.meo.left_hand")));
+        widgets.add(Widgets.createLabel(new Point(startPoint.x + 40, startPoint.y + 41), Component.translatable("tooltip.meo.left_hand")));
 
-        widgets.add(Widgets.createSlot(new Point(startPoint.x + 129, startPoint.y + 31))
+        widgets.add(Widgets.createSlot(new Point(startPoint.x + 129, startPoint.y + 23))
                 .entries(display.getInputEntries().get(1)).markInput());
-        widgets.add(Widgets.createLabel(new Point(startPoint.x + 136, startPoint.y + 51), Component.translatable("tooltip.meo.right_hand")));
+        widgets.add(Widgets.createLabel(new Point(startPoint.x + 136, startPoint.y + 41), Component.translatable("tooltip.meo.right_hand")));
 
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 78, startPoint.y + 10))
                 .entries(display.getOutputEntries().getFirst()).markOutput());

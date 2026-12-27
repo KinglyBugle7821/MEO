@@ -23,6 +23,9 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item FLOUR = register(MEOItemIds.FLOUR, Item::new, new Item.Properties());
+    public static final Item DOUGH = register(MEOItemIds.DOUGH, Item::new, new Item.Properties());
+
     public static final Item COMPOST = register(MEOItemIds.COMPOST, BoneMealItem::new, new Item.Properties());
 
     public static final Item FUR_CLOAK = register(MEOItemIds.FUR_CLOAK, Item::new,
@@ -304,6 +307,9 @@ public class MEOItems {
 
                 output.accept(MEOItems.ASH);
                 output.accept(MEOItems.TALLOW);
+
+                output.accept(MEOItems.FLOUR);
+                output.accept(MEOItems.DOUGH);
 
                 output.accept(MEOItems.FUR_CLOAK);
 

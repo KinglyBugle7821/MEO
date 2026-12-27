@@ -7,6 +7,9 @@ import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> FLOUR = create("flour");
+    public static final ResourceKey<Item> DOUGH = create("dough");
+
     public static final ResourceKey<Item> COMPOST = create("compost");
 
     public static final ResourceKey<Item> FUR_CLOAK = create("fur_cloak");

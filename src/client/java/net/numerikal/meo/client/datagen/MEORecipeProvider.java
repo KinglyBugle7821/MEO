@@ -4,15 +4,17 @@ import com.google.common.collect.Maps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipePattern;
@@ -25,6 +27,7 @@ import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 import net.numerikal.meo.util.MEOClassifiers;
 
+import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -290,6 +293,13 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                             Ingredient.of(rawDryingFoodFor(smokableFood))
                     );
                     output.accept(cookingFoodId, cookingFood, null);
+
+                    ResourceKey<Recipe<?>> foodBurningId = ResourceKey.create(Registries.RECIPE, MEO.id("ash_from_cooked_" + smokableFood.getIdentifier() + "_smoking"));
+                    GrillingRecipe ash = new GrillingRecipe(
+                            new ItemStackTemplate(MEOItems.ASH),
+                            Ingredient.of(cookedDryingFoodFor(smokableFood))
+                    );
+                    output.accept(foodBurningId, ash, null);
                 }
 
                 for (DyeColor color : DyeColor.values()) {
@@ -441,6 +451,270 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     output.accept(carpenterBenchId, carpenterBench, null);
                     key.clear();
                 }
+
+                output.accept(
+                        ResourceKey.create(Registries.RECIPE, MEO.id("mushroom_stew_cooking_pot")),
+                        new CookingPotRecipe(
+                                List.of(Ingredient.of(Items.BROWN_MUSHROOM),
+                                        Ingredient.of(Items.BROWN_MUSHROOM),
+                                        Ingredient.of(Items.RED_MUSHROOM),
+                                        Ingredient.of(Items.RED_MUSHROOM),
+                                        Ingredient.of(Items.BOWL)),
+                                new ItemStackTemplate(Items.MUSHROOM_STEW),
+                                Optional.of(true), Optional.of(true),
+                                20 * 30,
+                                Optional.empty()
+                        ),
+                        null
+                );
+
+                output.accept(
+                        ResourceKey.create(Registries.RECIPE, MEO.id("beetroot_soup_cooking_pot")),
+                        new CookingPotRecipe(
+                                List.of(Ingredient.of(Items.BEETROOT),
+                                        Ingredient.of(Items.BEETROOT),
+                                        Ingredient.of(Items.BEETROOT),
+                                        Ingredient.of(Items.BEETROOT),
+                                        Ingredient.of(Items.BEETROOT),
+                                        Ingredient.of(Items.BOWL)),
+                                new ItemStackTemplate(Items.BEETROOT_SOUP),
+                                Optional.of(true), Optional.of(false),
+                                20 * 30,
+                                Optional.empty()
+                        ),
+                        null
+                );
+
+                output.accept(
+                        ResourceKey.create(Registries.RECIPE, MEO.id("rabbit_stew")),
+                        new CookingPotRecipe(
+                                List.of(Ingredient.of(Items.BAKED_POTATO),
+                                        Ingredient.of(Items.COOKED_RABBIT),
+                                        Ingredient.of(Items.CARROT),
+                                        Ingredient.of(Items.RED_MUSHROOM),
+                                        Ingredient.of(Items.BROWN_MUSHROOM),
+                                        Ingredient.of(Items.BOWL)),
+                                new ItemStackTemplate(Items.RABBIT_STEW),
+                                Optional.of(true), Optional.of(true),
+                                20 * 30,
+                                Optional.empty()
+                        ),
+                        null
+                );
+                for (int i = 0; i < 17; i++) {
+                    Item flower;
+                    SuspiciousStewEffects ayoSusBoiDidi;
+                    switch (i){
+                        case 0 -> {
+                            flower = Items.ALLIUM;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.FIRE_RESISTANCE,
+                                            20 * 3
+                                    )
+                            ));
+                        }
+                        case 1 -> {
+                            flower = Items.AZURE_BLUET;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.BLINDNESS,
+                                            20 * 11
+                                    )
+                            ));
+                        }
+                        case 2 -> {
+                            flower = Items.OPEN_EYEBLOSSOM;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.BLINDNESS,
+                                            20 * 11
+                                    )
+                            ));
+                        }
+                        case 3 -> {
+                            flower = Items.BLUE_ORCHID;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.SATURATION,
+                                            ((int) (20 * 0.35))
+                                    )
+                            ));
+                        }
+                        case 4 -> {
+                            flower = Items.DANDELION;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.SATURATION,
+                                            ((int) (20 * 0.35))
+                                    )
+                            ));
+                        }
+                        case 5 -> {
+                            flower = Items.GOLDEN_DANDELION;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.SATURATION,
+                                            ((int) (20 * 0.35))
+                                    )
+                            ));
+                        }
+                        case 6 -> {
+                            flower = Items.CLOSED_EYEBLOSSOM;
+
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.NAUSEA,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 7 -> {
+                            flower = Items.CORNFLOWER;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.JUMP_BOOST,
+                                            20 * 5
+                                    )
+                            ));
+                        }
+                        case 8 -> {
+                            flower = Items.LILY_OF_THE_VALLEY;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.POISON,
+                                            20 * 11
+                                    )
+                            ));
+                        }
+                        case 9 -> {
+                            flower = Items.OXEYE_DAISY;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.REGENERATION,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 10 -> {
+                            flower = Items.POPPY;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.NIGHT_VISION,
+                                            20 * 5
+                                    )
+                            ));
+                        }
+                        case 11 -> {
+                            flower = Items.TORCHFLOWER;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.NIGHT_VISION,
+                                            20 * 5
+                                    )
+                            ));
+                        }
+                        case 12 -> {
+                            flower = Items.ORANGE_TULIP;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.WEAKNESS,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 13 -> {
+                            flower = Items.PINK_TULIP;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.WEAKNESS,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 14 -> {
+                            flower = Items.RED_TULIP;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.WEAKNESS,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 15 -> {
+                            flower = Items.WHITE_TULIP;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.WEAKNESS,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        case 16 -> {
+                            flower = Items.WITHER_ROSE;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.WITHER,
+                                            20 * 7
+                                    )
+                            ));
+                        }
+                        default -> {
+                            flower = Items.AIR;
+                            ayoSusBoiDidi = new SuspiciousStewEffects(List.of(
+                                    new SuspiciousStewEffects.Entry(
+                                            MobEffects.REGENERATION,
+                                            1
+                                    )
+                            ));
+                        }
+                    }
+                    ItemStackTemplate suspiciousStew = new ItemStackTemplate(
+                            Items.SUSPICIOUS_STEW,
+                            DataComponentPatch.builder()
+                                    .set(DataComponents.SUSPICIOUS_STEW_EFFECTS, ayoSusBoiDidi)
+                                    .build()
+                    );
+                    output.accept(
+                            ResourceKey.create(Registries.RECIPE, MEO.id("suspicious_stew_from_" + BuiltInRegistries.ITEM.getKey(flower).getPath() + "_cooking_pot")),
+                            new CookingPotRecipe(
+                                    List.of(Ingredient.of(Items.BROWN_MUSHROOM),
+                                            Ingredient.of(Items.BROWN_MUSHROOM),
+                                            Ingredient.of(Items.RED_MUSHROOM),
+                                            Ingredient.of(Items.RED_MUSHROOM),
+                                            Ingredient.of(flower),
+                                            Ingredient.of(Items.BOWL)),
+                                    suspiciousStew,
+                                    Optional.of(true), Optional.of(true),
+                                    20 * 30,
+                                    Optional.empty()
+                            ),
+                            null
+                    );
+                }
+                output.accept(
+                        ResourceKey.create(Registries.RECIPE, MEO.id("dough_bowl_mixing")),
+                        new BowlMixingRecipe(
+                                List.of(Ingredient.of(MEOItems.FLOUR),
+                                        Ingredient.of(MEOItems.FLOUR),
+                                        Ingredient.of(MEOItems.FLOUR)),
+                                new ItemStackTemplate(MEOItems.DOUGH),
+                                Optional.of(true)
+                        ), null
+                );
+
+                key.put('s', Ingredient.of(MEOItems.WOODEN_STAKE));
+                key.put('r', Ingredient.of(MEOBlocks.ROPE.asItem()));
+
+                ResourceKey<Recipe<?>> crateId = ResourceKey.create(Registries.RECIPE, MEO.id("crate"));
+                CarpenterBenchRecipe crate = new CarpenterBenchRecipe(
+                        ShapedRecipePattern.of(
+                                key,
+                                "ssrrss"
+                        ), new ItemStackTemplate(MEOBlocks.WOODEN_CRATE.asItem())
+                );
+                output.accept(crateId, crate, null);
+                key.clear();
             }
         };
     }

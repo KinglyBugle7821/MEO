@@ -1,6 +1,8 @@
 {
   "block.meo.wooden_crate": "Wooden Crate",
   "block.meo.crate": "Crate",
+  "item.meo.flour": "Flour",
+  "item.meo.dough": "Dough",
   "item.meo.compost": "Compost",
   "block.meo.compost_bin": "Compost Bin",
   "block.meo.wooden_bucket": "Wooden Bucket",
@@ -351,6 +353,11 @@
   "menu.meo.grilling": "Grilling",
   "menu.meo.drying": "Drying",
   "menu.meo.stump": "Stump",
+  "menu.meo.cooking_pot": "Cooking Pot",
+  "menu.meo.smoking": "Smoking",
+  "menu.meo.pottery_firing": "Pottery Firing",
+  "menu.meo.bowl_mixing": "Bowl Mixing",
+  "menu.meo.carpenter_bench": "Carptenter's Bench",
 
   "creativeTab.meoCreativeTab": "MEO Creative Tab",
   "interaction.knapping.missing_stone": "§4You Have to Face a Stone Block to Knap!",
