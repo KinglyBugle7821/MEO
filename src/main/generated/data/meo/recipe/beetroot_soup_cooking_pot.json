@@ -1,0 +1,17 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 600,
+  "ingredients": [
+    "minecraft:beetroot",
+    "minecraft:beetroot",
+    "minecraft:beetroot",
+    "minecraft:beetroot",
+    "minecraft:beetroot",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "minecraft:beetroot_soup"
+  },
+  "salt": false,
+  "water": true
+}

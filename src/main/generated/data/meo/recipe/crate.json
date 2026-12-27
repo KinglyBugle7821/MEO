@@ -1,0 +1,17 @@
+{
+  "type": "meo:carpenter_bench",
+  "key": {
+    "a": "meo:wooden_stake",
+    "b": "meo:wooden_stake",
+    "c": "meo:rope",
+    "d": "meo:rope",
+    "e": "meo:wooden_stake",
+    "f": "meo:wooden_stake"
+  },
+  "pattern": [
+    "abcdef"
+  ],
+  "result": {
+    "id": "meo:crate"
+  }
+}

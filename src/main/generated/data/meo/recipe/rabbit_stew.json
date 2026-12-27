@@ -1,0 +1,17 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 600,
+  "ingredients": [
+    "minecraft:baked_potato",
+    "minecraft:cooked_rabbit",
+    "minecraft:carrot",
+    "minecraft:red_mushroom",
+    "minecraft:brown_mushroom",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "minecraft:rabbit_stew"
+  },
+  "salt": true,
+  "water": true
+}
