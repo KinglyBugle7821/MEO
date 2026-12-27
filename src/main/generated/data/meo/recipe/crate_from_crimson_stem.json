@@ -2,10 +2,10 @@
   "type": "meo:carpenter_bench",
   "key": {
     "a": "meo:wooden_stake",
-    "b": "minecraft:crimson_stem",
+    "b": "meo:crimson_log_item",
     "c": "meo:rope",
     "d": "meo:rope",
-    "e": "minecraft:crimson_stem",
+    "e": "meo:crimson_log_item",
     "f": "meo:wooden_stake"
   },
   "pattern": [

@@ -1,4 +1,16 @@
 {
+  "item.meo.oak_log_item": "Oak Log",
+  "item.meo.spruce_log_item": "Spruce Log",
+  "item.meo.birch_log_item": "Birch Log",
+  "item.meo.jungle_log_item": "Jungle Log",
+  "item.meo.acacia_log_item": "Acacia Log",
+  "item.meo.dark_oak_log_item": "Dark Oak Log",
+  "item.meo.mangrove_log_item": "Mangrove Log",
+  "item.meo.cherry_log_item": "Cherry Log",
+  "item.meo.pale_oak_log_item": "Pale Oak Log",
+  "item.meo.crimson_log_item": "Crimson Stem",
+  "item.meo.warped_log_item": "Warped Stem",
+
   "block.meo.wooden_crate": "Wooden Crate",
   "block.meo.crate": "Crate",
   "item.meo.flour": "Flour",

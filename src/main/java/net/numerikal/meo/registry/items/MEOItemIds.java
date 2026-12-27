@@ -7,6 +7,18 @@ import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 
 public class MEOItemIds {
+    public static final ResourceKey<Item> OAK_LOG_ITEM = create("oak_log_item");
+    public static final ResourceKey<Item> SPRUCE_LOG_ITEM = create("spruce_log_item");
+    public static final ResourceKey<Item> BIRCH_LOG_ITEM = create("birch_log_item");
+    public static final ResourceKey<Item> JUNGLE_LOG_ITEM = create("jungle_log_item");
+    public static final ResourceKey<Item> ACACIA_LOG_ITEM = create("acacia_log_item");
+    public static final ResourceKey<Item> DARK_OAK_LOG_ITEM = create("dark_oak_log_item");
+    public static final ResourceKey<Item> MANGROVE_LOG_ITEM = create("mangrove_log_item");
+    public static final ResourceKey<Item> CHERRY_LOG_ITEM = create("cherry_log_item");
+    public static final ResourceKey<Item> PALE_OAK_LOG_ITEM = create("pale_oak_log_item");
+    public static final ResourceKey<Item> CRIMSON_LOG_ITEM = create("crimson_log_item");
+    public static final ResourceKey<Item> WARPED_LOG_ITEM = create("warped_log_item");
+
     public static final ResourceKey<Item> FLOUR = create("flour");
     public static final ResourceKey<Item> DOUGH = create("dough");
 

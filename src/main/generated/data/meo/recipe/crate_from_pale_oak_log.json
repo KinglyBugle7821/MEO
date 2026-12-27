@@ -2,10 +2,10 @@
   "type": "meo:carpenter_bench",
   "key": {
     "a": "meo:wooden_stake",
-    "b": "minecraft:pale_oak_log",
+    "b": "meo:pale_oak_log_item",
     "c": "meo:rope",
     "d": "meo:rope",
-    "e": "minecraft:pale_oak_log",
+    "e": "meo:pale_oak_log_item",
     "f": "meo:wooden_stake"
   },
   "pattern": [

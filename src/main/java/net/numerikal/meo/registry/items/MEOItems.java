@@ -11,6 +11,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOArmorMaterial;
@@ -23,6 +24,18 @@ import net.numerikal.meo.util.WaterQuality;
 import java.util.function.Function;
 
 public class MEOItems {
+    public static final Item OAK_LOG_ITEM = register(MEOItemIds.OAK_LOG_ITEM, properties -> new LogItem(properties, Blocks.OAK_LOG), new Item.Properties());
+    public static final Item SPRUCE_LOG_ITEM = register(MEOItemIds.SPRUCE_LOG_ITEM, properties -> new LogItem(properties, Blocks.SPRUCE_LOG), new Item.Properties());
+    public static final Item BIRCH_LOG_ITEM = register(MEOItemIds.BIRCH_LOG_ITEM, properties -> new LogItem(properties, Blocks.BIRCH_LOG), new Item.Properties());
+    public static final Item JUNGLE_LOG_ITEM = register(MEOItemIds.JUNGLE_LOG_ITEM, properties -> new LogItem(properties, Blocks.JUNGLE_LOG), new Item.Properties());
+    public static final Item ACACIA_LOG_ITEM = register(MEOItemIds.ACACIA_LOG_ITEM, properties -> new LogItem(properties, Blocks.ACACIA_LOG), new Item.Properties());
+    public static final Item DARK_OAK_LOG_ITEM = register(MEOItemIds.DARK_OAK_LOG_ITEM, properties -> new LogItem(properties, Blocks.DARK_OAK_LOG), new Item.Properties());
+    public static final Item MANGROVE_LOG_ITEM = register(MEOItemIds.MANGROVE_LOG_ITEM, properties -> new LogItem(properties, Blocks.MANGROVE_LOG), new Item.Properties());
+    public static final Item CHERRY_LOG_ITEM = register(MEOItemIds.CHERRY_LOG_ITEM, properties -> new LogItem(properties, Blocks.CHERRY_LOG), new Item.Properties());
+    public static final Item PALE_OAK_LOG_ITEM = register(MEOItemIds.PALE_OAK_LOG_ITEM, properties -> new LogItem(properties, Blocks.PALE_OAK_LOG), new Item.Properties());
+    public static final Item CRIMSON_LOG_ITEM = register(MEOItemIds.CRIMSON_LOG_ITEM, properties -> new LogItem(properties, Blocks.CRIMSON_STEM), new Item.Properties());
+    public static final Item WARPED_LOG_ITEM = register(MEOItemIds.WARPED_LOG_ITEM, properties -> new LogItem(properties, Blocks.WARPED_STEM), new Item.Properties());
+
     public static final Item FLOUR = register(MEOItemIds.FLOUR, Item::new, new Item.Properties());
     public static final Item DOUGH = register(MEOItemIds.DOUGH, Item::new, new Item.Properties());
 
@@ -353,6 +366,18 @@ public class MEOItems {
                 output.accept(MEOItems.SAND_CLUMP);
                 output.accept(MEOItems.RED_SAND_CLUMP);
                 output.accept(MEOItems.SOUL_CLUMP);
+
+                output.accept(MEOItems.OAK_LOG_ITEM);
+                output.accept(MEOItems.SPRUCE_LOG_ITEM);
+                output.accept(MEOItems.BIRCH_LOG_ITEM);
+                output.accept(MEOItems.JUNGLE_LOG_ITEM);
+                output.accept(MEOItems.ACACIA_LOG_ITEM);
+                output.accept(MEOItems.DARK_OAK_LOG_ITEM);
+                output.accept(MEOItems.MANGROVE_LOG_ITEM);
+                output.accept(MEOItems.CHERRY_LOG_ITEM);
+                output.accept(MEOItems.PALE_OAK_LOG_ITEM);
+                output.accept(MEOItems.CRIMSON_LOG_ITEM);
+                output.accept(MEOItems.WARPED_LOG_ITEM);
 
                 output.accept(MEOItems.OAK_WOOD_CHIP);
                 output.accept(MEOItems.SPRUCE_WOOD_CHIP);

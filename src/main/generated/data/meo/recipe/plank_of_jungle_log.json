@@ -1,7 +1,7 @@
 {
   "type": "meo:stump",
   "key": {
-    "l": "minecraft:jungle_log"
+    "l": "meo:jungle_log_item"
   },
   "pattern": [
     "ll"

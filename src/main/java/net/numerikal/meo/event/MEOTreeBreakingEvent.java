@@ -66,7 +66,7 @@ public class MEOTreeBreakingEvent {
                     }
                     if (logAmount > 0) {
                         ItemEntity drops = new ItemEntity(level, origin.getX(), origin.getY(), origin.getZ(),
-                                new ItemStack(log, logAmount));
+                                new ItemStack(logs.getLogItem(), logAmount));
                         level.addFreshEntity(drops);
                     }
                 }

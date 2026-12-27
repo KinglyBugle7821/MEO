@@ -431,7 +431,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     key.clear();
                 }
                 for (LogBlocks.RealLogs logs : LogBlocks.RealLogs.values()){
-                    key.put('l', Ingredient.of(logs.getLogBlock()));
+                    key.put('l', Ingredient.of(logs.getLogItem()));
                     output.accept(
                             ResourceKey.create(Registries.RECIPE, MEO.id("plank_of_" + logs.getId())),
                             new StumpRecipe(
@@ -707,7 +707,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 for (LogBlocks.RealLogs logs : LogBlocks.RealLogs.values()){
                     key.put('s', Ingredient.of(MEOItems.WOODEN_STAKE));
                     key.put('r', Ingredient.of(MEOBlocks.ROPE.asItem()));
-                    key.put('l', Ingredient.of(logs.getLogBlock().asItem()));
+                    key.put('l', Ingredient.of(logs.getLogItem()));
 
                     ResourceKey<Recipe<?>> crateId = ResourceKey.create(Registries.RECIPE, MEO.id("crate_from_" + logs.getId()));
                     CarpenterBenchRecipe crate = new CarpenterBenchRecipe(

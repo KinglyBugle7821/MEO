@@ -1,5 +1,14 @@
 {
   "values": [
+    "meo:oak_log_item",
+    "meo:spruce_log_item",
+    "meo:birch_log_item",
+    "meo:jungle_log_item",
+    "meo:acacia_log_item",
+    "meo:dark_oak_log_item",
+    "meo:mangrove_log_item",
+    "meo:cherry_log_item",
+    "meo:pale_oak_log_item",
     "meo:breaking_oak_log",
     "meo:breaking_spruce_log",
     "meo:breaking_birch_log",

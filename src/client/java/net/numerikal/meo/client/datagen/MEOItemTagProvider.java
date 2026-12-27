@@ -305,7 +305,41 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(MEOItemIds.STEEL_PICKAXE)
                 .add(ItemIds.NETHERITE_PICKAXE);
 
+        builder(ItemTags.LOGS)
+                .add(MEOItemIds.OAK_LOG_ITEM)
+                .add(MEOItemIds.SPRUCE_LOG_ITEM)
+                .add(MEOItemIds.BIRCH_LOG_ITEM)
+                .add(MEOItemIds.JUNGLE_LOG_ITEM)
+                .add(MEOItemIds.ACACIA_LOG_ITEM)
+                .add(MEOItemIds.DARK_OAK_LOG_ITEM)
+                .add(MEOItemIds.MANGROVE_LOG_ITEM)
+                .add(MEOItemIds.CHERRY_LOG_ITEM)
+                .add(MEOItemIds.PALE_OAK_LOG_ITEM)
+                .add(MEOItemIds.CRIMSON_LOG_ITEM)
+                .add(MEOItemIds.WARPED_LOG_ITEM);
+
+        builder(ItemTags.OAK_LOGS).add(MEOItemIds.OAK_LOG_ITEM);
+        builder(ItemTags.SPRUCE_LOGS).add(MEOItemIds.SPRUCE_LOG_ITEM);
+        builder(ItemTags.BIRCH_LOGS).add(MEOItemIds.BIRCH_LOG_ITEM);
+        builder(ItemTags.JUNGLE_LOGS).add(MEOItemIds.JUNGLE_LOG_ITEM);
+        builder(ItemTags.ACACIA_LOGS).add(MEOItemIds.ACACIA_LOG_ITEM);
+        builder(ItemTags.DARK_OAK_LOGS).add(MEOItemIds.DARK_OAK_LOG_ITEM);
+        builder(ItemTags.MANGROVE_LOGS).add(MEOItemIds.MANGROVE_LOG_ITEM);
+        builder(ItemTags.CHERRY_LOGS).add(MEOItemIds.CHERRY_LOG_ITEM);
+        builder(ItemTags.PALE_OAK_LOGS).add(MEOItemIds.PALE_OAK_LOG_ITEM);
+        builder(ItemTags.CRIMSON_STEMS).add(MEOItemIds.CRIMSON_LOG_ITEM);
+        builder(ItemTags.WARPED_STEMS).add(MEOItemIds.WARPED_LOG_ITEM);
+
         builder(ItemTags.LOGS_THAT_BURN)
+                .add(MEOItemIds.OAK_LOG_ITEM)
+                .add(MEOItemIds.SPRUCE_LOG_ITEM)
+                .add(MEOItemIds.BIRCH_LOG_ITEM)
+                .add(MEOItemIds.JUNGLE_LOG_ITEM)
+                .add(MEOItemIds.ACACIA_LOG_ITEM)
+                .add(MEOItemIds.DARK_OAK_LOG_ITEM)
+                .add(MEOItemIds.MANGROVE_LOG_ITEM)
+                .add(MEOItemIds.CHERRY_LOG_ITEM)
+                .add(MEOItemIds.PALE_OAK_LOG_ITEM)
                 .add(MEOBlockItemIds.BREAKING_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_SPRUCE_LOG)
                 .add(MEOBlockItemIds.BREAKING_BIRCH_LOG)
