@@ -2,8 +2,8 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "meo:block/grass_sheaf",
-		"particle": "meo:block/grass_sheaf"
+		"0": "meo:block/unbundled_hay_side_green",
+		"particle": "meo:block/unbundled_hay_side_green"
 	},
 	"elements": [
 		{
