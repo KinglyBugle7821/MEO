@@ -8,13 +8,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.numerikal.meo.network.payload.PlaceBlockPayload;
 
-/**
- * Client-side helper for block changes that need to be applied on the common side as well.
- *
- * <p>The client applies the change immediately for responsiveness, then sends it to the server.
- * The server re-applies it, rejecting changes outside the player's interaction range and blocks
- * that are not registered by this mod.
- */
 public final class ClientBlockSync {
     private ClientBlockSync() {}
 

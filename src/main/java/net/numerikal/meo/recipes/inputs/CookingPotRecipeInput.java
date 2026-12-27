@@ -24,9 +24,6 @@ public record CookingPotRecipeInput(ItemStack input1, ItemStack input2, ItemStac
         return 6;
     }
 
-    /**
-     * Returns the indexes of all non-empty pot slots, in slot order.
-     */
     public int[] filledSlots() {
         int count = 0;
         for (int i = 0; i < size(); i++) {

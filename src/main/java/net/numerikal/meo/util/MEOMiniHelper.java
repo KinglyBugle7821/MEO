@@ -44,8 +44,6 @@ public class MEOMiniHelper {
             Vec3 direction,
             double distance
     ) {
-        // Start outside the block containing the origin so the ray cannot
-        // report that block (for example, the caller's thatch block) as cover.
         Vec3 rayStart = start.add(direction.scale(0.501));
         Vec3 end = rayStart.add(direction.scale(distance));
         BlockHitResult hit = level.clip(
@@ -77,23 +75,15 @@ public class MEOMiniHelper {
         int n = arr.length;
         for (int i = 0; i < n - 1; i++) {
 
-            // Assume the current position holds
-            // the minimum element
             int maxIdx = i;
 
-            // Iterate through the unsorted portion
-            // to find the actual minimum
             for (int j = i + 1; j < n; j++) {
                 if (arr[j] > arr[maxIdx]) {
 
-                    // Update maxIdx if a bigger element
-                    // is found
                     maxIdx = j;
                 }
             }
 
-            // Move minimum element to its
-            // correct position
             float temp = arr[i];
             arr[i] = arr[maxIdx];
             arr[maxIdx] = temp;

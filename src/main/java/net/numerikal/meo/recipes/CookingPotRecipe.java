@@ -17,17 +17,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * A cooking pot recipe.
- *
- * <p>Ingredients are matched in an order-insensitive way, but the amount of
- * filled pot slots has to match the ingredient count exactly. This means a
- * recipe with two ingredients only matches a pot containing exactly two
- * non-empty slots.</p>
- *
- * <p>The {@code water} field can require water ({@code true}), forbid it
- * ({@code false}) or ignore the water state (field omitted).</p>
- */
 public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
     public static final int DEFAULT_COOKING_TIME = 20 * 60;
 
@@ -79,13 +68,6 @@ public class CookingPotRecipe implements Recipe<CookingPotRecipeInput> {
         return this.salt.isEmpty() || this.salt.get() == hasSalt;
     }
 
-    /**
-     * Matches the recipe against the pot and returns the slot used by each
-     * ingredient, or {@code null} when the recipe does not match.
-     *
-     * <p>The returned array is indexed by ingredient. Backtracking is used so
-     * overlapping tags and duplicate ingredients are handled correctly.</p>
-     */
     public @Nullable int[] matchSlots(CookingPotRecipeInput input) {
         if (!matchesWater(input.hasWater())) {
             return null;

@@ -33,19 +33,15 @@ public class CrateMenu extends AbstractContainerMenu {
         this(containerId, inventory, new SimpleContainer(SLOTS_COUNT));
     }
 
-    // Server-side constructor
     public CrateMenu(final int containerId, final Inventory inventory, final Container container) {
         super(MEOMenuTypes.CRATE, containerId);
         checkContainerSize(container, SLOTS_COUNT);
         this.container = container;
 
-        // Some containers do custom logic when opened by a player.
         container.startOpen(inventory.player);
 
-        // Add the slots for our container in a 3x3 grid.
         this.add3x3GridSlots();
 
-        // Add the player inventory slots.
         this.addStandardInventorySlots(inventory, INVENTORY_START_X, INVENTORY_START_Y);
     }
 
@@ -75,24 +71,18 @@ public class CrateMenu extends AbstractContainerMenu {
         ItemStack clicked = stack.copy();
 
         if (slotIndex < CONTAINER_END) {
-            // If the clicked slot is in the container, try moving the item to the player inventory.
-            // When moving into the player's inventory, we iterate over slots in a reversed order; starting from the last hotbar slot to the first inventory slot.
-            if (!this.moveItemStackTo(stack, INVENTORY_START, INVENTORY_END, /* backwards: */ true)) {
-                return ItemStack.EMPTY; // Nothing changed
+            if (!this.moveItemStackTo(stack, INVENTORY_START, INVENTORY_END, true)) {
+                return ItemStack.EMPTY;
             }
         } else {
-            // Else, move the item from the player inventory to the container.
-            if (!this.moveItemStackTo(stack, CONTAINER_START, CONTAINER_END, /* backwards: */ false)) {
-                return ItemStack.EMPTY; // Nothing changed
+            if (!this.moveItemStackTo(stack, CONTAINER_START, CONTAINER_END, false)) {
+                return ItemStack.EMPTY;
             }
         }
 
-        // At this point, something has changed.
         if (stack.isEmpty()) {
-            // The whole stack was moved, so we set the slot to empty.
             slot.setByPlayer(ItemStack.EMPTY);
         } else {
-            // At least part of the slot was moved. Previous logic handles the amount changes, we just need to update the slot.
             slot.setChanged();
         }
 
