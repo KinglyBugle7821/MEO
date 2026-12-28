@@ -64,6 +64,11 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }
 
+tasks.test {
+	// src/test contains a standalone simulation entry point, not JUnit tests.
+	failOnNoDiscoveredTests = false
+}
+
 tasks.register('temperatureSimulation', JavaExec) {
 	group = 'verification'
 	description = 'Runs the deterministic offline temperature regulation sampler.'

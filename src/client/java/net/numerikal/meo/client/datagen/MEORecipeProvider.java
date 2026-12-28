@@ -101,11 +101,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .requires(Items.DANDELION)
                         .unlockedBy(getHasName(MEOItems.BANDAGE), has(MEOItems.BANDAGE))
                         .save(output);
-                shapeless(RecipeCategory.MISC, MEOItems.CLAY_LUMP, 2)
-                        .requires(MEOItems.CLAY_CLUMP, 2)
-                        .requires(MEOItems.DIRT_CLUMP, 2)
-                        .unlockedBy(getHasName(MEOItems.CLAY_CLUMP), has(MEOItems.CLAY_CLUMP))
-                        .save(output);
                 shapeless(RecipeCategory.MISC, Items.CLAY_BALL, 2)
                         .requires(MEOItems.CLAY_CLUMP, 4)
                         .unlockedBy(getHasName(MEOItems.CLAY_CLUMP), has(MEOItems.CLAY_CLUMP))

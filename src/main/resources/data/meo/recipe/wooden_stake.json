@@ -2,11 +2,10 @@
   "type": "meo:stump",
   "pattern": [
     "b",
-    "b",
     "b"
   ],
   "key": {
-    "b": "meo:fallen_branch"
+    "b": "#minecraft:logs"
   },
   "result": {
     "id": "meo:wooden_stake"

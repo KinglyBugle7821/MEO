@@ -58,7 +58,6 @@ public class MEOItemIds {
 
     public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
 
-    public static final ResourceKey<Item> CLAY_LUMP = create("clay_lump");
     public static final ResourceKey<Item> REED_BUNDLE = create("reed_bundle");
 
     public static final ResourceKey<Item> WATER_POUCH = create("water_pouch");

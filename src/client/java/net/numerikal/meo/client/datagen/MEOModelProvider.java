@@ -17,6 +17,7 @@ public class MEOModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
+        MEOBlockStateModelGenerator.registerRoofFrameThatchModel(blockModelGenerators);
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.OAK_ROOF_FRAME, "oak");
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.SPRUCE_ROOF_FRAME, "spruce");
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.BIRCH_ROOF_FRAME, "birch");
@@ -223,7 +224,6 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.ASH, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.TALLOW, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(MEOItems.TINDER_BUNDLE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.WOODEN_STAKE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.WATER_POUCH, ModelTemplates.FLAT_ITEM);
@@ -263,7 +263,6 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.DRIED_LEATHER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.LEATHER_STRIP, ModelTemplates.FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(MEOItems.CLAY_LUMP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.CLAY_CLUMP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.DIRT_CLUMP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.GRAVEL_CLUMP, ModelTemplates.FLAT_ITEM);

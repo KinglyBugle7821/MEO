@@ -210,7 +210,8 @@ public class WaterPouchItem extends Item {
     }
 
     private boolean isWaterSalty(Level level, BlockPos pos) {
-        return ((level.getBiome(pos).is(BiomeTags.IS_OCEAN) || level.getBiome(pos).is(BiomeTags.IS_BEACH)) && hasNearbyBlock(level, pos, Blocks.WATER));
+        return ((level.getBiome(pos).is(BiomeTags.IS_OCEAN) || level.getBiome(pos).is(BiomeTags.IS_BEACH)) &&
+                (hasNearbyBlock(level, pos, Blocks.WATER) || hasNearbyBlock(level, pos, Blocks.SAND)));
     }
     private boolean isWaterDirty(Level level, BlockPos center) {
         return hasNearbyBlock(level, center, MEOTags.Blocks.DIRTY_BLOCKS);

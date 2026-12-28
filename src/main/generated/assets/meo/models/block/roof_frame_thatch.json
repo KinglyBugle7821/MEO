@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/roof_frame_filled",
+  "textures": {
+    "texture": "meo:block/unbundled_hay_side"
+  }
+}

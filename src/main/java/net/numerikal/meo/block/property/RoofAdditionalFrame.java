@@ -5,8 +5,7 @@ import net.minecraft.util.StringRepresentable;
 public enum RoofAdditionalFrame implements StringRepresentable {
     NONE("none"),
     RIGHT("right"),
-    LEFT("left"),
-    RIGHT_LEFT("right_left");
+    LEFT("left");
 
     private final String name;
 

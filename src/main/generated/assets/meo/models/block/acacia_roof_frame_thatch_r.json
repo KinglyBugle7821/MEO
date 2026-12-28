@@ -1,7 +1,0 @@
-{
-  "parent": "meo:block/roof_frame_filled_r",
-  "textures": {
-    "texture": "minecraft:block/acacia_planks",
-    "texture1": "minecraft:block/hay_block_side"
-  }
-}

@@ -4,6 +4,8 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
@@ -17,7 +19,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.*;
-import net.numerikal.meo.block.property.RoofAdditionalFrame;
 import net.numerikal.meo.block.property.RoofFilling;
 import net.numerikal.meo.block.property.WallFilling;
 
@@ -30,28 +31,16 @@ import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant
 public class MEOBlockStateModelGenerator {
     private static final TextureSlot ROOF_TEXTURE = TextureSlot.create("texture");
     private static final TextureSlot THATCH_TEXTURE = TextureSlot.create("texture1");
-    private record RoofModelData(Identifier parentModel, TextureSlot frameTextureSlot,
-                                 Optional<TextureSlot> coveringTextureSlot) {
-        private ModelTemplate template(String fillingSuffix, String additionalFrameSuffix) {
-            Identifier variantParent = additionalFrameSuffix.isEmpty()
-                    ? parentModel
-                    : Identifier.fromNamespaceAndPath(parentModel.getNamespace(),
-                            parentModel.getPath() + additionalFrameSuffix);
-            String suffix = fillingSuffix + additionalFrameSuffix;
-            return new ModelTemplate(Optional.of(variantParent), Optional.of(suffix),
-                    coveringTextureSlot.map(slot -> new TextureSlot[]{frameTextureSlot, slot})
-                            .orElseGet(() -> new TextureSlot[]{frameTextureSlot}));
-        }
-    }
+    private static final Identifier ROOF_FRAME_THATCH_MODEL = MEO.id("block/roof_frame_thatch");
+    private static final Identifier ROOF_FRAME_THATCH_LEFT_MODEL = MEO.id("block/roof_frame_thatch_l");
+    private static final Identifier ROOF_FRAME_THATCH_RIGHT_MODEL = MEO.id("block/roof_frame_thatch_r");
+    private static final ModelTemplate ROOF_FRAME_TEMPLATE = block("roof_frame", ROOF_TEXTURE);
+    private static final ModelTemplate ROOF_FRAME_LEFT_TEMPLATE = block("roof_frame_l", "_l", ROOF_TEXTURE);
+    private static final ModelTemplate ROOF_FRAME_RIGHT_TEMPLATE = block("roof_frame_r", "_r", ROOF_TEXTURE);
+    private static final ModelTemplate ROOF_FRAME_FILLED_TEMPLATE = block("roof_frame_filled", ROOF_TEXTURE);
+    private static final ModelTemplate ROOF_FRAME_FILLED_LEFT_TEMPLATE = block("roof_frame_filled_l", ROOF_TEXTURE);
+    private static final ModelTemplate ROOF_FRAME_FILLED_RIGHT_TEMPLATE = block("roof_frame_filled_r", ROOF_TEXTURE);
 
-    private static final Map<RoofFilling, RoofModelData> ROOF_MODELS = roofModels();
-
-    private static Map<RoofFilling, RoofModelData> roofModels() {
-        Map<RoofFilling, RoofModelData> models = new EnumMap<>(RoofFilling.class);
-        models.put(RoofFilling.NONE, new RoofModelData(MEO.id("block/roof_frame"), ROOF_TEXTURE, Optional.empty()));
-        models.put(RoofFilling.THATCH, new RoofModelData(MEO.id("block/roof_frame_filled"), ROOF_TEXTURE, Optional.of(THATCH_TEXTURE)));
-        return Map.copyOf(models);
-    }
     public static final ModelTemplate STUMP = block("stump", TextureSlot.BOTTOM, TextureSlot.TOP, TextureSlot.SIDE);
 
     public static final ModelTemplate BREAKING_LOG_STAGE_1 = block("breaking_log_stage_1", "_stage_1", TextureSlot.TOP, TextureSlot.SIDE);
@@ -83,45 +72,68 @@ public class MEOBlockStateModelGenerator {
         return new ModelTemplate(Optional.of(MEO.id("block/" + parent)), Optional.of(variant), requiredTextureKeys);
     }
     
+    public static void registerRoofFrameThatchModel(BlockModelGenerators generator) {
+        TextureMapping thatchTextures = new TextureMapping()
+                .put(ROOF_TEXTURE, new Material(MEO.id("block/unbundled_hay_side")));
+        ROOF_FRAME_FILLED_TEMPLATE.create(ROOF_FRAME_THATCH_MODEL, thatchTextures, generator.modelOutput);
+        ROOF_FRAME_FILLED_LEFT_TEMPLATE.create(ROOF_FRAME_THATCH_LEFT_MODEL, thatchTextures, generator.modelOutput);
+        ROOF_FRAME_FILLED_RIGHT_TEMPLATE.create(ROOF_FRAME_THATCH_RIGHT_MODEL, thatchTextures, generator.modelOutput);
+    }
+
     public static void registerRoofFrame(BlockModelGenerators generator, Block frame, String wood) {
-        Map<RoofFilling, Map<RoofAdditionalFrame, Identifier>> models = new EnumMap<>(RoofFilling.class);
-        for (RoofFilling roofType : RoofFilling.values()) {
-            RoofModelData data = ROOF_MODELS.get(roofType);
-            if (data == null) throw new IllegalStateException("Missing roof model configuration for " + roofType);
+        TextureMapping frameTextures = new TextureMapping()
+                .put(ROOF_TEXTURE, new Material(Identifier.withDefaultNamespace("block/" + wood + "_planks")));
 
-            TextureMapping textures = new TextureMapping().put(data.frameTextureSlot(),
-                    new Material(Identifier.withDefaultNamespace("block/" + wood + "_planks")));
-            data.coveringTextureSlot().ifPresent(slot -> textures.put(slot,
-                    new Material(Identifier.withDefaultNamespace("block/hay_block_side"))));
-            Map<RoofAdditionalFrame, Identifier> additionalModels = new EnumMap<>(RoofAdditionalFrame.class);
-            String fillingSuffix = roofType == RoofFilling.NONE
-                    ? "_frame"
-                    : "_" + roofType.getSerializedName();
-            for (RoofAdditionalFrame additionalFrame : RoofAdditionalFrame.values()) {
-                String suffix = switch (additionalFrame) {
-                    case NONE -> "";
-                    case LEFT -> "_l";
-                    case RIGHT -> "_r";
-                    case RIGHT_LEFT -> "_rl";
-                };
-                additionalModels.put(additionalFrame,
-                        data.template(fillingSuffix, suffix).create(frame, textures, generator.modelOutput));
-            }
-            models.put(roofType, additionalModels);
-        }
+        Identifier baseModel = ROOF_FRAME_TEMPLATE.create(frame, frameTextures, generator.modelOutput);
+        Identifier leftModel = ROOF_FRAME_LEFT_TEMPLATE.create(frame, frameTextures, generator.modelOutput);
+        Identifier rightModel = ROOF_FRAME_RIGHT_TEMPLATE.create(frame, frameTextures, generator.modelOutput);
 
-        var dispatch = PropertyDispatch.initial(HorizontalDirectionalBlock.FACING,
-                RoofFrameBlock.ROOF_FRAME_FILLING, RoofFrameBlock.ROOF_ADDITIONAL_FRAME);
+        MultiPartGenerator multipart = MultiPartGenerator.multiPart(frame);
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            for (RoofFilling roofType : RoofFilling.values()) {
-                for (RoofAdditionalFrame additionalFrame : RoofAdditionalFrame.values()) {
-                    dispatch = dispatch.select(direction, roofType, additionalFrame,
-                            rotatedVariant(models.get(roofType).get(additionalFrame), direction));
-                }
-            }
+            multipart.with(
+                    new ConditionBuilder().term(HorizontalDirectionalBlock.FACING, direction).build(),
+                    rotatedVariant(baseModel, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.RIGHT, true)
+                            .build(),
+                    rotatedVariant(rightModel, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.LEFT, true)
+                            .build(),
+                    rotatedVariant(leftModel, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.THATCH)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_THATCH_MODEL, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.THATCH)
+                            .term(RoofFrameBlock.RIGHT, true)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_THATCH_RIGHT_MODEL, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.THATCH)
+                            .term(RoofFrameBlock.LEFT, true)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_THATCH_LEFT_MODEL, direction)
+            );
         }
-        generator.blockStateOutput.accept(MultiVariantGenerator.dispatch(frame).with(dispatch));
-        generator.registerSimpleItemModel(frame, models.get(RoofFilling.NONE).get(RoofAdditionalFrame.NONE));
+        generator.blockStateOutput.accept(multipart);
+        generator.registerSimpleItemModel(frame, baseModel);
     }
 
     public static void registerWallFrame(BlockModelGenerators generator, Block frame, String wood) {

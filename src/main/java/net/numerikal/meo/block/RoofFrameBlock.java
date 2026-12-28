@@ -19,13 +19,13 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.numerikal.meo.block.property.RoofAdditionalFrame;
 import net.numerikal.meo.block.property.RoofFilling;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
@@ -35,8 +35,8 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<RoofFilling> ROOF_FRAME_FILLING =
             EnumProperty.create("roof_frame_filling", RoofFilling.class);
 
-    public static final EnumProperty<RoofAdditionalFrame> ROOF_ADDITIONAL_FRAME =
-            EnumProperty.create("roof_additional_frame", RoofAdditionalFrame.class);
+    public static final BooleanProperty LEFT = BooleanProperty.create("left");
+    public static final BooleanProperty RIGHT = BooleanProperty.create("right");
 
 
     public RoofFrameBlock(Properties properties) {
@@ -46,7 +46,8 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
                 defaultBlockState()
                         .setValue(FACING, Direction.NORTH)
                         .setValue(ROOF_FRAME_FILLING, RoofFilling.NONE)
-                        .setValue(ROOF_ADDITIONAL_FRAME, RoofAdditionalFrame.NONE)
+                        .setValue(LEFT, false)
+                        .setValue(RIGHT, false)
         );
     }
 
@@ -78,26 +79,21 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
             Direction right = state.getValue(FACING).getClockWise();
             double sideOffset = (hitResult.getLocation().x - (pos.getX() + 0.5)) * right.getStepX()
                     + (hitResult.getLocation().z - (pos.getZ() + 0.5)) * right.getStepZ();
-            RoofAdditionalFrame current = state.getValue(ROOF_ADDITIONAL_FRAME);
-            RoofAdditionalFrame updated;
 
+            BlockState updated;
             if (sideOffset >= 0) {
-                if (current == RoofAdditionalFrame.RIGHT || current == RoofAdditionalFrame.RIGHT_LEFT) {
+                if (state.getValue(RIGHT)) {
                     return InteractionResult.TRY_WITH_EMPTY_HAND;
                 }
-                updated = current == RoofAdditionalFrame.LEFT
-                        ? RoofAdditionalFrame.RIGHT_LEFT
-                        : RoofAdditionalFrame.RIGHT;
+                updated = state.setValue(RIGHT, true);
             } else {
-                if (current == RoofAdditionalFrame.LEFT || current == RoofAdditionalFrame.RIGHT_LEFT) {
+                if (state.getValue(LEFT)) {
                     return InteractionResult.TRY_WITH_EMPTY_HAND;
                 }
-                updated = current == RoofAdditionalFrame.RIGHT
-                        ? RoofAdditionalFrame.RIGHT_LEFT
-                        : RoofAdditionalFrame.LEFT;
+                updated = state.setValue(LEFT, true);
             }
 
-            level.setBlock(pos, state.setValue(ROOF_ADDITIONAL_FRAME, updated), Block.UPDATE_ALL);
+            level.setBlock(pos, updated, Block.UPDATE_ALL);
             stack.consume(1, player);
             return InteractionResult.SUCCESS;
         }
@@ -126,8 +122,9 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
             return InteractionResult.SUCCESS;
         }
 
-        RoofAdditionalFrame additionalFrame = state.getValue(ROOF_ADDITIONAL_FRAME);
-        if (additionalFrame == RoofAdditionalFrame.NONE) {
+        boolean hasLeft = state.getValue(LEFT);
+        boolean hasRight = state.getValue(RIGHT);
+        if (!hasLeft && !hasRight) {
             return InteractionResult.PASS;
         }
 
@@ -135,18 +132,17 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
         double sideOffset = (hitResult.getLocation().x - (pos.getX() + 0.5)) * right.getStepX()
                 + (hitResult.getLocation().z - (pos.getZ() + 0.5)) * right.getStepZ();
         boolean clickedRight = sideOffset >= 0;
-        RoofAdditionalFrame updated = switch (additionalFrame) {
-            case RIGHT -> clickedRight ? RoofAdditionalFrame.NONE : RoofAdditionalFrame.RIGHT;
-            case LEFT -> clickedRight ? RoofAdditionalFrame.LEFT : RoofAdditionalFrame.NONE;
-            case RIGHT_LEFT -> clickedRight ? RoofAdditionalFrame.LEFT : RoofAdditionalFrame.RIGHT;
-            case NONE -> RoofAdditionalFrame.NONE;
-        };
 
-        if (updated == additionalFrame) {
+        BlockState updated;
+        if (clickedRight && hasRight) {
+            updated = state.setValue(RIGHT, false);
+        } else if (!clickedRight && hasLeft) {
+            updated = state.setValue(LEFT, false);
+        } else {
             return InteractionResult.PASS;
         }
 
-        level.setBlock(pos, state.setValue(ROOF_ADDITIONAL_FRAME, updated), Block.UPDATE_ALL);
+        level.setBlock(pos, updated, Block.UPDATE_ALL);
         giveRetrievedItem(player, MEOItems.WOODEN_STAKE.getDefaultInstance());
         playRemoveSound(level, pos);
         level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
@@ -177,7 +173,8 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
         builder.add(
                 FACING,
                 ROOF_FRAME_FILLING,
-                ROOF_ADDITIONAL_FRAME
+                LEFT,
+                RIGHT
         );
     }
 
@@ -205,22 +202,22 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
         );
     }
 
-    private static VoxelShape createBlockSupportShape(Direction direction, RoofAdditionalFrame frame){
+    private static VoxelShape createBlockSupportShape(Direction direction, boolean left, boolean right) {
+        if (!left && !right) {
+            return Shapes.empty();
+        }
         VoxelShape shape = Shapes.empty();
         for (int i = 0; i < 8; i++) {
-            if (frame == RoofAdditionalFrame.RIGHT)
+            if (right) {
                 shape = Shapes.or(
                         shape,
                         Block.box(15, i * 2, 0, 16, 2 + i * 2, 16 - i * 2));
-            else if (frame == RoofAdditionalFrame.LEFT)
+            }
+            if (left) {
                 shape = Shapes.or(
                         shape,
                         Block.box(0, 14 - i * 2, 0, 1, 16 - i * 2, 2 + i * 2));
-            else if (frame == RoofAdditionalFrame.RIGHT_LEFT)
-                shape = Shapes.or(
-                        shape,
-                        Block.box(15, i * 2, 0, 16, 2 + i * 2, 16 - i * 2),
-                        Block.box(0, 14 - i * 2, 0, 1, 16 - i * 2, 2 + i * 2));
+            }
         }
         return rotateShape(direction, shape);
     }
@@ -256,135 +253,27 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
-        RoofAdditionalFrame frame = state.getValue(ROOF_ADDITIONAL_FRAME);
+        boolean left = state.getValue(LEFT);
+        boolean right = state.getValue(RIGHT);
         boolean filled = state.getValue(ROOF_FRAME_FILLING) != RoofFilling.NONE;
 
-        VoxelShape SHAPE = switch (facing){
-            case EAST -> switch (frame){
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, filled),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, filled),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, filled),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, filled),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            case SOUTH -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, filled),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, filled),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, filled),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, filled),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            case WEST -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, filled),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, filled),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, filled),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, filled),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            default -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, filled),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, filled),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, filled),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, filled),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-        };
-        return SHAPE;
+        return Shapes.or(
+                createBlockBaseShape(facing, filled),
+                createBlockSupportShape(facing, left, right)
+        );
     }
 
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction facing = state.getValue(FACING);
-        RoofAdditionalFrame frame = state.getValue(ROOF_ADDITIONAL_FRAME);
+        boolean left = state.getValue(LEFT);
+        boolean right = state.getValue(RIGHT);
 
-        VoxelShape SHAPE = switch (facing){
-            case EAST -> switch (frame){
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, true),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, true),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, true),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.EAST, true),
-                        createBlockSupportShape(Direction.EAST, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            case SOUTH -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, true),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, true),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, true),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.SOUTH, true),
-                        createBlockSupportShape(Direction.SOUTH, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            case WEST -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, true),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, true),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, true),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.WEST, true),
-                        createBlockSupportShape(Direction.WEST, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-            default -> switch (frame) {
-                case NONE -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, true),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.NONE));
-                case RIGHT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, true),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.RIGHT));
-                case LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, true),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.LEFT));
-                case RIGHT_LEFT -> Shapes.or(
-                        createBlockBaseShape(Direction.NORTH, true),
-                        createBlockSupportShape(Direction.NORTH, RoofAdditionalFrame.RIGHT_LEFT));
-            };
-        };
-        return SHAPE;
+        return Shapes.or(
+                createBlockBaseShape(facing, true),
+                createBlockSupportShape(facing, left, right)
+        );
     }
 
     @Override
