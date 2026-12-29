@@ -18,18 +18,16 @@ public class BreakingStumpBlock extends Block {
         registerDefaultState(defaultBlockState().setValue(BREAKING_STAGE, 1));
     }
     public static final VoxelShape BREAKING_1_SHAPE = Shapes.or(
-            Block.box(0, 0, 0, 16, 8, 16),
-            Block.box(2, 8, 2, 14, 12, 14),
-            Block.box(5, 12, 5, 11, 14, 11)
+            Block.box(3, 10, 3, 13, 14, 13),
+            Block.box(1, 0, 1, 15, 10, 15)
     );
     public static final VoxelShape BREAKING_2_SHAPE = Shapes.or(
-            Block.box(6, 6, 6, 10, 8, 10),
-            Block.box(2, 0, 2, 14, 4, 14),
-            Block.box(4, 4, 4, 12, 6, 12)
+            Block.box(1, 0, 1, 15, 4, 15),
+            Block.box(3, 4, 3, 13, 14, 13)
     );
     public static final VoxelShape BREAKING_3_SHAPE = Shapes.or(
-            Block.box(4, 0, 4, 12, 2, 12),
-            Block.box(6, 2, 6, 10, 4, 10)
+            Block.box(3, 4, 3, 13, 8, 13),
+            Block.box(1, 0, 1, 15, 4, 15)
     );
 
     @Override

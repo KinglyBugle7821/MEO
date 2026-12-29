@@ -1,18 +1,50 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "meo:block/loose_stone"
+    "facing=north,variant=3": {
+      "model": "meo:block/loose_stone_3"
     },
-    "facing=south": {
-      "model": "meo:block/loose_stone",
+    "facing=south,variant=3": {
+      "model": "meo:block/loose_stone_3",
       "y": 180
     },
-    "facing=east": {
-      "model": "meo:block/loose_stone",
+    "facing=east,variant=3": {
+      "model": "meo:block/loose_stone_3",
       "y": 90
     },
-    "facing=west": {
-      "model": "meo:block/loose_stone",
+    "facing=west,variant=3": {
+      "model": "meo:block/loose_stone_3",
+      "y": 270
+    },
+
+    "facing=north,variant=2": {
+      "model": "meo:block/loose_stone_2"
+    },
+    "facing=south,variant=2": {
+      "model": "meo:block/loose_stone_2",
+      "y": 180
+    },
+    "facing=east,variant=2": {
+      "model": "meo:block/loose_stone_2",
+      "y": 90
+    },
+    "facing=west,variant=2": {
+      "model": "meo:block/loose_stone_2",
+      "y": 270
+    },
+
+    "facing=north,variant=1": {
+      "model": "meo:block/loose_stone_1"
+    },
+    "facing=south,variant=1": {
+      "model": "meo:block/loose_stone_1",
+      "y": 180
+    },
+    "facing=east,variant=1": {
+      "model": "meo:block/loose_stone_1",
+      "y": 90
+    },
+    "facing=west,variant=1": {
+      "model": "meo:block/loose_stone_1",
       "y": 270
     }
   }

@@ -2,8 +2,8 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "minecraft:block/hay_block_top",
-		"particle": "minecraft:block/hay_block_top"
+		"0": "meo:block/unbundled_hay_side",
+		"particle": "meo:block/unbundled_hay_side"
 	},
 	"elements": [
 		{

@@ -67,7 +67,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "meo:clay_lump",
+              "name": "meo:clay_clump",
               "conditions": [],
               "functions": [
                 {

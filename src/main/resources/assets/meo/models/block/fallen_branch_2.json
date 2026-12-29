@@ -1,0 +1,23 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "minecraft:block/oak_log",
+		"particle": "minecraft:block/oak_log"
+	},
+	"elements": [
+		{
+			"from": [4, 0, 6],
+			"to": [12, 1, 7],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [11, 0, 7]},
+			"faces": {
+				"north": {"uv": [7, 3, 8, 11], "rotation": 90, "texture": "#0"},
+				"east": {"uv": [1, 1, 2, 2], "texture": "#0"},
+				"south": {"uv": [9, 1, 10, 9], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [0, 1, 1, 2], "texture": "#0"},
+				"up": {"uv": [5, 3, 6, 11], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [11, 6, 12, 14], "rotation": 90, "texture": "#0"}
+			}
+		}
+	]
+}

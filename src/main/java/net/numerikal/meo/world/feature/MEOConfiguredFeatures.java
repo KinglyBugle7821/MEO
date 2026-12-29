@@ -96,7 +96,9 @@ public class MEOConfiguredFeatures {
         WeightedList.Builder<BlockState> states = WeightedList.builder();
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            states.add(block.defaultBlockState().setValue(FallenFeatureBlock.FACING, direction), 1);
+            for (int variant = 1; variant <= 3; variant++) {
+                states.add(block.defaultBlockState().setValue(FallenFeatureBlock.FACING, direction).setValue(FallenFeatureBlock.VARIANT, variant), 1);
+            }
         }
         return states;
     }

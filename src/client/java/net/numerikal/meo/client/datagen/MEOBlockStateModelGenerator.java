@@ -146,8 +146,8 @@ public class MEOBlockStateModelGenerator {
                     Optional.of(filled ? "_" + filling.getSerializedName() : "_frame"),
                     textureSlot);
             TextureMapping textures = new TextureMapping().put(textureSlot,
-                    new Material(Identifier.withDefaultNamespace(
-                            filled ? "block/hay_block_side" : "block/" + wood + "_planks")));
+                    new Material(
+                            filled ? MEO.id( "block/unbundled_hay_side") : Identifier.withDefaultNamespace("block/" + wood + "_planks")));
             models.put(filling, template.create(frame, textures, generator.modelOutput));
         }
 

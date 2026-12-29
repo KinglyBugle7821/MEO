@@ -37,7 +37,7 @@
                   }
                 }
               ],
-              "name": "minecraft:mangrove_log"
+              "name": "meo:mangrove_log_item"
             },
             {
               "type": "minecraft:item",

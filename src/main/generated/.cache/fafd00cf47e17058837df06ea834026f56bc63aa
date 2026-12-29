@@ -1,7 +1,7 @@
 // 26.2	-999999999-01-01T00:00:00	MEO/MEO World Generation
-237023f33214b9f25ddcd32180a99963a6b7ee3c data/meo/worldgen/configured_feature/fallen_branch.json
-4a13c84ed04fac87bdf4d0b3f58e97a6aff9d18f data/meo/worldgen/configured_feature/flint_nodule.json
-7b1cc666f93d4102efdce3990c76cbdc55f1e177 data/meo/worldgen/configured_feature/loose_stone.json
+c83730a2eb8c11b59c4fdaeb5011090ad7bb288f data/meo/worldgen/configured_feature/fallen_branch.json
+a0c41490ce5ce6f5f4b6908ca1d5046ee3bb4bec data/meo/worldgen/configured_feature/flint_nodule.json
+86b8560c23c7740a914d180a57426e76c9a443d9 data/meo/worldgen/configured_feature/loose_stone.json
 0a91a9640c7500df2037c808d8310a9a7ed345ab data/meo/worldgen/configured_feature/reed_short.json
 e4bcc6cd3f86213a343163998ce71f85fdccaaa1 data/meo/worldgen/configured_feature/reed_tall.json
 54ec236345c697130ca38f8a4ec0a7e877c9dd46 data/meo/worldgen/configured_feature/wild_carrot.json

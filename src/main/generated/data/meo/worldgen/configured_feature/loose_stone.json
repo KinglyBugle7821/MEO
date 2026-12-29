@@ -8,7 +8,8 @@
           "data": {
             "Name": "meo:loose_stone",
             "Properties": {
-              "facing": "north"
+              "facing": "north",
+              "variant": "1"
             }
           },
           "weight": 1
@@ -17,7 +18,8 @@
           "data": {
             "Name": "meo:loose_stone",
             "Properties": {
-              "facing": "east"
+              "facing": "north",
+              "variant": "2"
             }
           },
           "weight": 1
@@ -26,7 +28,8 @@
           "data": {
             "Name": "meo:loose_stone",
             "Properties": {
-              "facing": "south"
+              "facing": "north",
+              "variant": "3"
             }
           },
           "weight": 1
@@ -35,7 +38,88 @@
           "data": {
             "Name": "meo:loose_stone",
             "Properties": {
-              "facing": "west"
+              "facing": "east",
+              "variant": "1"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "east",
+              "variant": "2"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "east",
+              "variant": "3"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "south",
+              "variant": "1"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "south",
+              "variant": "2"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "south",
+              "variant": "3"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "west",
+              "variant": "1"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "west",
+              "variant": "2"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:loose_stone",
+            "Properties": {
+              "facing": "west",
+              "variant": "3"
             }
           },
           "weight": 1
