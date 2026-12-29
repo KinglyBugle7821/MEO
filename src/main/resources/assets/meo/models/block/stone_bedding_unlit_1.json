@@ -2,9 +2,9 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "minecraft:block/oak_planks",
+		"0": "meo:block/wood_pile",
 		"1": "minecraft:block/cobblestone",
-		"particle": "minecraft:block/oak_planks"
+		"particle": "meo:block/wood_pile"
 	},
 	"elements": [
 		{

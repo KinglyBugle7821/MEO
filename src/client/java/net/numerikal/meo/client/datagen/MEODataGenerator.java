@@ -15,6 +15,7 @@ public class MEODataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(MEOBlockTagProvider::new);
 		pack.addProvider(MEOItemTagProvider::new);
 		pack.addProvider(MEOBlockLootTableProvider::new);
+		pack.addProvider(MEOEntityLootTableProvider::new);
 		pack.addProvider(MEOModelProvider::new);
 		pack.addProvider(MEORecipeProvider::new);
 		pack.addProvider(MEOWorldGenProvider::new);

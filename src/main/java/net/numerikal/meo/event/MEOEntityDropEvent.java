@@ -39,7 +39,7 @@ public class MEOEntityDropEvent {
                 if (key.equals(mammal)) {
                     tableBuilder.withPool(
                             LootPool.lootPool()
-                                    .setRolls(UniformGenerator.between(1, 3))
+                                    .setRolls(UniformGenerator.between(0, 2))
                                     .add(LootItem.lootTableItem(MEOItems.TALLOW))
                     );
                 }

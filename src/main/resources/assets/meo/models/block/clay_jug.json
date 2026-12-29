@@ -1,6 +1,6 @@
 {
   "parent": "meo:block/jug",
   "textures": {
-    "texture": "minecraft:block/terracotta"
+    "texture": "meo:block/clay_pottery"
   }
 }

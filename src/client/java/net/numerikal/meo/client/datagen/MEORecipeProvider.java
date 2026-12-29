@@ -3,6 +3,7 @@ package net.numerikal.meo.client.datagen;
 import com.google.common.collect.Maps;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
@@ -11,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.effect.MobEffects;
@@ -232,15 +234,15 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 key.clear();
 
                 //Bandage
-                key.put('g', Ingredient.of(MEOItems.DRIED_GRASS_SHEAF));
-                key.put('t', Ingredient.of(MEOItems.TWINE));
+                key.put('c', Ingredient.of(Stream.concat(
+                        Stream.of(Items.STRING),
+                        MEOItems.WOVEN_CLOTH.asList().stream()
+                )));
                 ResourceKey<Recipe<?>> bandageId = ResourceKey.create(Registries.RECIPE, MEO.id("bandage"));
                 StumpRecipe bandage = new StumpRecipe(
                         ShapedRecipePattern.of(
                                 key,
-                                " g ",
-                                "gtg",
-                                " g "
+                                "ccc"
                         ), new ItemStackTemplate((MEOItems.BANDAGE))
                 );
                 output.accept(bandageId, bandage, null);
@@ -714,6 +716,20 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                     output.accept(crateId, crate, null);
                     key.clear();
                 }
+                key.put('t', Ingredient.of(MEOItems.TALLOW));
+                key.put('s', Ingredient.of(Items.STRING, MEOItems.TWINE));
+                output.accept(
+                        ResourceKey.create(Registries.RECIPE, MEO.id("candle")),
+                        new StumpRecipe(
+                                ShapedRecipePattern.of(
+                                        key,
+                                        "s",
+                                        "t",
+                                        "t"
+                                ), new ItemStackTemplate(Blocks.CANDLE.asItem())
+                        ), null
+                );
+                key.clear();
             }
         };
     }
