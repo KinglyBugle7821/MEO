@@ -23,8 +23,15 @@ import net.numerikal.meo.block.property.PotteryTypes;
 public class ClayTableBlock extends Block {
     public static final EnumProperty<PotteryTypes> POTTERY_TYPE = EnumProperty.create("pottery_type", PotteryTypes.class);
     public static final VoxelShape SHAPE = Shapes.or(
-            Block.box(6, 0, 6, 10, 14, 10),
-            Block.box(0, 14, 0, 16, 16, 16)
+            Block.box(2, 0, 2, 4, 14, 4),
+            Block.box(2, 0, 12, 4, 14, 14),
+            Block.box(12, 0, 2, 14, 14, 4),
+            Block.box(12, 0, 12, 14, 14, 14),
+            Block.box(0, 14, 0, 16, 16, 16),
+            Block.box(2, 7, 4, 4, 8, 12),
+            Block.box(12, 7, 4, 14, 8, 12),
+            Block.box(4, 7, 2, 12, 8, 4),
+            Block.box(4, 7, 12, 12, 8, 14)
     );
     public ClayTableBlock(Properties properties) {
         super(properties);

@@ -22,8 +22,26 @@ public class ClayTableBaseBlock extends Block {
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 4);
     public static final VoxelShape SHAPE_0 = Block.box(0,0,0, 16,2,16);
     public static final VoxelShape SHAPE_1 = Shapes.or(
-            Block.box(6, 0, 6, 10, 14, 10),
-            Block.box(0, 14, 0, 16, 16, 16)
+            Block.box(0, 14, 0, 16, 16, 16),
+            Block.box(7, 0, 7, 9, 14, 9)
+    );
+    public static final VoxelShape SHAPE_2 = Shapes.or(
+            Block.box(0, 14, 0, 16, 16, 16),
+            Block.box(2, 0, 12, 4, 14, 14),
+            Block.box(12, 0, 2, 14, 14, 4)
+    );
+    public static final VoxelShape SHAPE_3 = Shapes.or(
+            Block.box(0, 14, 0, 16, 16, 16),
+            Block.box(2, 0, 12, 4, 14, 14),
+            Block.box(12, 0, 2, 14, 14, 4),
+            Block.box(2, 0, 2, 4, 14, 4)
+    );
+    public static final VoxelShape SHAPE_4 = Shapes.or(
+            Block.box(0, 14, 0, 16, 16, 16),
+            Block.box(2, 0, 12, 4, 14, 14),
+            Block.box(12, 0, 2, 14, 14, 4),
+            Block.box(2, 0, 2, 4, 14, 4),
+            Block.box(12, 0, 12, 14, 14, 14)
     );
     public ClayTableBaseBlock(Properties properties) {
         super(properties);
@@ -49,7 +67,14 @@ public class ClayTableBaseBlock extends Block {
     }
     @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.getValue(STAGE) == 0 ? SHAPE_0 : SHAPE_1;
+        int stage = state.getValue(STAGE);
+        return switch (stage){
+            case 1 -> SHAPE_1;
+            case 2 -> SHAPE_2;
+            case 3 -> SHAPE_3;
+            case 4 -> SHAPE_4;
+            default -> SHAPE_0;
+        };
     }
 
     @Override

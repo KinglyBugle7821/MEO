@@ -1,11 +1,11 @@
 {
   "type": "meo:stump",
   "pattern": [
-    "sts"
+    "sbs"
   ],
   "key": {
     "s": "minecraft:stick",
-    "t": "meo:twine"
+    "b": "meo:bandage"
   },
   "result": {
     "id": "meo:wooden_splint"

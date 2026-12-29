@@ -7,14 +7,19 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ThatchBedrollBlock extends BedBlock {
     public static final BooleanProperty ROLLED = BooleanProperty.create("rolled");
@@ -22,6 +27,47 @@ public class ThatchBedrollBlock extends BedBlock {
     public ThatchBedrollBlock(Properties properties) {
         super(DyeColor.WHITE, properties);
         this.registerDefaultState((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(PART, BedPart.FOOT)).setValue(OCCUPIED, false).setValue(ROLLED, true));
+    }
+
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        VoxelShape rolledShape = Block.box(0, 0, 0, 16, 8, 8);
+        VoxelShape noShape = Block.box(0, 0, 0, 0, 0, 0);
+
+        VoxelShape bottomShape = Block.box(0, 0, 0, 16, 4, 16);
+        VoxelShape topShape = Shapes.or(
+                Block.box(0, 0, 0, 16, 4, 8),
+                Block.box(0, 0, 8, 16, 5, 16)
+        );
+        VoxelShape finalShape;
+        Direction direction = state.getValue(FACING);
+        if (state.getValue(ROLLED)){
+            if (state.getValue(PART).equals(BedPart.FOOT))
+                finalShape = rolledShape;
+            else
+                finalShape = noShape;
+        } else {
+            if (state.getValue(PART).equals(BedPart.FOOT))
+                finalShape = bottomShape;
+            else
+                finalShape = topShape;
+        }
+        return switch (direction){
+            case EAST -> Shapes.rotate(finalShape, Rotation.COUNTERCLOCKWISE_90.rotation());
+            case NORTH -> Shapes.rotate(finalShape, Rotation.CLOCKWISE_180.rotation());
+            case WEST -> Shapes.rotate(finalShape, Rotation.CLOCKWISE_90.rotation());
+            default -> finalShape;
+        };
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return getBlockSupportShape(state, level, pos);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return getBlockSupportShape(state, level, pos);
     }
 
     @Override
