@@ -7,6 +7,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.numerikal.meo.data.MEOBlockStateProperties;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.items.MEOItems;
 
@@ -18,6 +19,7 @@ public class MEOModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         MEOBlockStateModelGenerator.registerRoofFrameThatchModel(blockModelGenerators);
+        MEOBlockStateModelGenerator.registerRoofFrameDaubModel(blockModelGenerators);
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.OAK_ROOF_FRAME, "oak");
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.SPRUCE_ROOF_FRAME, "spruce");
         MEOBlockStateModelGenerator.registerRoofFrame(blockModelGenerators, MEOBlocks.BIRCH_ROOF_FRAME, "birch");

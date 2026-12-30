@@ -4,7 +4,8 @@ import net.minecraft.util.StringRepresentable;
 
 public enum RoofFilling implements StringRepresentable {
     NONE("none"),
-    THATCH("thatch");
+    THATCH("thatch"),
+    DAUB("daub");
 
     private final String name;
 

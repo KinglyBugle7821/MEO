@@ -34,6 +34,11 @@ public class MEOBlockStateModelGenerator {
     private static final Identifier ROOF_FRAME_THATCH_MODEL = MEO.id("block/roof_frame_thatch");
     private static final Identifier ROOF_FRAME_THATCH_LEFT_MODEL = MEO.id("block/roof_frame_thatch_l");
     private static final Identifier ROOF_FRAME_THATCH_RIGHT_MODEL = MEO.id("block/roof_frame_thatch_r");
+
+    private static final Identifier ROOF_FRAME_DAUB_MODEL = MEO.id("block/roof_frame_daub");
+    private static final Identifier ROOF_FRAME_DAUB_LEFT_MODEL = MEO.id("block/roof_frame_daub_l");
+    private static final Identifier ROOF_FRAME_DAUB_RIGHT_MODEL = MEO.id("block/roof_frame_daub_r");
+
     private static final ModelTemplate ROOF_FRAME_TEMPLATE = block("roof_frame", ROOF_TEXTURE);
     private static final ModelTemplate ROOF_FRAME_LEFT_TEMPLATE = block("roof_frame_l", "_l", ROOF_TEXTURE);
     private static final ModelTemplate ROOF_FRAME_RIGHT_TEMPLATE = block("roof_frame_r", "_r", ROOF_TEXTURE);
@@ -78,6 +83,13 @@ public class MEOBlockStateModelGenerator {
         ROOF_FRAME_FILLED_TEMPLATE.create(ROOF_FRAME_THATCH_MODEL, thatchTextures, generator.modelOutput);
         ROOF_FRAME_FILLED_LEFT_TEMPLATE.create(ROOF_FRAME_THATCH_LEFT_MODEL, thatchTextures, generator.modelOutput);
         ROOF_FRAME_FILLED_RIGHT_TEMPLATE.create(ROOF_FRAME_THATCH_RIGHT_MODEL, thatchTextures, generator.modelOutput);
+    }
+    public static void registerRoofFrameDaubModel(BlockModelGenerators generator) {
+        TextureMapping daubTextures = new TextureMapping()
+                .put(ROOF_TEXTURE, new Material(Identifier.withDefaultNamespace("block/packed_mud")));
+        ROOF_FRAME_FILLED_TEMPLATE.create(ROOF_FRAME_DAUB_MODEL, daubTextures, generator.modelOutput);
+        ROOF_FRAME_FILLED_LEFT_TEMPLATE.create(ROOF_FRAME_DAUB_LEFT_MODEL, daubTextures, generator.modelOutput);
+        ROOF_FRAME_FILLED_RIGHT_TEMPLATE.create(ROOF_FRAME_DAUB_RIGHT_MODEL, daubTextures, generator.modelOutput);
     }
 
     public static void registerRoofFrame(BlockModelGenerators generator, Block frame, String wood) {
@@ -131,6 +143,30 @@ public class MEOBlockStateModelGenerator {
                             .build(),
                     rotatedVariant(ROOF_FRAME_THATCH_LEFT_MODEL, direction)
             );
+
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.DAUB)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_DAUB_MODEL, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.DAUB)
+                            .term(RoofFrameBlock.RIGHT, true)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_DAUB_RIGHT_MODEL, direction)
+            );
+            multipart.with(
+                    new ConditionBuilder()
+                            .term(HorizontalDirectionalBlock.FACING, direction)
+                            .term(RoofFrameBlock.ROOF_FRAME_FILLING, RoofFilling.DAUB)
+                            .term(RoofFrameBlock.LEFT, true)
+                            .build(),
+                    rotatedVariant(ROOF_FRAME_DAUB_LEFT_MODEL, direction)
+            );
         }
         generator.blockStateOutput.accept(multipart);
         generator.registerSimpleItemModel(frame, baseModel);
@@ -145,9 +181,12 @@ public class MEOBlockStateModelGenerator {
                     Optional.of(MEO.id(filled ? "block/wall_frame_filled" : "block/wall_frame")),
                     Optional.of(filled ? "_" + filling.getSerializedName() : "_frame"),
                     textureSlot);
-            TextureMapping textures = new TextureMapping().put(textureSlot,
-                    new Material(
-                            filled ? MEO.id( "block/unbundled_hay_side") : Identifier.withDefaultNamespace("block/" + wood + "_planks")));
+            Material material = new Material(switch (filling) {
+                case THATCH -> MEO.id("block/unbundled_hay_side");
+                case DAUB -> Identifier.withDefaultNamespace("block/packed_mud");
+                case NONE -> Identifier.withDefaultNamespace("block/" + wood + "_planks");
+            });
+            TextureMapping textures = new TextureMapping().put(textureSlot, material);
             models.put(filling, template.create(frame, textures, generator.modelOutput));
         }
 

@@ -62,7 +62,7 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
             BlockHitResult hitResult
     ) {
         if (stack.is(MEOBlocks.THATCH.asItem())
-                && state.getValue(ROOF_FRAME_FILLING) != RoofFilling.THATCH) {
+                && state.getValue(ROOF_FRAME_FILLING)== RoofFilling.NONE) {
 
             level.setBlock(
                     pos,
@@ -72,6 +72,16 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
 
             stack.consume(1, player);
 
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(MEOItems.MUD_CLUMP)
+                && state.getValue(ROOF_FRAME_FILLING) == RoofFilling.THATCH) {
+            level.setBlock(
+                    pos,
+                    state.setValue(ROOF_FRAME_FILLING, RoofFilling.DAUB),
+                    Block.UPDATE_ALL
+            );
+            stack.consume(1, player);
             return InteractionResult.SUCCESS;
         }
 
@@ -111,7 +121,7 @@ public class RoofFrameBlock extends HorizontalDirectionalBlock {
             BlockHitResult hitResult
     ) {
         RoofFilling filling = state.getValue(ROOF_FRAME_FILLING);
-        if (filling != RoofFilling.NONE) {
+        if (filling == RoofFilling.THATCH) {
             ItemStack retrievedItem = MEOBlocks.THATCH.asItem().getDefaultInstance();
             state = state.setValue(ROOF_FRAME_FILLING, RoofFilling.NONE);
 

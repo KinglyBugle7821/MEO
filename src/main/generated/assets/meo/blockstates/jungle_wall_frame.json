@@ -1,5 +1,9 @@
 {
   "variants": {
+    "facing=east,wall_filling=daub": {
+      "model": "meo:block/jungle_wall_frame_daub",
+      "y": 90
+    },
     "facing=east,wall_filling=none": {
       "model": "meo:block/jungle_wall_frame_frame",
       "y": 90
@@ -8,11 +12,18 @@
       "model": "meo:block/jungle_wall_frame_thatch",
       "y": 90
     },
+    "facing=north,wall_filling=daub": {
+      "model": "meo:block/jungle_wall_frame_daub"
+    },
     "facing=north,wall_filling=none": {
       "model": "meo:block/jungle_wall_frame_frame"
     },
     "facing=north,wall_filling=thatch": {
       "model": "meo:block/jungle_wall_frame_thatch"
+    },
+    "facing=south,wall_filling=daub": {
+      "model": "meo:block/jungle_wall_frame_daub",
+      "y": 180
     },
     "facing=south,wall_filling=none": {
       "model": "meo:block/jungle_wall_frame_frame",
@@ -21,6 +32,10 @@
     "facing=south,wall_filling=thatch": {
       "model": "meo:block/jungle_wall_frame_thatch",
       "y": 180
+    },
+    "facing=west,wall_filling=daub": {
+      "model": "meo:block/jungle_wall_frame_daub",
+      "y": 270
     },
     "facing=west,wall_filling=none": {
       "model": "meo:block/jungle_wall_frame_frame",

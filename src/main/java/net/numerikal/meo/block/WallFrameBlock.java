@@ -24,8 +24,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.numerikal.meo.block.property.RoofFilling;
 import net.numerikal.meo.block.property.WallFilling;
 import net.numerikal.meo.registry.block.MEOBlocks;
+import net.numerikal.meo.registry.items.MEOItems;
 
 public class WallFrameBlock extends HorizontalDirectionalBlock {
     public static final EnumProperty<WallFilling> WALL_FRAME_FILLING = EnumProperty.create("wall_filling", WallFilling.class);
@@ -57,7 +59,7 @@ public class WallFrameBlock extends HorizontalDirectionalBlock {
             BlockHitResult hitResult
     ) {
         if (stack.is(MEOBlocks.THATCH.asItem())
-                && state.getValue(WALL_FRAME_FILLING) != WallFilling.THATCH) {
+                && state.getValue(WALL_FRAME_FILLING) == WallFilling.NONE) {
 
             level.setBlock(
                     pos,
@@ -67,6 +69,16 @@ public class WallFrameBlock extends HorizontalDirectionalBlock {
 
             stack.consume(1, player);
 
+            return InteractionResult.SUCCESS;
+        }
+        if (stack.is(MEOItems.MUD_CLUMP)
+                && state.getValue(WALL_FRAME_FILLING) == WallFilling.THATCH) {
+            level.setBlock(
+                    pos,
+                    state.setValue(WALL_FRAME_FILLING, WallFilling.DAUB),
+                    Block.UPDATE_ALL
+            );
+            stack.consume(1, player);
             return InteractionResult.SUCCESS;
         }
 
@@ -83,7 +95,7 @@ public class WallFrameBlock extends HorizontalDirectionalBlock {
             BlockHitResult hitResult
     ) {
         WallFilling filling = state.getValue(WALL_FRAME_FILLING);
-        if (filling != WallFilling.NONE) {
+        if (filling == WallFilling.THATCH) {
             ItemStack retrievedItem = MEOBlocks.THATCH.asItem().getDefaultInstance();
             state = state.setValue(WALL_FRAME_FILLING, WallFilling.NONE);
 

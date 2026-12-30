@@ -57,6 +57,35 @@
     },
     {
       "apply": {
+        "model": "meo:block/roof_frame_daub"
+      },
+      "when": {
+        "facing": "north",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_r"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_l"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
         "model": "meo:block/birch_roof_frame",
         "y": 90
       },
@@ -114,6 +143,38 @@
         "facing": "east",
         "left": "true",
         "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_r",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_l",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true",
+        "roof_frame_filling": "daub"
       }
     },
     {
@@ -179,6 +240,38 @@
     },
     {
       "apply": {
+        "model": "meo:block/roof_frame_daub",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_r",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_l",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
         "model": "meo:block/birch_roof_frame",
         "y": 270
       },
@@ -236,6 +329,38 @@
         "facing": "west",
         "left": "true",
         "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_r",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true",
+        "roof_frame_filling": "daub"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_daub_l",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true",
+        "roof_frame_filling": "daub"
       }
     }
   ]

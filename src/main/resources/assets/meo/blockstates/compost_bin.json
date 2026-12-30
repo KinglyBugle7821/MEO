@@ -127,7 +127,7 @@
     },
     {
       "apply": {
-        "model": "meo:block/compost_bin_contents_ready"
+        "model": "meo:block/compost_bin_ready"
       },
       "when": {
         "ready": true
