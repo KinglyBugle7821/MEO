@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:deepslate",
+    "meo:breaking_deepslate",
+    "minecraft:cobbled_deepslate",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "#meo:deepslate_ores"
+  ]
+}

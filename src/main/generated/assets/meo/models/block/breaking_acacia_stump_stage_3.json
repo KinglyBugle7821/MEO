@@ -1,0 +1,7 @@
+{
+  "parent": "meo:block/breaking_stump_stage_3",
+  "textures": {
+    "side": "minecraft:block/stripped_acacia_log",
+    "top": "minecraft:block/stripped_acacia_log_top"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:stone",
+    "meo:breaking_stone",
+    "minecraft:cobblestone",
+    "minecraft:granite",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "#meo:stone_ores",
+    "#meo:toxic_blocks"
+  ]
+}

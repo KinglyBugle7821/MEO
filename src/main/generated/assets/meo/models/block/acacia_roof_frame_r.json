@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/roof_frame_r",
+  "textures": {
+    "texture": "minecraft:block/acacia_planks"
+  }
+}

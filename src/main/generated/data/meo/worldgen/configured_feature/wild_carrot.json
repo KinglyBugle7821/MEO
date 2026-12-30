@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "1"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "2"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "3"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "4"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "5"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "6"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "meo:wild_carrot",
+            "Properties": {
+              "age": "7"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

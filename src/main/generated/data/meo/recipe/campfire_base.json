@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "#meo:log_barks"
+  },
+  "pattern": [
+    "bb"
+  ],
+  "result": {
+    "id": "meo:campfire_base"
+  }
+}

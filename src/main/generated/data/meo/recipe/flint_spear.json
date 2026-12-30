@@ -1,0 +1,16 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "h": "meo:flint_spear_head",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    " th",
+    " st",
+    "s  "
+  ],
+  "result": {
+    "id": "meo:flint_spear"
+  }
+}

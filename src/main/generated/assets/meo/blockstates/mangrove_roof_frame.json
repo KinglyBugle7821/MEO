@@ -1,0 +1,242 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_r"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_l"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch"
+      },
+      "when": {
+        "facing": "north",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_r"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_l"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_r",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_l",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_r",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_l",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_r",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_l",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_r",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_l",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_r",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/mangrove_roof_frame_l",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_r",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true",
+        "roof_frame_filling": "thatch"
+      }
+    },
+    {
+      "apply": {
+        "model": "meo:block/roof_frame_thatch_l",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true",
+        "roof_frame_filling": "thatch"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "meo:mud_clump",
+    "meo:mud_clump",
+    "meo:mud_clump",
+    "meo:mud_clump"
+  ],
+  "result": {
+    "id": "minecraft:mud"
+  }
+}

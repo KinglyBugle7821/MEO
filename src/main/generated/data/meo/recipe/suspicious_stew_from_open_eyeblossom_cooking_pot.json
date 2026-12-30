@@ -1,0 +1,25 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 600,
+  "ingredients": [
+    "minecraft:brown_mushroom",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:open_eyeblossom",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "components": {
+      "minecraft:suspicious_stew_effects": [
+        {
+          "duration": 220,
+          "id": "minecraft:blindness"
+        }
+      ]
+    },
+    "id": "minecraft:suspicious_stew"
+  },
+  "salt": true,
+  "water": true
+}

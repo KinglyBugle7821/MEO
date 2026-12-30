@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "meo:block/wild_carrot_stage0"
+    },
+    "age=1": {
+      "model": "meo:block/wild_carrot_stage0"
+    },
+    "age=2": {
+      "model": "meo:block/wild_carrot_stage1"
+    },
+    "age=3": {
+      "model": "meo:block/wild_carrot_stage1"
+    },
+    "age=4": {
+      "model": "meo:block/wild_carrot_stage2"
+    },
+    "age=5": {
+      "model": "meo:block/wild_carrot_stage2"
+    },
+    "age=6": {
+      "model": "meo:block/wild_carrot_stage2"
+    },
+    "age=7": {
+      "model": "meo:block/wild_carrot_stage3"
+    }
+  }
+}

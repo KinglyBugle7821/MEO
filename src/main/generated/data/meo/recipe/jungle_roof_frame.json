@@ -1,0 +1,18 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "c": "meo:jungle_wood_chip",
+    "k": "meo:wooden_stake",
+    "s": "minecraft:stick",
+    "t": "meo:twine"
+  },
+  "pattern": [
+    "s  ",
+    "tk ",
+    "cts"
+  ],
+  "result": {
+    "count": 3,
+    "id": "meo:jungle_roof_frame"
+  }
+}

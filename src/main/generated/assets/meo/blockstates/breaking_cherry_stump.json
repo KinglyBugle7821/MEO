@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "breaking_stage=1": {
+      "model": "meo:block/breaking_cherry_stump_stage_1"
+    },
+    "breaking_stage=2": {
+      "model": "meo:block/breaking_cherry_stump_stage_2"
+    },
+    "breaking_stage=3": {
+      "model": "meo:block/breaking_cherry_stump_stage_3"
+    }
+  }
+}

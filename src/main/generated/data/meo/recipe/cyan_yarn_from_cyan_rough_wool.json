@@ -1,0 +1,12 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "w": "meo:cyan_rough_wool"
+  },
+  "pattern": [
+    "www"
+  ],
+  "result": {
+    "id": "meo:cyan_yarn"
+  }
+}

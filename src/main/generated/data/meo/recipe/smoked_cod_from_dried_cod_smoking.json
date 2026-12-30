@@ -1,0 +1,7 @@
+{
+  "type": "meo:smoking",
+  "input": "meo:dried_cod",
+  "result": {
+    "id": "meo:smoked_cod"
+  }
+}

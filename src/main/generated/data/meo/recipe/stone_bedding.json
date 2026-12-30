@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "b": "meo:rock"
+  },
+  "pattern": [
+    "bb"
+  ],
+  "result": {
+    "id": "meo:stone_bedding"
+  }
+}

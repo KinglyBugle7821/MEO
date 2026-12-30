@@ -1,0 +1,29 @@
+{
+  "type": "meo:cooking_pot",
+  "cooking_time": 400,
+  "ingredients": [
+    [
+      "meo:white_yarn",
+      "meo:orange_yarn",
+      "meo:magenta_yarn",
+      "meo:light_blue_yarn",
+      "meo:yellow_yarn",
+      "meo:lime_yarn",
+      "meo:pink_yarn",
+      "meo:light_gray_yarn",
+      "meo:cyan_yarn",
+      "meo:purple_yarn",
+      "meo:blue_yarn",
+      "meo:brown_yarn",
+      "meo:green_yarn",
+      "meo:red_yarn",
+      "meo:black_yarn"
+    ],
+    "minecraft:gray_dye"
+  ],
+  "result": {
+    "id": "meo:gray_yarn"
+  },
+  "salt": false,
+  "water": true
+}

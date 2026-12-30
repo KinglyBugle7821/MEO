@@ -1,0 +1,18 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "s": [
+      "minecraft:string",
+      "meo:twine"
+    ],
+    "t": "meo:tallow"
+  },
+  "pattern": [
+    "s",
+    "t",
+    "t"
+  ],
+  "result": {
+    "id": "minecraft:candle"
+  }
+}

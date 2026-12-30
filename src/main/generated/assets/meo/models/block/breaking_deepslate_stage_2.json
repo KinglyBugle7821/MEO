@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "meo:block/breaking_deepslate_stage_2"
+  }
+}

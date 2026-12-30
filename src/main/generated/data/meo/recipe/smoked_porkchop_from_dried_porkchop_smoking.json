@@ -1,0 +1,7 @@
+{
+  "type": "meo:smoking",
+  "input": "meo:dried_porkchop",
+  "result": {
+    "id": "meo:smoked_porkchop"
+  }
+}

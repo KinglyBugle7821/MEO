@@ -1,0 +1,13 @@
+{
+  "type": "meo:stump",
+  "key": {
+    "l": "meo:cherry_log_item"
+  },
+  "pattern": [
+    "ll"
+  ],
+  "result": {
+    "count": 3,
+    "id": "meo:cherry_plank"
+  }
+}
