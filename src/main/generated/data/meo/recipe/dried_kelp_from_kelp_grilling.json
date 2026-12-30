@@ -1,7 +1,0 @@
-{
-  "type": "meo:grilling",
-  "input": "minecraft:kelp",
-  "result": {
-    "id": "minecraft:dried_kelp"
-  }
-}

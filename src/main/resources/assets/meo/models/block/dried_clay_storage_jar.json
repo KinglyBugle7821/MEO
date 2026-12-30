@@ -1,0 +1,6 @@
+{
+  "parent": "meo:block/storage_jar",
+  "textures": {
+    "texture": "meo:block/dried_pottery"
+  }
+}

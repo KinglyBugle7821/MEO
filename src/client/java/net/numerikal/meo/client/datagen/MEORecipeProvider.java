@@ -747,6 +747,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case CLAY_COOKING_POT -> MEOBlocks.DRIED_CLAY_COOKING_POT;
             case CLAY_JUG -> MEOBlocks.DRIED_CLAY_JUG;
             case CLAY_BOWL -> MEOBlocks.DRIED_CLAY_BOWL;
+            case CLAY_STORAGE_JAR -> MEOBlocks.DRIED_CLAY_STORAGE_JAR;
             case CLAY_POTTERY_LID -> MEOBlocks.DRIED_CLAY_POTTERY_LID;
         };
     }
@@ -755,6 +756,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             case CLAY_COOKING_POT -> MEOBlocks.CLAY_COOKING_POT;
             case CLAY_JUG -> MEOBlocks.CLAY_JUG;
             case CLAY_BOWL -> MEOBlocks.CLAY_BOWL;
+            case CLAY_STORAGE_JAR -> MEOBlocks.CLAY_STORAGE_JAR;
             case CLAY_POTTERY_LID -> MEOBlocks.CLAY_POTTERY_LID;
         };
     }

@@ -17,6 +17,7 @@ import net.numerikal.meo.block.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+
     public static final Block WOODEN_CRATE = registerBlockItem(
             MEOBlockItemIds.WOODEN_CRATE,
             CrateBlock::new,
@@ -113,6 +114,36 @@ public class MEOBlocks {
                     .sound(SoundType.STONE)
                     .pushReaction(PushReaction.DESTROY)
     );
+
+    public static final Block CLAY_STORAGE_JAR = registerBlockItem(
+            MEOBlockItemIds.CLAY_STORAGE_JAR,
+            StorageJarBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .instabreak()
+                    .sound(SoundType.DECORATED_POT_CRACKED)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block DRIED_CLAY_STORAGE_JAR = registerBlockItem(
+            MEOBlockItemIds.DRIED_CLAY_STORAGE_JAR,
+            DriedPotteryBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_WHITE)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block UNFIRED_CLAY_STORAGE_JAR = registerBlockItem(
+            MEOBlockItemIds.UNFIRED_CLAY_STORAGE_JAR,
+            properties -> new UnfiredPotteryBlock(properties, DRIED_CLAY_STORAGE_JAR),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CLAY)
+                    .instabreak()
+                    .sound(SoundType.WET_GRASS)
+                    .pushReaction(PushReaction.DESTROY)
+                    .randomTicks()
+    );
+
     public static final Block CLAY_POTTERY_LID = registerBlockItem(
             MEOBlockItemIds.CLAY_POTTERY_LID,
             PotteryLidBlock::new,

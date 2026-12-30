@@ -2,9 +2,9 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "minecraft:block/spruce_log",
-		"1": "meo:block/wood_pile",
-		"particle": "minecraft:block/spruce_log"
+		"0": "meo:block/wood_pile",
+		"1": "minecraft:block/spruce_log",
+		"particle": "meo:block/wood_pile"
 	},
 	"elements": [
 		{

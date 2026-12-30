@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.block.CharcoalPileBlock;
+import net.numerikal.meo.block.StorageJarBlock;
 import net.numerikal.meo.block.entity.*;
 
 public class MEOBlockEntities {
@@ -52,6 +53,8 @@ public class MEOBlockEntities {
             register("charcoal_pile", CharcoalPileBlockEntity::new, MEOBlocks.CHARCOAL_PILE);
     public static final BlockEntityType<CrateBlockEntity> CRATE_BLOCK_ENTITY =
             register("crate", CrateBlockEntity::new, MEOBlocks.WOODEN_CRATE);
+    public static final BlockEntityType<StorageJarBlockEntity> STORAGE_JAR_BLOCK_ENTITY =
+            register("storage_jar", StorageJarBlockEntity::new, MEOBlocks.CLAY_STORAGE_JAR);
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name,
             FabricBlockEntityTypeBuilder.Factory<? extends T> entityFactory,

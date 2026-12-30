@@ -70,6 +70,8 @@ public class ClientClayShapingInteraction extends ClientInteraction {
             else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_JUG))
                 ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_BOWL);
             else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_BOWL))
+                ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_STORAGE_JAR);
+            else if (potteryState.is(MEOBlocks.UNFIRED_CLAY_STORAGE_JAR))
                 ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_POTTERY_LID);
             else ClientBlockSync.placeBlockAndSync(potteryPos, MEOBlocks.UNFIRED_CLAY_COOKING_POT);
         }

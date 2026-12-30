@@ -2,12 +2,12 @@
   "multipart": [
     {
       "apply": {
-        "model": "minecraft:block/composter"
+        "model": "meo:block/compost_bin"
       }
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents1"
+        "model": "meo:block/compost_bin_contents1"
       },
       "when": {
         "level": "1"
@@ -15,7 +15,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents1"
+        "model": "meo:block/compost_bin_contents1"
       },
       "when": {
         "level": "2"
@@ -23,7 +23,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents2"
+        "model": "meo:block/compost_bin_contents2"
       },
       "when": {
         "level": "3"
@@ -31,7 +31,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents2"
+        "model": "meo:block/compost_bin_contents2"
       },
       "when": {
         "level": "4"
@@ -39,7 +39,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents3"
+        "model": "meo:block/compost_bin_contents3"
       },
       "when": {
         "level": "5"
@@ -47,7 +47,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents3"
+        "model": "meo:block/compost_bin_contents3"
       },
       "when": {
         "level": "6"
@@ -55,7 +55,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents4"
+        "model": "meo:block/compost_bin_contents4"
       },
       "when": {
         "level": "7"
@@ -63,7 +63,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents4"
+        "model": "meo:block/compost_bin_contents4"
       },
       "when": {
         "level": "8"
@@ -71,7 +71,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents4"
+        "model": "meo:block/compost_bin_contents4"
       },
       "when": {
         "level": "9"
@@ -79,7 +79,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents5"
+        "model": "meo:block/compost_bin_contents5"
       },
       "when": {
         "level": "10"
@@ -87,7 +87,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents5"
+        "model": "meo:block/compost_bin_contents5"
       },
       "when": {
         "level": "11"
@@ -95,7 +95,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents5"
+        "model": "meo:block/compost_bin_contents5"
       },
       "when": {
         "level": "12"
@@ -103,7 +103,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents6"
+        "model": "meo:block/compost_bin_contents6"
       },
       "when": {
         "level": "13"
@@ -111,7 +111,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents6"
+        "model": "meo:block/compost_bin_contents6"
       },
       "when": {
         "level": "14"
@@ -119,7 +119,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents7"
+        "model": "meo:block/compost_bin_contents7"
       },
       "when": {
         "level": "15"
@@ -127,7 +127,7 @@
     },
     {
       "apply": {
-        "model": "minecraft:block/composter_contents_ready"
+        "model": "meo:block/compost_bin_contents_ready"
       },
       "when": {
         "ready": true

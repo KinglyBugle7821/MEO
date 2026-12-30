@@ -47,12 +47,17 @@ public class CompostBinBlock extends BaseEntityBlock {
     @Override
     protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         return Shapes.or(
-                Block.box(0, 0, 0, 16, 2, 16),
-                Block.box(0, 0, 0, 2, 16, 16),
-                Block.box(14, 0, 0, 16, 16, 16),
-                Block.box(2, 0, 0, 14, 16, 2),
-                Block.box(2, 0, 14, 14, 16, 16),
-                Block.box(2, 2, 2, 14, Math.round((13 * state.getValue(LEVEL)/15f) + 2), 14)
+                Block.box(0, 0, 0, 16, 1, 16),
+                Block.box(0.5, 1, 2, 1.5, 15, 14),
+                Block.box(2, 1, 0.5, 14, 15, 1.5),
+                Block.box(2, 1, 14.5, 14, 15, 15.5),
+                Block.box(14.5, 1, 2, 15.5, 15, 14),
+                Block.box(0, 1, 0, 2, 16, 2),
+                Block.box(0, 1, 14, 2, 16, 16),
+                Block.box(14, 1, 14, 16, 16, 16),
+                Block.box(14, 1, 0, 16, 16, 2),
+                Block.box(1, 1, 1, 15,
+                        Math.round((13 * state.getValue(LEVEL)/15f) + 2), 15)
         );
     }
     @Override

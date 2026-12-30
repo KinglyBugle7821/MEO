@@ -270,12 +270,19 @@ public class MEOItems {
                 output.accept(MEOBlocks.DRIED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.UNFIRED_CLAY_COOKING_POT);
                 output.accept(MEOBlocks.CLAY_COOKING_POT);
+
                 output.accept(MEOBlocks.DRIED_CLAY_JUG);
                 output.accept(MEOBlocks.UNFIRED_CLAY_JUG);
                 output.accept(MEOBlocks.CLAY_JUG);
+
                 output.accept(MEOBlocks.DRIED_CLAY_BOWL);
                 output.accept(MEOBlocks.UNFIRED_CLAY_BOWL);
                 output.accept(MEOBlocks.CLAY_BOWL);
+
+                output.accept(MEOBlocks.DRIED_CLAY_STORAGE_JAR);
+                output.accept(MEOBlocks.UNFIRED_CLAY_STORAGE_JAR);
+                output.accept(MEOBlocks.CLAY_STORAGE_JAR);
+
                 output.accept(MEOBlocks.DRIED_CLAY_POTTERY_LID);
                 output.accept(MEOBlocks.UNFIRED_CLAY_POTTERY_LID);
                 output.accept(MEOBlocks.CLAY_POTTERY_LID);

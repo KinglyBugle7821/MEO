@@ -1,7 +1,0 @@
-{
-  "type": "meo:drying",
-  "input": "minecraft:cod",
-  "result": {
-    "id": "meo:dried_cod"
-  }
-}

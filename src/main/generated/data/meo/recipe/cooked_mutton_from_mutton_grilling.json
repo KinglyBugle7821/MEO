@@ -1,7 +1,0 @@
-{
-  "type": "meo:grilling",
-  "input": "minecraft:mutton",
-  "result": {
-    "id": "minecraft:cooked_mutton"
-  }
-}

@@ -43,6 +43,7 @@ public class DriedPotteryBlock extends HorizontalDirectionalBlock {
         if (state.is(MEOBlocks.DRIED_CLAY_COOKING_POT)) return turkishKebab(state, CookingPotBlock.SHAPE);
         else if (state.is(MEOBlocks.DRIED_CLAY_JUG)) return turkishKebab(state, JugBlock.SHAPE);
         else if (state.is(MEOBlocks.DRIED_CLAY_BOWL)) return turkishKebab(state, BowlBlock.SHAPE);
+        else if (state.is(MEOBlocks.DRIED_CLAY_STORAGE_JAR)) return turkishKebab(state, StorageJarBlock.SHAPE);
         else if (state.is(MEOBlocks.DRIED_CLAY_POTTERY_LID)) return turkishKebab(state, PotteryLidBlock.SHAPE);
         else return DEFAULT_SHAPE;
     }

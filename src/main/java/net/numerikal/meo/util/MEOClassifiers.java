@@ -88,6 +88,7 @@ public class MEOClassifiers {
         CLAY_COOKING_POT("clay_cooking_pot"),
         CLAY_JUG("clay_jug"),
         CLAY_BOWL("clay_bowl"),
+        CLAY_STORAGE_JAR("storage_jar"),
         CLAY_POTTERY_LID("clay_pottery_lid");
 
         private final String identifier;

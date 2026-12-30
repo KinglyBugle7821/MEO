@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cross",
-  "textures": {
-    "cross": "meo:block/tall_reed_bottom"
-  }
-}

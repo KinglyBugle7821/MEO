@@ -1,7 +1,0 @@
-{
-  "type": "meo:smoking",
-  "input": "minecraft:porkchop",
-  "result": {
-    "id": "minecraft:cooked_porkchop"
-  }
-}

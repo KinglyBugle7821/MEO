@@ -21,7 +21,9 @@ import net.numerikal.meo.client.network.ClientEnvironmentData;
 import net.numerikal.meo.client.particle.KnappingSparkParticle;
 import net.numerikal.meo.client.renderer.*;
 import net.numerikal.meo.client.screen.CrateScreen;
+import net.numerikal.meo.client.screen.StorageJarScreen;
 import net.numerikal.meo.client.screen.WovenBasketScreen;
+import net.numerikal.meo.menu.StorageJarMenu;
 import net.numerikal.meo.registry.block.MEOBlockEntities;
 import net.numerikal.meo.registry.misc.MEOMenuTypes;
 import net.numerikal.meo.registry.misc.MEOParticles;
@@ -94,6 +96,7 @@ public class MEOClient implements ClientModInitializer {
 
 		MenuScreens.register(MEOMenuTypes.WOVEN_BASKET, WovenBasketScreen::new);
 		MenuScreens.register(MEOMenuTypes.CRATE, CrateScreen::new);
+		MenuScreens.register(MEOMenuTypes.STORAGE_JAR, StorageJarScreen::new);
 
 		ParticleProviderRegistry.getInstance().register(MEOParticles.KNAPPING_SPARK, KnappingSparkParticle.Provider::new);
 	}
