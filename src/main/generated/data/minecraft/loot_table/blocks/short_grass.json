@@ -59,6 +59,16 @@
             }
           ],
           "name": "meo:grass_sheaf"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.125,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "name": "meo:oat_seeds"
         }
       ],
       "rolls": 1.0

@@ -5,18 +5,22 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.numerikal.meo.MEO;
 import net.numerikal.meo.data.MEOArmorMaterial;
 import net.numerikal.meo.data.MEOToolMaterials;
 import net.numerikal.meo.item.*;
+import net.numerikal.meo.registry.block.MEOBlockItemIds;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import net.numerikal.meo.registry.misc.MEOComponents;
 import net.numerikal.meo.util.WaterQuality;
@@ -88,6 +92,9 @@ public class MEOItems {
                                     .sound(SoundEvents.CROSSBOW_LOADING_START)
                                     .build())
     );
+
+    public static final Item OAT_SEEDS = register(MEOBlockItemIds.OAT_CROP, createBlockItemWithCustomItemName(MEOBlocks.OAT));
+    public static final Item OAT = register(MEOItemIds.OAT, Item::new, new Item.Properties());
 
     public static final Item WOODEN_STAKE = register(MEOItemIds.WOODEN_STAKE, Item::new, new Item.Properties());
     public static final Item FLINT_FLAKE = register(MEOItemIds.FLINT_FLAKE, Item::new, new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F));
@@ -251,12 +258,21 @@ public class MEOItems {
     public static final Item CRIMSON_PLANK = register(MEOItemIds.CRIMSON_PLANK, Item::new, new Item.Properties());
     public static final Item WARPED_PLANK = register(MEOItemIds.WARPED_PLANK, Item::new, new Item.Properties());
 
+    private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(Block block) {
+        return p -> new BlockItem(block, p.useItemDescriptionPrefix());
+    }
     public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
 
         Item item = itemFactory.apply(settings.setId(itemKey));
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 
         return item;
+    }
+    private static Item register(BlockItemId id, Function<Item.Properties, Item> itemFactory) {
+        return register(id.item(), itemFactory);
+    }
+    private static Item register(ResourceKey<Item> id, Function<Item.Properties, Item> itemFactory) {
+        return register(id, itemFactory, new Item.Properties());
     }
     public static final ResourceKey<CreativeModeTab> MEO_CREATIVE_TAB_KEY = ResourceKey.create(
             BuiltInRegistries.CREATIVE_MODE_TAB.key(), MEO.id("meo_creative_tab")
@@ -336,6 +352,8 @@ public class MEOItems {
 
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);
+
+                output.accept(MEOItems.OAT_SEEDS);
 
                 output.accept(MEOBlocks.REED);
                 output.accept(MEOBlocks.TALL_REED);

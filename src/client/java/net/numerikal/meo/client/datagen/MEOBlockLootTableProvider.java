@@ -16,6 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -78,7 +80,8 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(MEOBlocks.THATCH_BEDROLL, createSinglePropConditionTable(MEOBlocks.THATCH_BEDROLL, ThatchBedrollBlock.PART, BedPart.HEAD));
         add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
         add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
-
+        LootItemBlockStatePropertyCondition.Builder isOatMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.OAT).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7));
+        add(MEOBlocks.OAT, createCropDrops(MEOBlocks.OAT, MEOItems.OAT, MEOItems.OAT_SEEDS, isOatMaxAge));
         add(MEOBlocks.CARPENTER_BENCH_BASE, createSinglePropConditionTable(MEOBlocks.CARPENTER_BENCH_BASE, MEOBlockStateProperties.PARTS, Parts.LEFT));
         add(MEOBlocks.CARPENTER_BENCH, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
@@ -181,17 +184,22 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
         add(MEOBlocks.GRASS_SHEAF, createGrassSheafDrop());
         add(MEOBlocks.CHARCOAL_PILE, createCharcoalPileDrop());
-        add(Blocks.SHORT_GRASS, block -> this.createGrassDrops(block)
-                .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(MEOBlocks.GRASS_SHEAF)
-                                .when(MatchTool.toolMatches(
-                                        ItemPredicate.Builder.item()
-                                                .of(itemLookup, MEOItems.FLINT_FLAKE)
-                                ))
-                        )
-                )
-        );
+
+        Block[] grasses = {Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.FERN, Blocks.LARGE_FERN, Blocks.BUSH};
+        for (Block grass : grasses) {
+            add(grass, block -> this.createGrassDrops(block)
+                    .withPool(LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1))
+                            .add(LootItem.lootTableItem(MEOBlocks.GRASS_SHEAF)
+                                    .when(MatchTool.toolMatches(
+                                            ItemPredicate.Builder.item()
+                                                    .of(itemLookup, MEOItems.FLINT_FLAKE)
+                                    ))
+                            ).add(LootItem.lootTableItem(MEOItems.OAT_SEEDS)
+                                    .when(LootItemRandomChanceCondition.randomChance(0.125f)))
+                    )
+            );
+        }
     }
 
     private LootTable.Builder createCharcoalPileDrop() {

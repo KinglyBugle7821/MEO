@@ -1,6 +1,7 @@
 package net.numerikal.meo.registry.items;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ColorCollection;
@@ -55,6 +56,8 @@ public class MEOItemIds {
     public static final ResourceKey<Item> TABLE_SALT = create("table_salt");
     public static final ResourceKey<Item> ROUGH_SALT = create("rough_salt");
     public static final ResourceKey<Item> TINDER_BUNDLE = create("tinder_bundle");
+
+    public static final ResourceKey<Item> OAT = create("oat");
 
     public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
 

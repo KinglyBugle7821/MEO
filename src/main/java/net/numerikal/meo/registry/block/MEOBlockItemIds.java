@@ -1,10 +1,13 @@
 package net.numerikal.meo.registry.block;
 
 import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
+    public static final BlockItemId OAT_CROP = create("oat", "oat_seeds");
+
     public static final BlockItemId WOODEN_CRATE = create("crate");
 
     public static final BlockItemId COMPOST_BIN = create("compost_bin");
@@ -127,5 +130,8 @@ public class MEOBlockItemIds {
     private static BlockItemId create(String name) {
         Identifier id = MEO.id(name);
         return BlockItemId.create(id, id);
+    }
+    public static BlockItemId create(String blockName, String itemName) {
+        return BlockItemId.create(MEO.id(blockName), MEO.id(itemName));
     }
 }

@@ -48,6 +48,7 @@ e555ffaa20c9bcd7a76fd3f1f3fd646111fd441b assets/meo/blockstates/mangrove_roof_fr
 2346a14ae893a9e287e9d8d34a09aae244982f7c assets/meo/blockstates/oak_roof_frame.json
 4b55f59cd2c82f1db5d74e4cd72e48e489452b65 assets/meo/blockstates/oak_stump.json
 f9571f9b243731e678f513f9f3e52a7f8d0086d3 assets/meo/blockstates/oak_wall_frame.json
+796b9147c0182e36120d0e65d7c13d04cee20620 assets/meo/blockstates/oat.json
 8265fb86fd763b4dc42c7a98c1424f3f154adbb4 assets/meo/blockstates/pale_oak_roof_frame.json
 1c7233402b364b80db28eb525cf9caf50ad4e661 assets/meo/blockstates/pale_oak_stump.json
 1a6ab2a72d9edf9d3666416d8ddf90c81ef26fc7 assets/meo/blockstates/pale_oak_wall_frame.json
@@ -211,6 +212,8 @@ e29f91427729defb39fdc233765d64c4f765ce15 assets/meo/items/netherrack_chunk.json
 5bc3e303402fa799738aef4ad89728a95e122c61 assets/meo/items/oak_stump.json
 ca3c1121131bbd55255c367a548bfdef13cdab38 assets/meo/items/oak_wall_frame.json
 a1f2eefee188c33c7a85ca1f240d708eb0cb4da2 assets/meo/items/oak_wood_chip.json
+99a774a08eb98421c01caf5bbe41eb04e5431601 assets/meo/items/oat.json
+0f1f27172a164246692be74dff77fd987597aa96 assets/meo/items/oat_seeds.json
 ea4c806b232275cd0a4c6fc6710520a78d377cd5 assets/meo/items/obsidian_shard.json
 a6c4bfa9f22521e5c8daf075e3cf6e1dd82d91db assets/meo/items/orange_rough_wool.json
 edb2b21905f581bb44702602851059d1832ff4d0 assets/meo/items/orange_woven_cloth.json
@@ -415,6 +418,14 @@ a0680faac420acfbc8346ff06fe960b21b26b6f0 assets/meo/models/block/mangrove_wall_f
 7bceb765f3302fced513f0d5f20218a41cdc058b assets/meo/models/block/oak_wall_frame_daub.json
 7b4caf1f48afbad258ef110b48b482e5ac4be0af assets/meo/models/block/oak_wall_frame_frame.json
 136b5f888d6fd3bc0fb074dceb392b1c8d327350 assets/meo/models/block/oak_wall_frame_thatch.json
+7cc68f99c33f9747f4781accc61a3318715cc285 assets/meo/models/block/oat_stage0.json
+bb8d112826b58817bd9042cbf91a5a256e088cf8 assets/meo/models/block/oat_stage1.json
+1f370a34e8dc342c87c042599589f025e9e1ed0a assets/meo/models/block/oat_stage2.json
+429d9254a59bb32bea1471a905f062078f8a41be assets/meo/models/block/oat_stage3.json
+6d66e4e20106c99938d7fa1f72b723f6a7f0405f assets/meo/models/block/oat_stage4.json
+78f3211eb0d9716f8536cb4a1cd78a580ca5d894 assets/meo/models/block/oat_stage5.json
+b80f1c24ab80a606d98293bbfcd049672663810e assets/meo/models/block/oat_stage6.json
+24653937abef1e8f2fbecd9ed28c02ad7dffb3a6 assets/meo/models/block/oat_stage7.json
 18a569f9c15a758907baaea923ca9c2af35bf79e assets/meo/models/block/pale_oak_roof_frame.json
 b4a8f82f111e917362aa4da8c28fcf9710d7d48b assets/meo/models/block/pale_oak_roof_frame_l.json
 87f388cdf492ec1f7c2f634d2cd6432eb1c70fba assets/meo/models/block/pale_oak_roof_frame_r.json
@@ -555,6 +566,8 @@ ae3fca7c142b1b4389d2f2036d7c1e650f599e22 assets/meo/models/item/netherrack_chunk
 b9c5671178e2783395d3c754d239c019ad8cb871 assets/meo/models/item/oak_bark.json
 0bd9dcf75f853dcd547a9ae1d8871223e95f80f4 assets/meo/models/item/oak_plank.json
 d09c19e966f184c7468644090045f806aaf9f200 assets/meo/models/item/oak_wood_chip.json
+fd088ac508cce789cce995cc7899c2c5d5235cf0 assets/meo/models/item/oat.json
+46ea20e42d2706faf9a422c2ca87142ad2aa4317 assets/meo/models/item/oat_seeds.json
 2effb88909d2152bda1b6d2d478c1eb76c3d7346 assets/meo/models/item/obsidian_shard.json
 fd6f51e042bc2c46bf46c66aca2733c0fe98a8aa assets/meo/models/item/orange_rough_wool.json
 2d8750a03f01a23c0bfb392cc29436e2c5b91f9a assets/meo/models/item/orange_woven_cloth.json

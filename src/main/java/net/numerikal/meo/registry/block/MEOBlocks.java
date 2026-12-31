@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -321,6 +322,18 @@ public class MEOBlocks {
             WildPotatoBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block OAT = registerBlock(
+            MEOBlockItemIds.OAT_CROP.block(),
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(state -> state.getValue(CropBlock.AGE) >= 6 ? MapColor.COLOR_YELLOW : MapColor.PLANT)
                     .noCollision()
                     .randomTicks()
                     .instabreak()

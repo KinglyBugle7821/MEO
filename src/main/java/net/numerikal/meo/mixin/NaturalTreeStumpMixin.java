@@ -1,10 +1,13 @@
 package net.numerikal.meo.mixin;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlacer;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.GiantTrunkPlacer;
 import net.numerikal.meo.registry.block.MEOBlocks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,10 +22,24 @@ public abstract class NaturalTreeStumpMixin {
 
         var level = context.level();
         var origin = context.origin();
-        var logState = context.config().trunkProvider.getState(level, context.random(), origin);
+        var config = context.config();
+        var logState = config.trunkProvider.getState(level, context.random(), origin);
         Block stump = stumpFor(logState.getBlock());
-        if (stump != null) {
-            level.setBlock(origin, stump.defaultBlockState(), Block.UPDATE_ALL);
+        if (stump == null) return;
+
+        level.setBlock(origin, stump.defaultBlockState(), Block.UPDATE_ALL);
+
+        if (config.trunkPlacer instanceof GiantTrunkPlacer || config.trunkPlacer instanceof DarkOakTrunkPlacer) {
+            BlockPos[] extraBasePositions = {
+                    origin.east(),
+                    origin.south(),
+                    origin.east().south()
+            };
+            for (BlockPos pos : extraBasePositions) {
+                if (stumpFor(level.getBlockState(pos).getBlock()) == stump) {
+                    level.setBlock(pos, stump.defaultBlockState(), Block.UPDATE_ALL);
+                }
+            }
         }
     }
 

@@ -320,6 +320,7 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                 List<Item> dyes = Items.DYE.asList();
                 List<Item> roughWools = MEOItems.ROUGH_WOOL.asList();
                 List<Item> yarns = MEOItems.YARN.asList();
+                List<Item> wovenCloths = MEOItems.WOVEN_CLOTH.asList();
                 for (int dyeIndex = 0; dyeIndex < dyes.size(); ++dyeIndex) {
                     Item dye = dyes.get(dyeIndex);
 
@@ -356,6 +357,24 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                             Optional.empty()
                     );
                     output.accept(yarnRecoloringRecipeId, yarnRecoloringRecipe, null);
+
+                    Item dyedWovenCloths = wovenCloths.get(dyeIndex);
+                    Stream<Item> sourceWovenCloths = wovenCloths.stream().filter(item -> !item.equals(dyedWovenCloths));
+
+                    ResourceKey<Recipe<?>> wovenClothRecoloringRecipeId = ResourceKey.create(
+                            Registries.RECIPE,
+                            MEO.id("dye_" + DyeColor.values()[dyeIndex].getName() + "_woven_cloth")
+                    );
+                    CookingPotRecipe wovenClothRecoloringRecipe = new CookingPotRecipe(
+                            List.of(Ingredient.of(sourceWovenCloths), Ingredient.of(dye)),
+                            new ItemStackTemplate(dyedWovenCloths),
+                            Optional.of(true),
+                            Optional.of(false),
+                            20 * 20,
+                            Optional.empty()
+                    );
+                    output.accept(wovenClothRecoloringRecipeId, wovenClothRecoloringRecipe, null);
+
                 }
 
                 key.put('s', Ingredient.of(MEOItems.DRIED_GRASS_SHEAF));
