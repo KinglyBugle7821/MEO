@@ -184,9 +184,18 @@
 
   "block.meo.wild_potato": "Wild Potato",
   "block.meo.wild_carrot": "Wild Carrot",
+  "block.meo.wild_oat": "Wild Oat",
+  "block.meo.wild_lentil": "Wild Lentils",
+  "block.meo.wild_tomato": "Wild Tomato",
 
+  "item.meo.oat": "Oats",
   "item.meo.oat_seeds": "Oat Seeds",
-  "item.meo.oat": "Oat",
+
+  "item.meo.lentils": "Lentils",
+  "item.meo.lentil_seeds": "Lentil Seeds",
+
+  "item.meo.tomato": "Tomato",
+  "item.meo.tomato_seeds": "Tomato Seeds",
 
   "item.meo.reed_bundle": "Reed Bundle",
   "block.meo.loose_stone": "Loose Stone",

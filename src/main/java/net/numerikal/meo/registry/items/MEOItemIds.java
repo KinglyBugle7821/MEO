@@ -58,6 +58,8 @@ public class MEOItemIds {
     public static final ResourceKey<Item> TINDER_BUNDLE = create("tinder_bundle");
 
     public static final ResourceKey<Item> OAT = create("oat");
+    public static final ResourceKey<Item> LENTILS = create("lentils");
+    public static final ResourceKey<Item> TOMATO = create("tomato");
 
     public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
 

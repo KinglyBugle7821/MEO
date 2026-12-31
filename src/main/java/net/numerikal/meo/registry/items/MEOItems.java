@@ -96,6 +96,12 @@ public class MEOItems {
     public static final Item OAT_SEEDS = register(MEOBlockItemIds.OAT_CROP, createBlockItemWithCustomItemName(MEOBlocks.OAT));
     public static final Item OAT = register(MEOItemIds.OAT, Item::new, new Item.Properties());
 
+    public static final Item LENTIL_SEEDS = register(MEOBlockItemIds.LENTIL_CROP, createBlockItemWithCustomItemName(MEOBlocks.LENTIL));
+    public static final Item LENTILS = register(MEOItemIds.LENTILS, Item::new, new Item.Properties());
+
+    public static final Item TOMATO_SEEDS = register(MEOBlockItemIds.TOMATO_CROP, createBlockItemWithCustomItemName(MEOBlocks.TOMATO));
+    public static final Item TOMATO = register(MEOItemIds.TOMATO, Item::new, new Item.Properties());
+
     public static final Item WOODEN_STAKE = register(MEOItemIds.WOODEN_STAKE, Item::new, new Item.Properties());
     public static final Item FLINT_FLAKE = register(MEOItemIds.FLINT_FLAKE, Item::new, new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F));
     public static final Item FLINT_SCRAPER = register(MEOItemIds.FLINT_SCRAPER, Item::new, new Item.Properties());
@@ -352,8 +358,18 @@ public class MEOItems {
 
                 output.accept(MEOBlocks.WILD_POTATO);
                 output.accept(MEOBlocks.WILD_CARROT);
+                output.accept(MEOBlocks.WILD_OAT);
+                output.accept(MEOBlocks.WILD_LENTIL);
+                output.accept(MEOBlocks.WILD_TOMATO);
 
                 output.accept(MEOItems.OAT_SEEDS);
+                output.accept(MEOItems.OAT);
+
+                output.accept(MEOItems.LENTIL_SEEDS);
+                output.accept(MEOItems.LENTILS);
+
+                output.accept(MEOItems.TOMATO_SEEDS);
+                output.accept(MEOItems.TOMATO);
 
                 output.accept(MEOBlocks.REED);
                 output.accept(MEOBlocks.TALL_REED);

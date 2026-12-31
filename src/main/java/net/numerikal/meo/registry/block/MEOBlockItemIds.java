@@ -6,7 +6,6 @@ import net.minecraft.resources.Identifier;
 import net.numerikal.meo.MEO;
 
 public class MEOBlockItemIds {
-    public static final BlockItemId OAT_CROP = create("oat", "oat_seeds");
 
     public static final BlockItemId WOODEN_CRATE = create("crate");
 
@@ -54,6 +53,13 @@ public class MEOBlockItemIds {
     public static final BlockItemId FALLEN_BRANCH = create("fallen_branch");
     public static final BlockItemId WILD_POTATO = create("wild_potato");
     public static final BlockItemId WILD_CARROT = create("wild_carrot");
+    public static final BlockItemId WILD_OAT = create("wild_oat");
+    public static final BlockItemId WILD_LENTIL = create("wild_lentil");
+    public static final BlockItemId WILD_TOMATO = create("wild_tomato");
+
+    public static final BlockItemId OAT_CROP = create("oat", "oat_seeds");
+    public static final BlockItemId LENTIL_CROP = create("lentil", "lentil_seeds");
+    public static final BlockItemId TOMATO_CROP = create("tomato", "tomato_seeds");
 
     public static final BlockItemId REED = create("reed");
     public static final BlockItemId TALL_REED = create("tall_reed");

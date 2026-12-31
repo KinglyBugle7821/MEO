@@ -29,6 +29,22 @@ public class MEOConfiguredFeatures {
                     Registries.CONFIGURED_FEATURE,
                     MEO.id("wild_carrot")
             );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_OAT =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_oat")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_LENTIL =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_lentil")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_TOMATO =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_tomato")
+            );
+
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE_CONFIGURED_KEY =
             ResourceKey.create(
@@ -65,6 +81,21 @@ public class MEOConfiguredFeatures {
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_CARROT))));
+        FeatureUtils.register(
+                context, WILD_OAT,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_OAT))));
+        FeatureUtils.register(
+                context, WILD_LENTIL,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_LENTIL))));
+        FeatureUtils.register(
+                context, WILD_TOMATO,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_TOMATO))));
 
         FeatureUtils.register(
                 context, LOOSE_STONE_CONFIGURED_KEY,

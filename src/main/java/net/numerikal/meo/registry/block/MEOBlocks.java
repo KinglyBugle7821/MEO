@@ -340,6 +340,64 @@ public class MEOBlocks {
                     .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)
     );
+    public static final Block WILD_OAT = registerBlockItem(
+            MEOBlockItemIds.WILD_OAT,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(state -> state.getValue(CropBlock.AGE) >= 6 ? MapColor.COLOR_YELLOW : MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block LENTIL = registerBlock(
+            MEOBlockItemIds.LENTIL_CROP.block(),
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(state -> state.getValue(CropBlock.AGE) >= 6 ? MapColor.COLOR_YELLOW : MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_LENTIL = registerBlockItem(
+            MEOBlockItemIds.WILD_LENTIL,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(state -> state.getValue(CropBlock.AGE) >= 6 ? MapColor.COLOR_YELLOW : MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block TOMATO = registerBlock(
+            MEOBlockItemIds.TOMATO_CROP.block(),
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_TOMATO = registerBlockItem(
+            MEOBlockItemIds.WILD_TOMATO,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
 
     public static final Block REED = registerBlockItem(
             MEOBlockItemIds.REED,

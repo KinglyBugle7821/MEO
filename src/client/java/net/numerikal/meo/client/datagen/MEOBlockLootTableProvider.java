@@ -18,11 +18,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
@@ -80,8 +83,14 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(MEOBlocks.THATCH_BEDROLL, createSinglePropConditionTable(MEOBlocks.THATCH_BEDROLL, ThatchBedrollBlock.PART, BedPart.HEAD));
         add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
         add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
+        add(MEOBlocks.WILD_OAT, createWildCropDrops(MEOBlocks.WILD_OAT, MEOItems.OAT, MEOItems.OAT_SEEDS, WildCropBlock.AGE));
+        add(MEOBlocks.WILD_LENTIL, createWildCropDrops(MEOBlocks.WILD_LENTIL, MEOItems.LENTILS, MEOItems.LENTIL_SEEDS, WildCropBlock.AGE));
+        add(MEOBlocks.WILD_TOMATO, createWildCropBlockDrop(MEOBlocks.WILD_TOMATO, BlockStateProperties.AGE_7, MEOItems.TOMATO));
         LootItemBlockStatePropertyCondition.Builder isOatMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.OAT).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7));
         add(MEOBlocks.OAT, createCropDrops(MEOBlocks.OAT, MEOItems.OAT, MEOItems.OAT_SEEDS, isOatMaxAge));
+        LootItemBlockStatePropertyCondition.Builder areLentilsMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.LENTIL).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7));
+        add(MEOBlocks.LENTIL, createCropDrops(MEOBlocks.LENTIL, MEOItems.LENTILS, MEOItems.LENTIL_SEEDS, areLentilsMaxAge));
+        add(MEOBlocks.TOMATO, createSingleItemCropDrop(MEOBlocks.TOMATO, MEOItems.TOMATO, BlockStateProperties.AGE_7));
         add(MEOBlocks.CARPENTER_BENCH_BASE, createSinglePropConditionTable(MEOBlocks.CARPENTER_BENCH_BASE, MEOBlockStateProperties.PARTS, Parts.LEFT));
         add(MEOBlocks.CARPENTER_BENCH, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
@@ -295,6 +304,41 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         )
         );
     }
+    public LootTable.Builder createWildCropDrops(Block original, Item cropDrop, Item seedDrop, IntegerProperty ageProperty) {
+        LootItemCondition.Builder isWildCropMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(original)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, 7));
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.applyExplosionDecay(
+                original,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool()
+                                .add((LootItem.lootTableItem(cropDrop)
+                                        .when(isWildCropMaxAge))
+                                        .otherwise(LootItem.lootTableItem(seedDrop))))
+                        .withPool(LootPool.lootPool()
+                                .when(isWildCropMaxAge)
+                                .add(LootItem.lootTableItem(seedDrop)
+                                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(
+                                                enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286f, 3)))));
+    }
+    private LootTable.Builder createSingleItemCropDrop(Block original, Item cropDrop, IntegerProperty ageProperty){
+        LootItemCondition.Builder isCropMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(original)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, 7));
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        return this.applyExplosionDecay(
+                original,
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool().add(
+                                        LootItem.lootTableItem(
+                                                cropDrop)))
+                        .withPool(LootPool.lootPool()
+                                .when(isCropMaxAge).add((
+                                        LootItem.lootTableItem(cropDrop)
+                                                .apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286f, 3)))))
+        );
+    }
+
     private LootTable.Builder createFibrousBlockDrop(Block fibrousBlock, Item drop){
         HolderGetter<Enchantment> enchantmentLookup =
                 registries.lookupOrThrow(Registries.ENCHANTMENT);

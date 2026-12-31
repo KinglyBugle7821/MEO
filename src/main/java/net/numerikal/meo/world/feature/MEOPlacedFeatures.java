@@ -26,6 +26,12 @@ public class MEOPlacedFeatures {
             MEO.id("wild_potato"));
     public static final ResourceKey<PlacedFeature> WILD_CARROT = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("wild_carrot"));
+    public static final ResourceKey<PlacedFeature> WILD_OAT = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_oat"));
+    public static final ResourceKey<PlacedFeature> WILD_LENTIL = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_lentil"));
+    public static final ResourceKey<PlacedFeature> WILD_TOMATO = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_tomato"));
 
     public static final ResourceKey<PlacedFeature> LOOSE_STONE_SURFACE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("loose_stone_surface_placed"));
@@ -56,30 +62,11 @@ public class MEOPlacedFeatures {
         PlacementUtils.register(context, REED_RIVER, reedShort, reedPlacement(48));
         PlacementUtils.register(context, REED_SWAMP, reedTall, reedPlacement(64));
 
-        PlacementUtils.register(
-                context,
-                WILD_POTATO,
-                configuredFeatures.getOrThrow(MEOConfiguredFeatures.WILD_POTATO),
-                RarityFilter.onAverageOnceEvery(5),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP,
-                CountPlacement.of(12),
-                RandomOffsetPlacement.ofTriangle(3, 1),
-                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                BiomeFilter.biome()
-        );
-        PlacementUtils.register(
-                context,
-                WILD_CARROT,
-                configuredFeatures.getOrThrow(MEOConfiguredFeatures.WILD_CARROT),
-                RarityFilter.onAverageOnceEvery(5),
-                InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP,
-                CountPlacement.of(12),
-                RandomOffsetPlacement.ofTriangle(3, 1),
-                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
-                BiomeFilter.biome()
-        );
+        registerWildCropPatch(context, WILD_POTATO, MEOConfiguredFeatures.WILD_POTATO, configuredFeatures);
+        registerWildCropPatch(context, WILD_CARROT, MEOConfiguredFeatures.WILD_CARROT, configuredFeatures);
+        registerWildCropPatch(context, WILD_OAT, MEOConfiguredFeatures.WILD_OAT, configuredFeatures);
+        registerWildCropPatch(context, WILD_LENTIL, MEOConfiguredFeatures.WILD_LENTIL, configuredFeatures);
+        registerWildCropPatch(context, WILD_TOMATO, MEOConfiguredFeatures.WILD_TOMATO, configuredFeatures);
 
         PlacementUtils.register(
                 context,
@@ -191,6 +178,20 @@ public class MEOPlacedFeatures {
                                 Blocks.AIR
                         )
                 ),
+                BiomeFilter.biome()
+        );
+    }
+    private static void registerWildCropPatch(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> placedFeature, ResourceKey<ConfiguredFeature<?, ?>> configuredFeature, HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures) {
+        PlacementUtils.register(
+                context,
+                placedFeature,
+                configuredFeatures.getOrThrow(configuredFeature),
+                RarityFilter.onAverageOnceEvery(5),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                CountPlacement.of(12),
+                RandomOffsetPlacement.ofTriangle(3, 1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
                 BiomeFilter.biome()
         );
     }
