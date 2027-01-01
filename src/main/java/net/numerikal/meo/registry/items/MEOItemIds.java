@@ -60,6 +60,9 @@ public class MEOItemIds {
     public static final ResourceKey<Item> OAT = create("oat");
     public static final ResourceKey<Item> LENTILS = create("lentils");
     public static final ResourceKey<Item> TOMATO = create("tomato");
+    public static final ResourceKey<Item> CABBAGE = create("cabbage");
+
+    public static final ResourceKey<Item> SUNFLOWER_SEEDS = create("sunflower_seeds");
 
     public static final ResourceKey<Item> WOODEN_STAKE = create("wooden_stake");
 

@@ -32,6 +32,11 @@ public class MEOPlacedFeatures {
             MEO.id("wild_lentil"));
     public static final ResourceKey<PlacedFeature> WILD_TOMATO = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("wild_tomato"));
+    public static final ResourceKey<PlacedFeature> WILD_CABBAGE = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_cabbage"));
+    public static final ResourceKey<PlacedFeature> WILD_ONION = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_onion"));
+
 
     public static final ResourceKey<PlacedFeature> LOOSE_STONE_SURFACE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("loose_stone_surface_placed"));
@@ -67,6 +72,8 @@ public class MEOPlacedFeatures {
         registerWildCropPatch(context, WILD_OAT, MEOConfiguredFeatures.WILD_OAT, configuredFeatures);
         registerWildCropPatch(context, WILD_LENTIL, MEOConfiguredFeatures.WILD_LENTIL, configuredFeatures);
         registerWildCropPatch(context, WILD_TOMATO, MEOConfiguredFeatures.WILD_TOMATO, configuredFeatures);
+        registerWildCropPatch(context, WILD_CABBAGE, MEOConfiguredFeatures.WILD_CABBAGE, configuredFeatures);
+        registerWildCropPatch(context, WILD_ONION, MEOConfiguredFeatures.WILD_ONION, configuredFeatures);
 
         PlacementUtils.register(
                 context,

@@ -63,9 +63,13 @@ public class MEOModelProvider extends FabricModelProvider {
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_OAT, BlockStateProperties.AGE_7, 0, 1, 2, 3, 4, 5, 6, 7);
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_LENTIL, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_TOMATO, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.WILD_CABBAGE, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.WILD_ONION, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.OAT, BlockStateProperties.AGE_7, 0, 1, 2, 3, 4, 5, 6, 7);
         blockModelGenerators.createCropBlock(MEOBlocks.LENTIL, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.TOMATO, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.CABBAGE, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.ONION, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
 
         blockModelGenerators.createDoublePlant(MEOBlocks.TALL_REED, BlockModelGenerators.PlantType.NOT_TINTED);
         blockModelGenerators.createCrossBlock(MEOBlocks.REED, BlockModelGenerators.PlantType.NOT_TINTED);
@@ -204,6 +208,9 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.OAT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.LENTILS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.TOMATO, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.CABBAGE, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(MEOItems.SUNFLOWER_SEEDS, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.FLOUR, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.DOUGH, ModelTemplates.FLAT_ITEM);

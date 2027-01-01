@@ -86,11 +86,15 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
         add(MEOBlocks.WILD_OAT, createWildCropDrops(MEOBlocks.WILD_OAT, MEOItems.OAT, MEOItems.OAT_SEEDS, WildCropBlock.AGE));
         add(MEOBlocks.WILD_LENTIL, createWildCropDrops(MEOBlocks.WILD_LENTIL, MEOItems.LENTILS, MEOItems.LENTIL_SEEDS, WildCropBlock.AGE));
         add(MEOBlocks.WILD_TOMATO, createWildCropBlockDrop(MEOBlocks.WILD_TOMATO, BlockStateProperties.AGE_7, MEOItems.TOMATO));
+        add(MEOBlocks.WILD_CABBAGE, createWildCropBlockDrop(MEOBlocks.WILD_CABBAGE, BlockStateProperties.AGE_7, MEOItems.CABBAGE));
+        add(MEOBlocks.WILD_ONION, createWildCropBlockDrop(MEOBlocks.WILD_ONION, BlockStateProperties.AGE_7, MEOBlocks.ONION.asItem()));
         LootItemBlockStatePropertyCondition.Builder isOatMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.OAT).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7));
         add(MEOBlocks.OAT, createCropDrops(MEOBlocks.OAT, MEOItems.OAT, MEOItems.OAT_SEEDS, isOatMaxAge));
         LootItemBlockStatePropertyCondition.Builder areLentilsMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(MEOBlocks.LENTIL).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7));
         add(MEOBlocks.LENTIL, createCropDrops(MEOBlocks.LENTIL, MEOItems.LENTILS, MEOItems.LENTIL_SEEDS, areLentilsMaxAge));
         add(MEOBlocks.TOMATO, createSingleItemCropDrop(MEOBlocks.TOMATO, MEOItems.TOMATO, BlockStateProperties.AGE_7));
+        add(MEOBlocks.CABBAGE, createSingleItemCropDrop(MEOBlocks.CABBAGE, MEOItems.CABBAGE, BlockStateProperties.AGE_7));
+        add(MEOBlocks.ONION, createSingleItemCropDrop(MEOBlocks.ONION, MEOBlocks.ONION.asItem(), BlockStateProperties.AGE_7));
         add(MEOBlocks.CARPENTER_BENCH_BASE, createSinglePropConditionTable(MEOBlocks.CARPENTER_BENCH_BASE, MEOBlockStateProperties.PARTS, Parts.LEFT));
         add(MEOBlocks.CARPENTER_BENCH, LootTable.lootTable()
                 .withPool(LootPool.lootPool()

@@ -29,6 +29,7 @@ fafd6b91f016899ba4b5a15a47c11f72997d93e0 assets/meo/blockstates/breaking_oak_stu
 832040d64612b428f4fd5dd5ff723ede7e9323a0 assets/meo/blockstates/breaking_stone.json
 0d91655e1e14be1a1d1017cdca7218025a7f0369 assets/meo/blockstates/breaking_warped_stem.json
 ef8415828eff341d5efa75a35a37b0ae78a0589e assets/meo/blockstates/breaking_warped_stump.json
+3c15e36ded12203206bfc3bd261d3273d42c125d assets/meo/blockstates/cabbage.json
 e6aa7401687db0d04ab24c7cf9095943f6555c6e assets/meo/blockstates/cherry_roof_frame.json
 08dfd123278af08a9e749e754959a5583c9473d6 assets/meo/blockstates/cherry_stump.json
 de5622e1c6e6097fd0df562983b04834452edc6d assets/meo/blockstates/cherry_wall_frame.json
@@ -50,6 +51,7 @@ e555ffaa20c9bcd7a76fd3f1f3fd646111fd441b assets/meo/blockstates/mangrove_roof_fr
 4b55f59cd2c82f1db5d74e4cd72e48e489452b65 assets/meo/blockstates/oak_stump.json
 f9571f9b243731e678f513f9f3e52a7f8d0086d3 assets/meo/blockstates/oak_wall_frame.json
 796b9147c0182e36120d0e65d7c13d04cee20620 assets/meo/blockstates/oat.json
+74f3c77336d721ce3dee285f18b6fb0956e0c087 assets/meo/blockstates/onion.json
 8265fb86fd763b4dc42c7a98c1424f3f154adbb4 assets/meo/blockstates/pale_oak_roof_frame.json
 1c7233402b364b80db28eb525cf9caf50ad4e661 assets/meo/blockstates/pale_oak_stump.json
 1a6ab2a72d9edf9d3666416d8ddf90c81ef26fc7 assets/meo/blockstates/pale_oak_wall_frame.json
@@ -62,9 +64,11 @@ d99041a0943c78888e4c895d29e144f2e89fc1e4 assets/meo/blockstates/spruce_roof_fram
 afe53cad52866419c7ea914db46f1627664abb80 assets/meo/blockstates/warped_roof_frame.json
 13d800cb768ceef7f830bfc1dd7d3dfd22adae26 assets/meo/blockstates/warped_stump.json
 2afc14c9f122487610cc768e3b54bf190d674ad6 assets/meo/blockstates/warped_wall_frame.json
+49912873866c04054c784ebdf846afc2514710b9 assets/meo/blockstates/wild_cabbage.json
 3b2748e549afeb6bd3b1b30828ce59d2649454f4 assets/meo/blockstates/wild_carrot.json
 575c16b9fdfe871a18af75df947e1727f0c2c373 assets/meo/blockstates/wild_lentil.json
 20eaa67c39915e280553725828e68cfbadd86618 assets/meo/blockstates/wild_oat.json
+d94492ed6c9e562230572309a8c22ece072c25ea assets/meo/blockstates/wild_onion.json
 423f058adb49121a848cc4a7ca484c653f1ac782 assets/meo/blockstates/wild_potato.json
 98de3b66be96bf09062981dc5253ace05c2915c9 assets/meo/blockstates/wild_tomato.json
 88b6da103705cb648b9e1318347876b63e46c4e3 assets/meo/items/acacia_bark.json
@@ -118,6 +122,8 @@ c6faf6f673964cf1b49a844dba933844aa6a15c3 assets/meo/items/breaking_warped_stem.j
 fcdee693461a1f09823a9ecf4105a658e6f8919a assets/meo/items/brown_rough_wool.json
 e964bc2cbe08ad628f3076c859a9550c57d8bd17 assets/meo/items/brown_woven_cloth.json
 1d56818e90534d6215225be26e187a07f404e745 assets/meo/items/brown_yarn.json
+2686d0481d2102073a4d3a55c24211d6523d66aa assets/meo/items/cabbage.json
+9c995a5580d2b9e37a01fd4be55ec0375ead5e52 assets/meo/items/cabbage_seeds.json
 82ce591cbfc77ed85fd7ffbd5e65d7bf505d56c3 assets/meo/items/calcite_chunk.json
 319a3f84133038da21c069ad4c46d3a2e4d5b055 assets/meo/items/cherry_bark.json
 52495c2ae792a7c6ba88f2f814a27a05a1d0e31f assets/meo/items/cherry_plank.json
@@ -222,6 +228,7 @@ a1f2eefee188c33c7a85ca1f240d708eb0cb4da2 assets/meo/items/oak_wood_chip.json
 99a774a08eb98421c01caf5bbe41eb04e5431601 assets/meo/items/oat.json
 0f1f27172a164246692be74dff77fd987597aa96 assets/meo/items/oat_seeds.json
 ea4c806b232275cd0a4c6fc6710520a78d377cd5 assets/meo/items/obsidian_shard.json
+3c0c8fd9bf50276557cca413533be61bacb2644c assets/meo/items/onion.json
 a6c4bfa9f22521e5c8daf075e3cf6e1dd82d91db assets/meo/items/orange_rough_wool.json
 edb2b21905f581bb44702602851059d1832ff4d0 assets/meo/items/orange_woven_cloth.json
 e1b1ae156b7be4c31d20a4c712dc21fc77e71686 assets/meo/items/orange_yarn.json
@@ -275,6 +282,7 @@ c583caca503613976df09b1d33f264aad83ac33f assets/meo/items/steel_shovel.json
 bde47fcec0968bdf87b697a9c3bb80b96a173c9f assets/meo/items/steel_spear.json
 07c5bb3526abaea36cbac004ae97a2100f46f275 assets/meo/items/steel_sword.json
 08635a5fb43995fc169f47b18abadc6c718b7e16 assets/meo/items/sulfur_chunk.json
+74a141e5034d8a9b3cac8efd08fcb6e9e2c57730 assets/meo/items/sunflower_seeds.json
 d4c151f3651e5d72e519cc93d3971c5e46f7c364 assets/meo/items/table_salt.json
 e2f1d7eef03a1a23e413cfff68571fb18c8798c0 assets/meo/items/tall_reed.json
 67c6fad7b0274abd32c2582c00b675c62cdf3b13 assets/meo/items/tallow.json
@@ -292,9 +300,11 @@ d8e3804630974e761f55535ea2641f16f126b5af assets/meo/items/water_pouch.json
 e24352a97930cd64f4c07b055ff194d246624c8e assets/meo/items/white_rough_wool.json
 fdb109f82d49c7d817a168e1d1c33cd3a516cd60 assets/meo/items/white_woven_cloth.json
 53b7b7fb2c4237138d0de3d53e5aaae27f98e0d3 assets/meo/items/white_yarn.json
+4b8f2a6a4a81baded6f0141be99cb0eeb711efbb assets/meo/items/wild_cabbage.json
 751e711634368c7e8380989e0e2e0db3d83471d0 assets/meo/items/wild_carrot.json
 f163fbf81c01bd03b89a316f7696332a7ef2edc0 assets/meo/items/wild_lentil.json
 3d6d067a5bca047a9254b7d2bb6698933764d3f1 assets/meo/items/wild_oat.json
+46879da9a1998d78cb35a0584cc38f9ca9396028 assets/meo/items/wild_onion.json
 4a385b9f8a40533599d97fedaba84f70f69035c7 assets/meo/items/wild_potato.json
 d1f1b33757bb15cfad162d4655ea4f133804e1e0 assets/meo/items/wild_tomato.json
 c112594fcc608949413fd245cbe2f24129e777a2 assets/meo/items/wooden_mesh.json
@@ -387,6 +397,10 @@ c84c837a0bf2a2376bf80d7aac99b15adeeb4218 assets/meo/models/block/breaking_warped
 d436f0c69e3fe07e1dd37c7728aafc6be6d27024 assets/meo/models/block/breaking_warped_stump_stage_1.json
 ad7fa4a93fd2b5c7e94e6564a0b57ce596f6f26e assets/meo/models/block/breaking_warped_stump_stage_2.json
 9a0666e9bdda9136b746f6fc9860978053cefe4c assets/meo/models/block/breaking_warped_stump_stage_3.json
+b00f1f4f417ec6aff5379cddb004efc2d3bb79a3 assets/meo/models/block/cabbage_stage0.json
+24e4a462f815eaf66b2f498961bc04a3181773f8 assets/meo/models/block/cabbage_stage1.json
+5258eb30ffa00f377f79b8a78b8ab70bafb11d94 assets/meo/models/block/cabbage_stage2.json
+f00077d8c9d83df836077c6c205046164626bb6a assets/meo/models/block/cabbage_stage3.json
 6ac3b520221dc8341d37cb52c1eb2497b0270e9b assets/meo/models/block/cherry_roof_frame.json
 ca41037f30a4181f8f537445373a3e85c96670b4 assets/meo/models/block/cherry_roof_frame_l.json
 2f3abc9070f9232a4a0dfda232b71522832439b5 assets/meo/models/block/cherry_roof_frame_r.json
@@ -442,6 +456,10 @@ bb8d112826b58817bd9042cbf91a5a256e088cf8 assets/meo/models/block/oat_stage1.json
 78f3211eb0d9716f8536cb4a1cd78a580ca5d894 assets/meo/models/block/oat_stage5.json
 b80f1c24ab80a606d98293bbfcd049672663810e assets/meo/models/block/oat_stage6.json
 24653937abef1e8f2fbecd9ed28c02ad7dffb3a6 assets/meo/models/block/oat_stage7.json
+d56f320dc685222ec3171e7eba2ee314cccad359 assets/meo/models/block/onion_stage0.json
+0622a8c4f28a6c943cbfbf8834e25673a43ed9a7 assets/meo/models/block/onion_stage1.json
+9624f7db856c6e9ff11c7f75e9a063a4635235de assets/meo/models/block/onion_stage2.json
+c04a23e7fe97645fe493ce2db5f4cc428a793862 assets/meo/models/block/onion_stage3.json
 18a569f9c15a758907baaea923ca9c2af35bf79e assets/meo/models/block/pale_oak_roof_frame.json
 b4a8f82f111e917362aa4da8c28fcf9710d7d48b assets/meo/models/block/pale_oak_roof_frame_l.json
 87f388cdf492ec1f7c2f634d2cd6432eb1c70fba assets/meo/models/block/pale_oak_roof_frame_r.json
@@ -476,6 +494,10 @@ efe5dfa786ab022e4aa7065040cb88242c0e4ce5 assets/meo/models/block/warped_roof_fra
 7bceb765f3302fced513f0d5f20218a41cdc058b assets/meo/models/block/warped_wall_frame_daub.json
 9605d1fc0a2469504cfe408400a37c91ab17d24d assets/meo/models/block/warped_wall_frame_frame.json
 136b5f888d6fd3bc0fb074dceb392b1c8d327350 assets/meo/models/block/warped_wall_frame_thatch.json
+30677cc6351632caae92f53195f8749c814a4162 assets/meo/models/block/wild_cabbage_stage0.json
+05b092ecd3e9a90f9685cf523ad5cc6214ccb7ae assets/meo/models/block/wild_cabbage_stage1.json
+899b50433335c815217580a733aeae61a9776b60 assets/meo/models/block/wild_cabbage_stage2.json
+a36543a676717b5588e81493e21ca41370da1912 assets/meo/models/block/wild_cabbage_stage3.json
 1973cd6b05d0c07ba5877e46d918809441ebeba2 assets/meo/models/block/wild_carrot_stage0.json
 a0cf5c1d9beced8d42b3ee9194fb3a8641c75fcf assets/meo/models/block/wild_carrot_stage1.json
 8f4f714b2d6c38267d8c293ab7e0cc0f125415ff assets/meo/models/block/wild_carrot_stage2.json
@@ -492,6 +514,10 @@ dd59fb9013f4e3aba0c628ed57e5ff9caeff8065 assets/meo/models/block/wild_oat_stage4
 cbcb365030b9d62cfb5463b7edf138fa9c1fd6f4 assets/meo/models/block/wild_oat_stage5.json
 7d6bfc3e9fa485e779691a664fbcdd7b3d9d340a assets/meo/models/block/wild_oat_stage6.json
 6f1a72ca59e3f7d99696d67c9a68be55dca43fe9 assets/meo/models/block/wild_oat_stage7.json
+c211923e916f2f71db7c1b3c406f85e3c5f1b968 assets/meo/models/block/wild_onion_stage0.json
+b73cafa46b32b1986525ca33e08418483ca16a70 assets/meo/models/block/wild_onion_stage1.json
+6b19544fd7f52dd408adbb57a0b7e68e4f78cdd8 assets/meo/models/block/wild_onion_stage2.json
+c113f5b4addaaa5aa75565f0609a224e392f4007 assets/meo/models/block/wild_onion_stage3.json
 8a1c7abf3c4c3c91ee7c574aa080493ac75e2b75 assets/meo/models/block/wild_potato_stage0.json
 5bba4b6835d1502b0e5162d35920e71256a908ef assets/meo/models/block/wild_potato_stage1.json
 599ab8ac0f266570f76e9cf91f6f637cd834409a assets/meo/models/block/wild_potato_stage2.json
@@ -521,6 +547,8 @@ bbb9ee8693eb6654f75fb60e6eb4979663cb70ad assets/meo/models/item/blackstone_chunk
 38d909ee40a1084de18cab80c288d336f2a2f03d assets/meo/models/item/brown_rough_wool.json
 f20b647ce7bf17eb571dcb156d0810578d8667f3 assets/meo/models/item/brown_woven_cloth.json
 d679b8c17ceb84bbead8808ec5d26cace23db031 assets/meo/models/item/brown_yarn.json
+bcd579f4eb433be20d89dfe218dd9d47fc98ae27 assets/meo/models/item/cabbage.json
+5ab1724d25bffd2418f6ab60ec73602e64ba096a assets/meo/models/item/cabbage_seeds.json
 8ef97858b91cdd5fe88407ad5d917c8493297961 assets/meo/models/item/calcite_chunk.json
 b8bff9422f108dadc6451a5c6b168518903b664d assets/meo/models/item/cherry_bark.json
 4eb7a4c9129a071f56fa1b8c612334bdb296d13d assets/meo/models/item/cherry_plank.json
@@ -607,6 +635,7 @@ d09c19e966f184c7468644090045f806aaf9f200 assets/meo/models/item/oak_wood_chip.js
 fd088ac508cce789cce995cc7899c2c5d5235cf0 assets/meo/models/item/oat.json
 46ea20e42d2706faf9a422c2ca87142ad2aa4317 assets/meo/models/item/oat_seeds.json
 2effb88909d2152bda1b6d2d478c1eb76c3d7346 assets/meo/models/item/obsidian_shard.json
+db37dc00b258a7c948ea801bdcd5efca69d3852e assets/meo/models/item/onion.json
 fd6f51e042bc2c46bf46c66aca2733c0fe98a8aa assets/meo/models/item/orange_rough_wool.json
 2d8750a03f01a23c0bfb392cc29436e2c5b91f9a assets/meo/models/item/orange_woven_cloth.json
 98fcdd3e0b6027c72a75411751ae7c28f0673307 assets/meo/models/item/orange_yarn.json
@@ -655,6 +684,7 @@ fc33a8d258516791c13e3ec3d661f95e39fc7b97 assets/meo/models/item/steel_boots.json
 6656ae5bab27e638eef461ce1d9359ec60c8f831 assets/meo/models/item/steel_spear_in_hand.json
 20617353d64194255c05b751e3b7a7b6183ae4a0 assets/meo/models/item/steel_sword.json
 5f363c385d4c98c8d6e5d28e9128deea6ee939e9 assets/meo/models/item/sulfur_chunk.json
+89f012e89e69fa832e952b4505d462503b8d3dab assets/meo/models/item/sunflower_seeds.json
 cdf04255220492075d70b95bccebee70971075fe assets/meo/models/item/table_salt.json
 83b48a4aae75c16a184b37b9557403e98a33259a assets/meo/models/item/tall_reed.json
 324d338f6508d1e345e1a6921d1a0a8da14c0374 assets/meo/models/item/tallow.json
@@ -669,9 +699,11 @@ b63675aa2375bebc0aff5232cdde99535f3fbd12 assets/meo/models/item/water_pouch.json
 b1972218b2669dc86a96508ddec4933560a58541 assets/meo/models/item/white_rough_wool.json
 d208f7caf299d5c5782e187faf605032915d4f6e assets/meo/models/item/white_woven_cloth.json
 3902d96768158fdaba01b542e1dfbdabf8768b68 assets/meo/models/item/white_yarn.json
+7c28d0d69d14163c6a2a91c06945496e76fbe7c7 assets/meo/models/item/wild_cabbage.json
 bae08e8c939500fe4269ce34f2f7d346e50939fa assets/meo/models/item/wild_carrot.json
 02abcce76e7c688a6bed4ca3ad4f18b322eeaaf6 assets/meo/models/item/wild_lentil.json
 edd3367e9151b612319c43db922f786a83fa0977 assets/meo/models/item/wild_oat.json
+d234f7c5965aa31d3c8bdc3c95f2903e72202a7a assets/meo/models/item/wild_onion.json
 69ffd1b88afaa6e836d4afaabc4d3c7bf628c67d assets/meo/models/item/wild_potato.json
 0be5fea3fe587a27fc4252542d8e2f3de88594b3 assets/meo/models/item/wild_tomato.json
 1c88114909e6371c4beef3fd50b98ab17178894a assets/meo/models/item/wooden_mesh.json

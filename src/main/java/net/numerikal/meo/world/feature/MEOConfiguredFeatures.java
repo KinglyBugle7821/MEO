@@ -44,6 +44,16 @@ public class MEOConfiguredFeatures {
                     Registries.CONFIGURED_FEATURE,
                     MEO.id("wild_tomato")
             );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_CABBAGE =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_cabbage")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_ONION =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_onion")
+            );
 
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE_CONFIGURED_KEY =
@@ -96,6 +106,16 @@ public class MEOConfiguredFeatures {
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_TOMATO))));
+        FeatureUtils.register(
+                context, WILD_CABBAGE,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_CABBAGE))));
+        FeatureUtils.register(
+                context, WILD_ONION,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_ONION))));
 
         FeatureUtils.register(
                 context, LOOSE_STONE_CONFIGURED_KEY,

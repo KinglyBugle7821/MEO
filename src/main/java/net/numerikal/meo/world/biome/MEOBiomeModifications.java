@@ -3,6 +3,7 @@ package net.numerikal.meo.world.biome;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.numerikal.meo.world.feature.MEOPlacedFeatures;
@@ -45,6 +46,17 @@ public class MEOBiomeModifications {
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 MEOPlacedFeatures.WILD_TOMATO
         );
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(BiomeTags.IS_TAIGA).or(BiomeSelectors.tag(BiomeTags.IS_HILL)),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.WILD_CABBAGE
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.HAS_SWAMP_HUT)).or(BiomeSelectors.tag(BiomeTags.IS_RIVER)),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.WILD_CABBAGE
+        );
+
         BiomeModifications.addFeature(
                 BiomeSelectors.foundInOverworld(),
                 GenerationStep.Decoration.TOP_LAYER_MODIFICATION,

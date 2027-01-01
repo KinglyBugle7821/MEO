@@ -9,6 +9,7 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
@@ -101,6 +102,11 @@ public class MEOItems {
 
     public static final Item TOMATO_SEEDS = register(MEOBlockItemIds.TOMATO_CROP, createBlockItemWithCustomItemName(MEOBlocks.TOMATO));
     public static final Item TOMATO = register(MEOItemIds.TOMATO, Item::new, new Item.Properties());
+
+    public static final Item CABBAGE_SEEDS = register(MEOBlockItemIds.CABBAGE_CROP, createBlockItemWithCustomItemName(MEOBlocks.CABBAGE));
+    public static final Item CABBAGE = register(MEOItemIds.CABBAGE, Item::new, new Item.Properties());
+
+    public static final Item SUNFLOWER_SEEDS = register(MEOItemIds.SUNFLOWER_SEEDS, Item::new, new Item.Properties());
 
     public static final Item WOODEN_STAKE = register(MEOItemIds.WOODEN_STAKE, Item::new, new Item.Properties());
     public static final Item FLINT_FLAKE = register(MEOItemIds.FLINT_FLAKE, Item::new, new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F));
@@ -361,6 +367,8 @@ public class MEOItems {
                 output.accept(MEOBlocks.WILD_OAT);
                 output.accept(MEOBlocks.WILD_LENTIL);
                 output.accept(MEOBlocks.WILD_TOMATO);
+                output.accept(MEOBlocks.WILD_CABBAGE);
+                output.accept(MEOBlocks.WILD_ONION);
 
                 output.accept(MEOItems.OAT_SEEDS);
                 output.accept(MEOItems.OAT);
@@ -370,6 +378,13 @@ public class MEOItems {
 
                 output.accept(MEOItems.TOMATO_SEEDS);
                 output.accept(MEOItems.TOMATO);
+
+                output.accept(MEOItems.CABBAGE_SEEDS);
+                output.accept(MEOItems.CABBAGE);
+
+                output.accept(MEOBlocks.ONION);
+
+                output.accept(MEOItems.SUNFLOWER_SEEDS);
 
                 output.accept(MEOBlocks.REED);
                 output.accept(MEOBlocks.TALL_REED);

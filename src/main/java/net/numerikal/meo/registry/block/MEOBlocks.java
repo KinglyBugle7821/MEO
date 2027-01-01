@@ -398,6 +398,53 @@ public class MEOBlocks {
                     .pushReaction(PushReaction.DESTROY)
     );
 
+    public static final Block CABBAGE = registerBlock(
+            MEOBlockItemIds.CABBAGE_CROP.block(),
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_CABBAGE = registerBlockItem(
+            MEOBlockItemIds.WILD_CABBAGE,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+    public static final Block ONION = registerBlockItem(
+            MEOBlockItemIds.ONION_CROP,
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_ONION = registerBlockItem(
+            MEOBlockItemIds.WILD_ONION,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+
+
 
     public static final Block REED = registerBlockItem(
             MEOBlockItemIds.REED,
