@@ -369,6 +369,7 @@ public class MEOItems {
                 output.accept(MEOBlocks.WILD_TOMATO);
                 output.accept(MEOBlocks.WILD_CABBAGE);
                 output.accept(MEOBlocks.WILD_ONION);
+                output.accept(MEOBlocks.WILD_GINGER);
 
                 output.accept(MEOItems.OAT_SEEDS);
                 output.accept(MEOItems.OAT);
@@ -383,6 +384,12 @@ public class MEOItems {
                 output.accept(MEOItems.CABBAGE);
 
                 output.accept(MEOBlocks.ONION);
+                output.accept(MEOBlocks.GINGER);
+
+                output.accept(MEOBlocks.YARROW);
+                output.accept(MEOBlocks.CHAMOMILE);
+                output.accept(MEOBlocks.MINT);
+                output.accept(MEOBlocks.SAGE);
 
                 output.accept(MEOItems.SUNFLOWER_SEEDS);
 

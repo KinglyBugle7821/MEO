@@ -54,7 +54,33 @@ public class MEOBiomeModifications {
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(BiomeTags.IS_FOREST).or(BiomeSelectors.tag(BiomeTags.HAS_SWAMP_HUT)).or(BiomeSelectors.tag(BiomeTags.IS_RIVER)),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
-                MEOPlacedFeatures.WILD_CABBAGE
+                MEOPlacedFeatures.WILD_ONION
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(BiomeTags.IS_JUNGLE).or(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST)),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.WILD_GINGER
+        );
+
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.FOREST),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.YARROW
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.FLOWER_FOREST, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.BIRCH_FOREST),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.YARROW
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.RIVER, Biomes.FROZEN_RIVER, Biomes.SWAMP, Biomes.MANGROVE_SWAMP, Biomes.JUNGLE),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.MINT
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.SAGE
         );
 
         BiomeModifications.addFeature(

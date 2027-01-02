@@ -58,12 +58,20 @@ public class MEOBlockItemIds {
     public static final BlockItemId WILD_TOMATO = create("wild_tomato");
     public static final BlockItemId WILD_CABBAGE = create("wild_cabbage");
     public static final BlockItemId WILD_ONION = create("wild_onion");
+    public static final BlockItemId WILD_GINGER = create("wild_ginger");
 
     public static final BlockItemId OAT_CROP = create("oat", "oat_seeds");
     public static final BlockItemId LENTIL_CROP = create("lentil", "lentil_seeds");
     public static final BlockItemId TOMATO_CROP = create("tomato", "tomato_seeds");
     public static final BlockItemId CABBAGE_CROP = create("cabbage", "cabbage_seeds");
     public static final BlockItemId ONION_CROP = create("onion");
+    public static final BlockItemId GINGER_CROP = create("ginger");
+
+    public static final BlockItemId YARROW = create("yarrow");
+    public static final BlockItemId CHAMOMILE = create("chamomile");
+    public static final BlockItemId MINT = create("mint");
+    public static final BlockItemId GINGER = create("ginger");
+    public static final BlockItemId SAGE = create("sage");
 
     public static final BlockItemId REED = create("reed");
     public static final BlockItemId TALL_REED = create("tall_reed");

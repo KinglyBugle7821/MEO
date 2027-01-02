@@ -65,11 +65,18 @@ public class MEOModelProvider extends FabricModelProvider {
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_TOMATO, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_CABBAGE, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.WILD_ONION, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.WILD_GINGER, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.OAT, BlockStateProperties.AGE_7, 0, 1, 2, 3, 4, 5, 6, 7);
         blockModelGenerators.createCropBlock(MEOBlocks.LENTIL, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.TOMATO, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.CABBAGE, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
         blockModelGenerators.createCropBlock(MEOBlocks.ONION, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.GINGER, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+
+        blockModelGenerators.createCrossBlock(MEOBlocks.YARROW, BlockModelGenerators.PlantType.NOT_TINTED);
+        blockModelGenerators.createCrossBlock(MEOBlocks.CHAMOMILE, BlockModelGenerators.PlantType.NOT_TINTED);
+        blockModelGenerators.createCrossBlock(MEOBlocks.MINT, BlockModelGenerators.PlantType.NOT_TINTED);
+        blockModelGenerators.createCrossBlock(MEOBlocks.SAGE, BlockModelGenerators.PlantType.NOT_TINTED);
 
         blockModelGenerators.createDoublePlant(MEOBlocks.TALL_REED, BlockModelGenerators.PlantType.NOT_TINTED);
         blockModelGenerators.createCrossBlock(MEOBlocks.REED, BlockModelGenerators.PlantType.NOT_TINTED);
@@ -276,6 +283,11 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.REED_BUNDLE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOBlocks.REED.asItem(), ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOBlocks.TALL_REED.asItem(), ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(MEOBlocks.YARROW.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOBlocks.CHAMOMILE.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOBlocks.MINT.asItem(), ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MEOBlocks.SAGE.asItem(), ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.DRIED_LEATHER, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.LEATHER_STRIP, ModelTemplates.FLAT_ITEM);

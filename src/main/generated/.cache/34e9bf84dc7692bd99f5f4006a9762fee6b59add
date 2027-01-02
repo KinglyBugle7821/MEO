@@ -16,6 +16,7 @@ bb6f89df0b026efa1100a1c9c2b07e1554d52d46 data/meo/loot_table/blocks/dried_clay_p
 139c26b1c1ce3a3b30b0d2378d8edfe1d7c80372 data/meo/loot_table/blocks/drying_tray.json
 4c6170851e200ee840546f1384f90163417dfe19 data/meo/loot_table/blocks/fallen_branch.json
 fc23ab8c16fc7e35dec236172dd82b732e39747e data/meo/loot_table/blocks/flint_nodule.json
+903f32e446f0005bc91bd28edd4d22f0e8f45097 data/meo/loot_table/blocks/ginger.json
 66dc55252021c9d57408e021fbea7f95cd611089 data/meo/loot_table/blocks/grass_sheaf.json
 00f37a16d30d583498d89ebc303ea9d56bdb89c9 data/meo/loot_table/blocks/lentil.json
 3f86ea467f7e1990d72b02db83d91671a3fb928f data/meo/loot_table/blocks/loose_dirt.json
@@ -36,6 +37,7 @@ fdde4e1a0b67d037bc3b68d2b8eb3dbe8a4c48f9 data/meo/loot_table/blocks/unfired_clay
 56deb107274aff5fff17949389f8b202230c81df data/meo/loot_table/blocks/unfired_clay_pottery_lid.json
 9ad1d4da3ec1fd2cc914d0c4e4a507f46797f968 data/meo/loot_table/blocks/wild_cabbage.json
 72bb9f3bb2f09d6c93e96cc90050b01cc50a3b53 data/meo/loot_table/blocks/wild_carrot.json
+608fb56d129e9c8629b8d60c8a254f215db8fa1f data/meo/loot_table/blocks/wild_ginger.json
 d42926abe07edf79cca0b3076ef510b96f54558a data/meo/loot_table/blocks/wild_lentil.json
 af873b6986d8f64509a397a5dc6e2b1541bdf224 data/meo/loot_table/blocks/wild_oat.json
 0ec360db79b51af0e4375f672103cd6d259e3df9 data/meo/loot_table/blocks/wild_onion.json

@@ -4,10 +4,12 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -444,7 +446,69 @@ public class MEOBlocks {
                     .pushReaction(PushReaction.DESTROY)
     );
 
+    public static final Block GINGER = registerBlockItem(
+            MEOBlockItemIds.GINGER_CROP,
+            CropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_GINGER = registerBlockItem(
+            MEOBlockItemIds.WILD_GINGER,
+            WildCropBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)
+    );
 
+    public static final Block YARROW = registerBlockItem(
+            MEOBlockItemIds.YARROW,
+            properties -> new FlowerBlock(MobEffects.REGENERATION, 10, properties),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY));
+    public static final Block CHAMOMILE = registerBlockItem(
+            MEOBlockItemIds.CHAMOMILE,
+            properties -> new FlowerBlock(MobEffects.HASTE, 5, properties),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY));
+    public static final Block MINT = registerBlockItem(
+            MEOBlockItemIds.MINT,
+            properties -> new FlowerBlock(MobEffects.LUCK, 3, properties),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY));
+    public static final Block SAGE = registerBlockItem(
+            MEOBlockItemIds.SAGE,
+            properties -> new FlowerBlock(MobEffects.REGENERATION, 6, properties),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.DESTROY));
 
     public static final Block REED = registerBlockItem(
             MEOBlockItemIds.REED,

@@ -54,7 +54,33 @@ public class MEOConfiguredFeatures {
                     Registries.CONFIGURED_FEATURE,
                     MEO.id("wild_onion")
             );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_GINGER =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("wild_ginger")
+            );
 
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> YARROW =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("yarrow")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHAMOMILE =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("chamomile")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MINT =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("mint")
+            );
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAGE =
+            ResourceKey.create(
+                    Registries.CONFIGURED_FEATURE,
+                    MEO.id("sage")
+            );
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> LOOSE_STONE_CONFIGURED_KEY =
             ResourceKey.create(
@@ -116,6 +142,32 @@ public class MEOConfiguredFeatures {
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(
                         new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_ONION))));
+        FeatureUtils.register(
+                context, WILD_GINGER,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(wildCropPatchBuilder(MEOBlocks.WILD_GINGER))));
+
+        FeatureUtils.register(
+                context, YARROW,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(flowerPatchBuilder(MEOBlocks.YARROW))));
+        FeatureUtils.register(
+                context, CHAMOMILE,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(flowerPatchBuilder(MEOBlocks.CHAMOMILE))));
+        FeatureUtils.register(
+                context, MINT,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(flowerPatchBuilder(MEOBlocks.MINT))));
+        FeatureUtils.register(
+                context, SAGE,
+                Feature.SIMPLE_BLOCK,
+                new SimpleBlockConfiguration(
+                        new WeightedStateProvider(flowerPatchBuilder(MEOBlocks.SAGE))));
 
         FeatureUtils.register(
                 context, LOOSE_STONE_CONFIGURED_KEY,
@@ -136,6 +188,11 @@ public class MEOConfiguredFeatures {
 
     }
 
+    private static WeightedList.Builder<BlockState> flowerPatchBuilder(Block block) {
+        WeightedList.Builder<BlockState> states = WeightedList.builder();
+        states.add(block.defaultBlockState(), 1);
+        return states;
+    }
     private static WeightedList.Builder<BlockState> wildCropPatchBuilder(Block block) {
         WeightedList.Builder<BlockState> states = WeightedList.builder();
         for (int age = 0; age <= 7; age++) {

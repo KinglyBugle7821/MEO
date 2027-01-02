@@ -36,7 +36,17 @@ public class MEOPlacedFeatures {
             MEO.id("wild_cabbage"));
     public static final ResourceKey<PlacedFeature> WILD_ONION = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("wild_onion"));
+    public static final ResourceKey<PlacedFeature> WILD_GINGER = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("wild_ginger"));
 
+    public static final ResourceKey<PlacedFeature> YARROW = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("yarrow"));
+    public static final ResourceKey<PlacedFeature> CHAMOMILE = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("chamomile"));
+    public static final ResourceKey<PlacedFeature> MINT = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("mint"));
+    public static final ResourceKey<PlacedFeature> SAGE = ResourceKey.create(Registries.PLACED_FEATURE,
+            MEO.id("sage"));
 
     public static final ResourceKey<PlacedFeature> LOOSE_STONE_SURFACE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             MEO.id("loose_stone_surface_placed"));
@@ -74,6 +84,12 @@ public class MEOPlacedFeatures {
         registerWildCropPatch(context, WILD_TOMATO, MEOConfiguredFeatures.WILD_TOMATO, configuredFeatures);
         registerWildCropPatch(context, WILD_CABBAGE, MEOConfiguredFeatures.WILD_CABBAGE, configuredFeatures);
         registerWildCropPatch(context, WILD_ONION, MEOConfiguredFeatures.WILD_ONION, configuredFeatures);
+        registerWildCropPatch(context, WILD_GINGER, MEOConfiguredFeatures.WILD_GINGER, configuredFeatures);
+
+        registerWildCropPatch(context, YARROW, MEOConfiguredFeatures.YARROW, configuredFeatures);
+        registerWildCropPatch(context, CHAMOMILE, MEOConfiguredFeatures.YARROW, configuredFeatures);
+        registerWildCropPatch(context, MINT, MEOConfiguredFeatures.YARROW, configuredFeatures);
+        registerWildCropPatch(context, SAGE, MEOConfiguredFeatures.YARROW, configuredFeatures);
 
         PlacementUtils.register(
                 context,
